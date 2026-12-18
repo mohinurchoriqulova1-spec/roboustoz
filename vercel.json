@@ -11,9 +11,6 @@
     },
     "api/telefon.js": {
       "maxDuration": 60
-    },
-    "api/diag.js": {
-      "maxDuration": 60
     }
   }
 }

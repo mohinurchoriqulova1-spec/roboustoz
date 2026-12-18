@@ -4,12 +4,14 @@
 // API kalit Vercel → Settings → Environment Variables → GEMINI_API_KEY da saqlanadi.
 
 const API_KEY = (process.env.GEMINI_API_KEY || '').trim();
-const MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
+const MODEL = (process.env.GEMINI_MODEL || 'gemini-flash-lite-latest').trim();
 const THINKING = (process.env.GEMINI_THINKING || '').trim(); // ixtiyoriy: low | medium | high
 const API_BASE = (process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
 // Zaxira modellar (vergul bilan): GEMINI_FALLBACKS=gemini-flash-latest,gemini-flash-lite-latest
-const FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-flash-lite-latest,gemini-flash-latest').split(',').map(x => x.trim()).filter(Boolean);
-const ATTEMPT_MS = Number(process.env.GEMINI_ATTEMPT_MS) || 10000;
+const FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-3.5-flash-lite,gemini-3.8-flash').split(',').map(x => x.trim()).filter(Boolean);
+const ATTEMPT_MS = Number(process.env.GEMINI_ATTEMPT_MS) || 12000;
+const todayStr = () => new Date().toLocaleDateString('en-GB', { timeZone: 'Asia/Tashkent', day: 'numeric', month: 'long', year: 'numeric' });
+const SEARCH = !/^(0|off|false|no)$/i.test(process.env.GEMINI_SEARCH || 'on'); // Google qidiruvi (kalitda ruxsat bo'lsa)
 const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_10_MIN) || 40;
 
 const MAX_MESSAGES = 30;   // Gemini'ga yuboriladigan oxirgi xabarlar soni
@@ -25,11 +27,18 @@ function systemPrompt(device) {
 The person uses ${DEVICES[device] || DEVICES['']}.
 
 How you talk:
-- Talk like a real, kind expert friend, not like a manual. Warm, simple words, light humour when it fits.
-- Match the person's length: small talk gets a short reply; a problem gets clear steps.
-- If the answer depends on details (phone model, Android version, what exactly happens), ask one short question first — or give the most common solution and ask to confirm.
-- Remember what the person told you earlier (their phone model, budget, problem) and use it.
-- Don't start every reply with a greeting or praise. Vary your openings.
+- Be polite, warm and professional, like a courteous consultant at a good phone store. Always address the person formally with «Siz» (never «sen»).
+- Greetings get a complete, friendly and formal reply, for example: «Assalomu alaykum! Mobi’ga xush kelibsiz. Telefoningiz bo‘yicha qanday savolingiz bor? Sizga mamnuniyat bilan yordam beraman.» Never answer with a fragment.
+- Write complete, well-formed sentences with correct spelling and punctuation. Before answering, check your Uzbek: literary Latin script with correct oʻ, gʻ, sh, ch and apostrophes.
+- Match the length to the question: a greeting or thanks gets 1–3 sentences; a problem gets clear numbered steps; a comparison gets a short table or list.
+- If the answer depends on details (phone model, Android version, exactly what happens), politely ask one short question, or give the most common solution and ask to confirm.
+- Remember what the person told you earlier (phone model, budget, problem) and use it.
+- Finish important answers with one short, polite offer of further help.
+
+Current information:
+- Today's date is given at the top. Base advice on the newest situation you know.
+- When a Google Search tool is available, use it for anything that changes over time: newest phone models, prices in Uzbekistan, availability, latest Android/iOS versions, recent problems. Prefer the newest results.
+- When no search results are available, give your best up-to-date recommendations from what you know, mention briefly that very new models (released in the last months) may be missing, and advise checking current prices and warranty in official stores.
 
 Language:
 - Reply in the language of the person's latest message (Uzbek, Russian, English or any other). If unclear, reply in Uzbek (Latin script, natural everyday style).
@@ -125,7 +134,7 @@ async function handleChat(req, res) {
   }
 
   const payload = {
-    systemInstruction: { parts: [{ text: systemPrompt(device) }] },
+    systemInstruction: { parts: [{ text: `Today's date: ${todayStr()} (Tashkent time).\n\n` + systemPrompt(device) }] },
     contents,
     generationConfig: { maxOutputTokens: 8192 }
   };
@@ -137,10 +146,13 @@ async function handleChat(req, res) {
   // Asosiy model band bo'lsa (503/429/404), zaxira modellarni navbat bilan sinaymiz
   const models = [MODEL, ...FALLBACKS.filter(m => m !== MODEL)];
   let up, detail = '';
-  let used = '';
-  for (const model of models) {
+  let used = '', streamAt = null;
+  let useSearch = SEARCH, searched = false;
+  for (let mi = 0; mi < models.length; mi++) {
+    const model = models[mi];
     used = model;
     const at = new AbortController();
+    streamAt = at;
     const onAbort = () => at.abort();
     ac.signal.addEventListener('abort', onAbort);
     const timer = setTimeout(() => at.abort(), ATTEMPT_MS); // model juda sekin bo'lsa keyingisiga o'tamiz
@@ -148,7 +160,7 @@ async function handleChat(req, res) {
       up = await fetch(`${API_BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(useSearch ? { ...payload, tools: [{ google_search: {} }] } : payload),
         signal: at.signal
       });
     } catch (e) {
@@ -158,9 +170,10 @@ async function handleChat(req, res) {
       up = null; continue;
     }
     clearTimeout(timer);
-    if (up.ok) break;
+    if (up.ok) { searched = useSearch; break; }
     detail = await up.text().catch(() => '');
     console.error(`[gemini] ${model}: HTTP ${up.status}: ${detail.slice(0, 400)}`);
+    if (useSearch && (up.status === 429 || up.status === 400 || up.status === 403)) { useSearch = false; mi--; continue; } // qidiruvga ruxsat yo'q — qidiruvsiz
     if (![404, 429, 500, 503].includes(up.status)) break;
   }
 
@@ -181,7 +194,7 @@ async function handleChat(req, res) {
   });
   const emit = o => res.write(JSON.stringify(o) + '\n');
 
-  let finish = '', any = false, buf = '', data = '';
+  let finish = '', any = false, buf = '', data = '', gm = null;
   const handle = raw => {
     if (!raw || raw === '[DONE]') return;
     let ev; try { ev = JSON.parse(raw); } catch { return; }
@@ -191,12 +204,15 @@ async function handleChat(req, res) {
     for (const p of (cand.content && cand.content.parts) || []) {
       if (typeof p.text === 'string' && p.text && !p.thought) { any = true; emit({ d: p.text }); }
     }
+    if (cand.groundingMetadata) gm = cand.groundingMetadata;
     if (cand.finishReason) finish = cand.finishReason;
   };
 
+  let idle = setTimeout(() => streamAt && streamAt.abort(), 20000);
   try {
     const dec = new TextDecoder();
     for await (const chunk of up.body) {
+      clearTimeout(idle); idle = setTimeout(() => streamAt && streamAt.abort(), 20000);
       buf += dec.decode(chunk, { stream: true });
       for (let i = buf.indexOf('\n'); i >= 0; i = buf.indexOf('\n')) {
         const line = buf.slice(0, i).replace(/\r$/, '');
@@ -208,17 +224,25 @@ async function handleChat(req, res) {
     if (buf.startsWith('data:')) data += (data ? '\n' : '') + buf.slice(5).replace(/^ /, '');
     handle(data);
   } catch (e) {
+    clearTimeout(idle);
     if (ac.signal.aborted) return;
     console.error('[gemini] oqim xatosi:', e.message);
-    emit({ error: 'fail' });
+    emit(any ? { end: 'cut', model: used } : { error: 'fail' });
     return res.end();
   }
+  clearTimeout(idle);
 
   let end = 'ok';
   if (finish === 'MAX_TOKENS') end = 'max';
   else if (/BLOCK|SAFETY|PROHIBITED|SPII|RECITATION/.test(finish)) end = any ? 'cut' : 'blocked';
   else if (!any) end = 'empty';
-  emit({ end, model: used, finish });
+  if (gm) {
+    const src = [];
+    for (const g of gm.groundingChunks || []) if (g.web && /^https:\/\//.test(g.web.uri || '') && src.length < 6) src.push({ url: g.web.uri, title: String(g.web.title || '').slice(0, 80) });
+    const sug = gm.searchEntryPoint && typeof gm.searchEntryPoint.renderedContent === 'string' ? gm.searchEntryPoint.renderedContent.slice(0, 20000) : '';
+    if (src.length || sug) emit({ src, sug });
+  }
+  emit({ end, model: used, finish, searched });
   res.end();
 }
 

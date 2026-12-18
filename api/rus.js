@@ -4,12 +4,13 @@
 // API kalit Vercel → Settings → Environment Variables → GEMINI_API_KEY da saqlanadi.
 
 const API_KEY = (process.env.GEMINI_API_KEY || '').trim();
-const MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
+const MODEL = (process.env.GEMINI_MODEL || 'gemini-flash-lite-latest').trim();
 const THINKING = (process.env.GEMINI_THINKING || '').trim(); // ixtiyoriy: low | medium | high
 const API_BASE = (process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
 // Zaxira modellar (vergul bilan): GEMINI_FALLBACKS=gemini-flash-latest,gemini-flash-lite-latest
-const FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-flash-lite-latest,gemini-flash-latest').split(',').map(x => x.trim()).filter(Boolean);
-const ATTEMPT_MS = Number(process.env.GEMINI_ATTEMPT_MS) || 10000;
+const FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-3.5-flash-lite,gemini-3.8-flash').split(',').map(x => x.trim()).filter(Boolean);
+const ATTEMPT_MS = Number(process.env.GEMINI_ATTEMPT_MS) || 12000;
+const todayStr = () => new Date().toLocaleDateString('en-GB', { timeZone: 'Asia/Tashkent', day: 'numeric', month: 'long', year: 'numeric' });
 const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_10_MIN) || 40;
 
 const MAX_MESSAGES = 30;   // Gemini'ga yuboriladigan oxirgi xabarlar soni
@@ -132,7 +133,7 @@ async function handleChat(req, res) {
   const scene = SCENES[body.scene] ? body.scene : '';
 
   const payload = {
-    systemInstruction: { parts: [{ text: systemPrompt(level, scene) }] },
+    systemInstruction: { parts: [{ text: `Today's date: ${todayStr()} (Tashkent time).\n\n` + systemPrompt(level, scene) }] },
     contents,
     generationConfig: { maxOutputTokens: 8192 }
   };
@@ -144,10 +145,12 @@ async function handleChat(req, res) {
   // Asosiy model band bo'lsa (503/429/404), zaxira modellarni navbat bilan sinaymiz
   const models = [MODEL, ...FALLBACKS.filter(m => m !== MODEL)];
   let up, detail = '';
-  let used = '';
-  for (const model of models) {
+  let used = '', streamAt = null;
+  for (let mi = 0; mi < models.length; mi++) {
+    const model = models[mi];
     used = model;
     const at = new AbortController();
+    streamAt = at;
     const onAbort = () => at.abort();
     ac.signal.addEventListener('abort', onAbort);
     const timer = setTimeout(() => at.abort(), ATTEMPT_MS); // model juda sekin bo'lsa keyingisiga o'tamiz
@@ -165,7 +168,7 @@ async function handleChat(req, res) {
       up = null; continue;
     }
     clearTimeout(timer);
-    if (up.ok) break;
+    if (up.ok) { break; }
     detail = await up.text().catch(() => '');
     console.error(`[gemini] ${model}: HTTP ${up.status}: ${detail.slice(0, 400)}`);
     if (![404, 429, 500, 503].includes(up.status)) break;
@@ -201,9 +204,11 @@ async function handleChat(req, res) {
     if (cand.finishReason) finish = cand.finishReason;
   };
 
+  let idle = setTimeout(() => streamAt && streamAt.abort(), 20000);
   try {
     const dec = new TextDecoder();
     for await (const chunk of up.body) {
+      clearTimeout(idle); idle = setTimeout(() => streamAt && streamAt.abort(), 20000);
       buf += dec.decode(chunk, { stream: true });
       for (let i = buf.indexOf('\n'); i >= 0; i = buf.indexOf('\n')) {
         const line = buf.slice(0, i).replace(/\r$/, '');
@@ -215,11 +220,13 @@ async function handleChat(req, res) {
     if (buf.startsWith('data:')) data += (data ? '\n' : '') + buf.slice(5).replace(/^ /, '');
     handle(data);
   } catch (e) {
+    clearTimeout(idle);
     if (ac.signal.aborted) return;
     console.error('[gemini] oqim xatosi:', e.message);
-    emit({ error: 'fail' });
+    emit(any ? { end: 'cut', model: used } : { error: 'fail' });
     return res.end();
   }
+  clearTimeout(idle);
 
   let end = 'ok';
   if (finish === 'MAX_TOKENS') end = 'max';
