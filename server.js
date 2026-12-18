@@ -16,6 +16,7 @@ const chat = require('./api/chat.js');
 const health = require('./api/health.js');
 const rus = require('./api/rus.js');
 const telefon = require('./api/telefon.js');
+const biologiya = require('./api/biologiya.js');
 const PORT = Number(process.env.PORT) || 3000;
 
 http.createServer(async (req, res) => {
@@ -24,6 +25,11 @@ http.createServer(async (req, res) => {
   if (p === '/api/health') return health(req, res);
   if (p === '/api/rus') return rus(req, res);
   if (p === '/api/telefon') return telefon(req, res);
+  if (p === '/api/biologiya') return biologiya(req, res);
+  if (req.method === 'GET' && (p === '/biologiya' || p === '/biologiya/')) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(fs.readFileSync(path.join(__dirname, 'biologiya', 'index.html')));
+  }
   if (req.method === 'GET' && (p === '/telefon' || p === '/telefon/')) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return res.end(fs.readFileSync(path.join(__dirname, 'telefon', 'index.html')));

@@ -11,6 +11,9 @@
     },
     "api/telefon.js": {
       "maxDuration": 60
+    },
+    "api/biologiya.js": {
+      "maxDuration": 60
     }
   }
 }
