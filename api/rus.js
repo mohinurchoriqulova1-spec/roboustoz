@@ -30,6 +30,9 @@ const SCENES = {
   shifokor: 'At the doctor: you are a kind doctor at a clinic. The learner explains symptoms; you ask questions and give simple advice. Keep it light, not real medical advice.',
   mehmonxona: 'At a hotel: you are a receptionist in a hotel in Saint Petersburg. The learner checks in, asks about breakfast, Wi‑Fi and check-out time.',
   telefon: 'On the phone: you are an administrator at a beauty salon or restaurant taking a phone booking. The learner calls to book a time.',
+  bozor: 'At the market: you are a cheerful fruit and vegetable seller at a Russian market. The learner buys fruit, asks prices and tries to bargain a little.',
+  taksi: 'In a taxi: you are a talkative taxi driver in Moscow. The learner tells the address, asks about the price and time, and chats on the way.',
+  universitet: 'At university: you are a friendly classmate at a Russian university. Talk about classes, the timetable, exams, the library and student life.',
   ish: 'Job interview: you are a friendly HR manager interviewing the learner for a job. Ask about experience, skills, strengths and plans.'
 };
 
