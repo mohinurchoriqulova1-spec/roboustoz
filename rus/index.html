@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govori! — rus tilida gaplashishni o'rganing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f9ff,#0f1524);--card:light-dark(#fff,#18213a);--ink:light-dark(#14213d,#e9eefb);--mut:light-dark(#5b6785,#a7b2cf);--line:light-dark(#dbe5fb,#2a3658);--blue:#1f4fbf;--blue2:light-dark(#2f6be0,#6f9bff);--sky:light-dark(#e6eefc,#1b2747);--red:#e0364c;--gold:#f4b43c;--err:light-dark(#b42318,#ff8f80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito',system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="gz" viewBox="-20 -20 40 40"><g fill="currentColor"><path d="M0-3C-4-8-4-15 0-18 4-15 4-8 0-3z"/><path d="M0-3C-4-8-4-15 0-18 4-15 4-8 0-3z" transform="rotate(60)"/><path d="M0-3C-4-8-4-15 0-18 4-15 4-8 0-3z" transform="rotate(120)"/><path d="M0-3C-4-8-4-15 0-18 4-15 4-8 0-3z" transform="rotate(180)"/><path d="M0-3C-4-8-4-15 0-18 4-15 4-8 0-3z" transform="rotate(240)"/><path d="M0-3C-4-8-4-15 0-18 4-15 4-8 0-3z" transform="rotate(300)"/></g><g fill="#fff" opacity=".85"><path d="M0-6C-1.5-9-1.5-12 0-14 1.5-12 1.5-9 0-6z"/><path d="M0-6C-1.5-9-1.5-12 0-14 1.5-12 1.5-9 0-6z" transform="rotate(60)"/><path d="M0-6C-1.5-9-1.5-12 0-14 1.5-12 1.5-9 0-6z" transform="rotate(120)"/><path d="M0-6C-1.5-9-1.5-12 0-14 1.5-12 1.5-9 0-6z" transform="rotate(180)"/><path d="M0-6C-1.5-9-1.5-12 0-14 1.5-12 1.5-9 0-6z" transform="rotate(240)"/><path d="M0-6C-1.5-9-1.5-12 0-14 1.5-12 1.5-9 0-6z" transform="rotate(300)"/></g><circle r="3.4" fill="currentColor"/><circle r="1.4" fill="#fff"/></symbol>
+ <symbol id="mt" viewBox="0 0 60 80"><path d="M30 2C17 2 12 13 12 22c0 6 2 10 4 13-6 6-10 15-10 25 0 12 9 18 24 18s24-6 24-18c0-10-4-19-10-25 2-3 4-7 4-13C48 13 43 2 30 2z" fill="var(--red)" stroke="#14213d" stroke-width="2"/><ellipse cx="30" cy="24" rx="12" ry="12.5" fill="#fde7d6" stroke="#14213d" stroke-width="1.6"/><path d="M18 20c2-8 8-11 12-11s10 3 12 11c-5-4-8-5-12-5s-7 1-12 5z" fill="#6b3a1e"/><circle cx="25.5" cy="25" r="1.6" fill="#14213d"/><circle cx="34.5" cy="25" r="1.6" fill="#14213d"/><circle cx="22" cy="29.5" r="2.6" fill="#f59fae"/><circle cx="38" cy="29.5" r="2.6" fill="#f59fae"/><path d="M27 31q3 2.6 6 0" stroke="#c2183a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M14 52q16 12 32 0v12q-16 10-32 0z" fill="#fff" opacity=".95"/><use href="#gz" x="21" y="47" width="18" height="18" style="color:var(--blue)"/><path d="M16 42q14 6 28 0" stroke="var(--gold)" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<style>
+.top{background:var(--blue);color:#fff;display:flex;align-items:center;gap:10px 14px;padding:10px clamp(14px,3vw,24px);flex-wrap:wrap;position:relative;overflow:hidden}
+.top .pat{position:absolute;inset:0;pointer-events:none;opacity:.16}
+.brand{display:flex;align-items:center;gap:12px;margin-inline-end:auto;position:relative}
+.brand .logo{width:46px;height:52px;flex:none}
+.brand h1{font:400 32px/1 'Lobster',cursive;letter-spacing:.01em}
+.brand p{margin:3px 0 0;font-size:13.5px;font-weight:700;color:#cfdcff}
+.lv{display:flex;background:#ffffff1f;border-radius:999px;padding:3px;position:relative}
+.lv button{border:0;background:none;color:#e4ecff;padding:0 12px;min-height:40px;border-radius:999px;font-weight:800;font-size:14px}
+.lv button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.hb{border:0;background:#fff;color:var(--blue);border-radius:999px;min-height:44px;padding:0 15px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;position:relative}
+.hb:hover{background:#fff4dc}
+.hb[aria-pressed=true]{background:var(--gold);color:#14213d}
+@media(max-width:560px){.brand p{display:none}.brand h1{font-size:28px}}
+</style>
+<header class="top">
+  <svg class="pat" aria-hidden="true" width="100%" height="100%"><defs><pattern id="gp" width="90" height="70" patternUnits="userSpaceOnUse"><use href="#gz" x="8" y="6" width="30" height="30" style="color:#fff"/><use href="#gz" x="52" y="38" width="22" height="22" style="color:#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#gp)"/></svg>
+  <div class="brand">
+    <svg class="logo" aria-hidden="true"><use href="#mt"/></svg>
+    <div><h1>Govori!</h1><p>Rus tilida gaplashishni Masha bilan oʻrganing</p></div>
+  </div>
+  <div class="lv" role="group" aria-label="Darajangiz">
+    <button type="button" data-lv="a" aria-pressed="true" title="Boshlangʻich: har bir gap tarjimasi bilan">A1–A2</button><button type="button" data-lv="b" aria-pressed="false" title="Oʻrta: asosan rus tilida">B1</button><button type="button" data-lv="c" aria-pressed="false" title="Yuqori: faqat rus tilida">B2+</button>
+  </div>
+  <button type="button" class="hb" id="libBtn" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5zM12 6v13.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>Iboralar</button>
+  <button type="button" class="hb" id="new"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Yangi suhbat</button>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:0}
+.side{background:var(--card);border-inline-end:1.5px solid var(--line);overflow:auto;padding:18px 12px 24px}
+.side h2{font-size:17px;margin:0 10px 4px}
+.side .sub{font-size:13px;color:var(--mut);margin:0 10px 10px;line-height:1.4}
+.sc{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:none;border:0;border-radius:14px;padding:8px 10px;min-height:48px}
+.sc:hover{background:var(--sky)}
+.sc[aria-pressed=true]{background:var(--blue);color:#fff}
+.sc .ic{width:34px;height:34px;border-radius:10px;background:var(--sky);display:grid;place-items:center;font-size:18px;flex:none}
+.sc[aria-pressed=true] .ic{background:#ffffff2e}
+.sc b{display:block;font-size:15px;line-height:1.2}
+.sc span span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.sc[aria-pressed=true] span span{color:#cfdcff}
+.side .tip{font-size:13px;color:var(--mut);margin:16px 10px 0;line-height:1.45}
+@media(max-width:899px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .side{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 12px;border:0;border-bottom:1.5px solid var(--line);scrollbar-width:none}
+  .side h2,.side .sub,.side .tip{display:none}
+  .sc{flex:none;width:auto;white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;padding:0 14px 0 6px;min-height:42px}
+  .sc .ic{width:30px;height:30px;font-size:16px}
+  .sc span span{display:none}
+}
+</style>
+<div class="app">
+<aside class="side" aria-labelledby="scH">
+  <h2 id="scH">Vaziyatli oʻyinlar</h2>
+  <p class="sub">Haqiqiy vaziyatni tanlang — Masha rolga kiradi, siz rus tilida gaplashasiz.</p>
+  <div id="scenes" style="display:contents"></div>
+  <p class="tip">Xato qilishdan qoʻrqmang: Masha xatolaringizni muloyimlik bilan tuzatib beradi. 🎤 tugmasi bilan gapirib ham yozishingiz mumkin.</p>
+</aside>
+
+<main style="display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0">
+<style>
+.scroller{overflow-y:auto;overflow-x:hidden}
+.inner{max-width:860px;margin:0 auto;padding:clamp(16px,3vw,30px) clamp(14px,3vw,24px);container-type:inline-size}
+.empty{display:grid;gap:6px 28px;align-items:center;padding:4px 0 24px}
+.pic{width:100%;height:auto;max-height:38vh;display:block}
+.empty h2{font-size:clamp(30px,6cqi,44px);margin:6px 0 12px}
+.empty h2 em{font:400 1.08em 'Lobster',cursive;color:var(--blue2);font-style:normal}
+.empty p{margin:0 0 14px;color:var(--mut);max-width:60ch;font-size:16.5px}
+.empty .try{font-weight:800;color:var(--ink);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;font-size:15px;font-weight:700}
+.chip:hover{border-color:var(--blue2);color:var(--blue2)}
+@container (min-width:680px){.empty{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.pic{max-height:none}}
+</style>
+<div class="scroller" id="sc">
+ <div class="inner">
+  <section class="empty" id="empty">
+   <svg class="pic" viewBox="0 0 520 400" role="img" aria-label="Matryoshkalar oilasi «Привет! Давай поговорим!» deb salomlashmoqda">
+    <circle cx="250" cy="215" r="170" fill="var(--sky)"/>
+    <use href="#gz" x="30" y="40" width="70" height="70" style="color:var(--blue2)" opacity=".5"/>
+    <use href="#gz" x="430" y="300" width="60" height="60" style="color:var(--blue2)" opacity=".45"/>
+    <use href="#gz" x="60" y="300" width="44" height="44" style="color:var(--blue)" opacity=".35"/>
+    <ellipse cx="250" cy="375" rx="190" ry="14" fill="var(--line)"/>
+    <use href="#mt" x="90" y="130" width="180" height="240"/>
+    <use href="#mt" x="250" y="210" width="120" height="160"/>
+    <use href="#mt" x="360" y="268" width="78" height="104"/>
+    <g>
+     <path d="M262 32h200a22 22 0 0 1 22 22v62a22 22 0 0 1-22 22H330l-34 28 6-28h-40a22 22 0 0 1-22-22V54a22 22 0 0 1 22-22z" fill="var(--card)" stroke="var(--blue)" stroke-width="3"/>
+     <text x="362" y="78" text-anchor="middle" font-family="Lobster, cursive" font-size="30" fill="var(--blue2)">Привет!</text>
+     <text x="362" y="112" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="18" fill="var(--ink)">Давай поговорим!</text>
+    </g>
+    <path d="M470 160l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="var(--gold)"/>
+    <path d="M60 170l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="var(--gold)"/>
+   </svg>
+   <div>
+    <h2>Salom! Men <em>Masha</em>.</h2>
+    <p>Men bilan rus tilida bemalol gaplashing — xato qilsangiz, muloyimlik bilan tuzataman. Darajangizni yuqoridan tanlang: boshlovchilar uchun har bir gapni oʻzbekchaga tarjima qilib beraman.</p>
+    <p class="try">Nimadan boshlaymiz?</p>
+    <div class="chips" id="chips"></div>
+   </div>
+  </section>
+  <style>
+  .list{display:flex;flex-direction:column;gap:22px}
+  .msg.me{align-self:flex-end;max-width:min(86%,640px)}
+  .bub{background:var(--blue);color:#fff;padding:10px 16px;border-radius:20px 20px 6px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
+  .msg.bot{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px}
+  .av{width:42px;height:42px;border-radius:50%;background:var(--sky);display:grid;place-items:center;overflow:hidden}
+  .av svg{width:30px;height:40px;margin-top:8px}
+  .who{font-weight:800;font-size:14px;margin:6px 0 6px;color:var(--blue2)}
+  .mdw{contain:paint;overflow:auto;background:var(--card);border:1.5px solid var(--line);border-radius:6px 20px 20px 20px;padding:12px 16px}
+  .dots{display:flex;align-items:center;gap:5px;color:var(--mut);font-size:14px}
+  .dots span{width:8px;height:8px;border-radius:50%;background:var(--blue2);animation:bl 1s infinite ease-in-out}
+  .dots span:nth-child(2){animation-delay:.15s;background:var(--red)}.dots span:nth-child(3){animation-delay:.3s;background:var(--gold)}
+  .dots em{font-style:normal;margin-inline-start:6px}
+  @keyframes bl{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  .errm{color:var(--err);margin:6px 0 8px;font-size:14px;font-weight:700}
+  .flag{color:var(--mut);font-size:13px;margin:8px 0 0}
+  .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .act{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 13px;min-height:40px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+  .act:hover{border-color:var(--blue2)}
+  .act.q{background:var(--sky);border-color:transparent}
+  .act.say{color:var(--blue2)}
+  .act.say[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+  </style>
+  <div class="list" id="list" aria-live="polite"></div>
+
+  <style>
+  .lib h2{font-size:clamp(28px,5cqi,40px);margin:4px 0 8px;display:flex;align-items:center;gap:10px}
+  .lib h2 svg{width:40px;height:40px;color:var(--blue2);flex:none}
+  .lib>p{margin:0 0 18px;color:var(--mut);max-width:62ch}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-weight:800;font-size:14px}
+  .tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 16px 14px}
+  .card h3{font-size:18px;display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .card h3 .e{font-size:22px}
+  .ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+  .ph:first-of-type{border-top:0}
+  .ph .ru{font-weight:800;font-size:16.5px;color:var(--blue2)}
+  .ph .tr{font-size:13px;color:var(--mut);font-style:italic}
+  .ph .uz{font-size:14.5px;grid-column:1}
+  .ph .sp{grid-row:1/4;grid-column:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--sky);color:var(--blue2);display:grid;place-items:center}
+  .ph .sp:hover,.ph .sp[aria-pressed=true]{background:var(--blue);color:#fff}
+  .card .acts{margin-top:12px}
+  .card .act.q{background:var(--blue);color:#fff}
+  .gr p{margin:.4em 0;font-size:15px}
+  .gr ul{margin:.3em 0 .6em;padding-inline-start:1.2em;font-size:15px}
+  .gr b{color:var(--blue2)}
+  </style>
+  <section class="lib" id="lib" hidden>
+   <h2><svg aria-hidden="true"><use href="#gz"/></svg>Iboralar va grammatika</h2>
+   <p>Kundalik iboralarni tinglang (🔊), keyin Masha bilan mashq qiling. Urgʻuli boʻgʻin belgi bilan koʻrsatilgan: молоко́.</p>
+   <div class="tabs" role="group" aria-label="Boʻlim"><button type="button" data-tab="ph" aria-pressed="true">Iboralar</button><button type="button" data-tab="gr" aria-pressed="false">Grammatika</button></div>
+   <div class="cards" id="cards"></div>
+  </section>
+ </div>
+</div>
+
+<style>
+.comp{border-top:1.5px solid var(--line);background:var(--bg);padding:10px clamp(12px,3vw,24px) 12px}
+.cbox{max-width:812px;margin:0 auto}
+.stat{margin:0 0 8px;font-size:14px;color:var(--mut);font-weight:700}
+.stat.bad{color:var(--err)}
+.scene{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:14px;font-weight:700}
+.scene .pill{background:var(--blue);color:#fff;border-radius:999px;padding:6px 12px}
+.scene button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:13.5px}
+.row{display:flex;gap:8px;align-items:flex-end;border:2px solid var(--line);border-radius:26px;padding:5px;background:var(--card)}
+.row:focus-within{border-color:var(--blue2)}
+.row textarea{flex:1;border:0;background:none;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.5;resize:none;outline:none;padding:9px 4px;max-height:200px}
+.ib{width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;flex:none}
+.mic{background:var(--sky);color:var(--blue2)}
+.mic[aria-pressed=true]{background:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #e0364c33}}
+.go{background:var(--blue);color:#fff}
+.go:disabled{opacity:.35;cursor:default}
+.go.busy{background:var(--red)}
+.foot{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:7px;font-size:13px;color:var(--mut)}
+.foot .hint{margin-inline-start:auto}
+@media(max-width:600px){.foot .hint{display:none}}
+.toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 6px 6px 18px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:700;box-shadow:0 6px 24px #0003;z-index:5}
+.toast button{background:var(--gold);color:#14213d;border:0;border-radius:999px;min-height:38px;padding:0 14px;font-weight:800}
+</style>
+<form class="comp" id="form">
+ <div class="cbox">
+  <p class="stat" id="stat">Serverga ulanmoqda…</p>
+  <div class="scene" id="sceneBar" hidden><span class="pill" id="sceneName"></span><button type="button" id="sceneEnd">Yakunlash va baho olish</button><button type="button" id="sceneOff">Erkin suhbatga qaytish</button></div>
+  <div class="row">
+   <button type="button" class="ib mic" id="mic" aria-pressed="false" aria-label="Rus tilida gapirib yozish" title="Rus tilida gapiring" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+   <textarea id="ta" rows="1" placeholder="Rus yoki oʻzbek tilida yozing…" aria-label="Xabar"></textarea>
+   <button type="submit" class="ib go" id="go" aria-label="Yuborish" disabled></button>
+  </div>
+  <div class="foot"><span>Javoblarni Gemini AI yozadi va u xato qilishi mumkin.</span><span class="hint">Enter — yuborish, Shift+Enter — yangi qator</span></div>
+ </div>
+</form>
+</main>
+</div>
+<div class="toast" id="toast" hidden><span id="toastT"></span><button type="button" id="undo">Qaytarish</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+{
+const SCENES=[
+ {id:'tanishuv',e:'👋',n:'Tanishuv',ru:'Знакомство'},
+ {id:'dokon',e:'🛍️',n:'Doʻkonda',ru:'В магазине'},
+ {id:'kafe',e:'☕',n:'Kafeda',ru:'В кафе'},
+ {id:'yol',e:'🗺️',n:'Yoʻl soʻrash',ru:'Как пройти?'},
+ {id:'shifokor',e:'🩺',n:'Shifokorda',ru:'У врача'},
+ {id:'mehmonxona',e:'🏨',n:'Mehmonxonada',ru:'В гостинице'},
+ {id:'telefon',e:'📞',n:'Telefonda',ru:'По телефону'},
+ {id:'ish',e:'💼',n:'Ish suhbati',ru:'Собеседование'}
+];
+const TOPICS=[
+ {n:'Oʻzim haqimda',q:'Keling, rus tilida oʻzim haqimda gaplashamiz. Menga oddiy savollar bering.'},
+ {n:'Kunlik tartib',q:'Rus tilida kunlik tartibim haqida gapirishni oʻrgatib qoʻying. Savollar bilan boshlang.'},
+ {n:'Sevimli taomlar',q:'Keling, rus tilida taomlar va sevimli ovqatlarim haqida suhbatlashamiz.'},
+ {n:'Oila',q:'Rus tilida oilam haqida gapirishni mashq qilmoqchiman.'},
+ {n:'Sayohat',q:'Keling, rus tilida sayohat haqida gaplashamiz.'},
+ {n:'Salomlashish',q:'Rus tilida rasmiy va doʻstona salomlashishning farqini oʻrgating.'}
+];
+const PH=[
+ {e:'👋',n:'Salomlashish va tanishuv',p:[['Здра́вствуйте!','Zdravstvuyte!','Assalomu alaykum! (rasmiy)'],['Приве́т!','Privet!','Salom! (doʻstona)'],['Как вас зову́т?','Kak vas zovut?','Ismingiz nima?'],['Меня́ зову́т …','Menya zovut …','Mening ismim …'],['О́чень прия́тно!','Ochen priyatno!','Tanishganimdan xursandman!'],['Как дела́?','Kak dela?','Ishlaringiz qalay?']]},
+ {e:'🛍️',n:'Doʻkonda',p:[['Ско́лько э́то сто́ит?','Skolko eto stoit?','Bu qancha turadi?'],['Да́йте, пожа́луйста, …','Dayte, pojaluysta, …','Iltimos, … bering'],['Мо́жно посмотре́ть?','Mojno posmotret?','Koʻrsam boʻladimi?'],['Мо́жно оплати́ть ка́ртой?','Mojno oplatit kartoy?','Karta bilan toʻlasa boʻladimi?'],['Э́то сли́шком до́рого.','Eto slishkom dorogo.','Bu juda qimmat.'],['Спаси́бо, я возьму́.','Spasibo, ya vozmu.','Rahmat, olaman.']]},
+ {e:'☕',n:'Kafe va restoranda',p:[['Меню́, пожа́луйста.','Menyu, pojaluysta.','Menyuni bering, iltimos.'],['Я хочу́ заказа́ть …','Ya xochu zakazat …','Men … buyurtma qilmoqchiman.'],['Мне чай, пожа́луйста.','Mne chay, pojaluysta.','Menga choy, iltimos.'],['Без са́хара.','Bez saxara.','Shakarsiz.'],['Счёт, пожа́луйста.','Schyot, pojaluysta.','Hisobni bering, iltimos.'],['Бы́ло о́чень вку́сно!','Bylo ochen vkusno!','Juda mazali boʻldi!']]},
+ {e:'🗺️',n:'Yoʻl soʻrash',p:[['Извини́те, где …?','Izvinite, gde …?','Kechirasiz, … qayerda?'],['Как дойти́ до метро́?','Kak doyti do metro?','Metroga qanday borsam boʻladi?'],['Э́то далеко́?','Eto daleko?','Bu uzoqmi?'],['Иди́те пря́мо.','Idite pryamo.','Toʻgʻriga yuring.'],['Поверни́те напра́во / нале́во.','Povernite napravo / nalevo.','Oʻngga / chapga buriling.'],['Я заблуди́лся.','Ya zabludilsya.','Men adashib qoldim.']]},
+ {e:'🩺',n:'Shifokorda va yordam',p:[['Мне пло́хо.','Mne ploxo.','Ahvolim yomon.'],['У меня́ боли́т голова́.','U menya bolit golova.','Boshim ogʻriyapti.'],['Вы́зовите врача́!','Vyzovite vracha!','Shifokor chaqiring!'],['Где апте́ка?','Gde apteka?','Dorixona qayerda?'],['Помоги́те!','Pomogite!','Yordam bering!'],['У меня́ аллерги́я на …','U menya allergiya na …','Menda …ga allergiya bor.']]},
+ {e:'🎓',n:'Oʻqish va ish',p:[['Я учу́сь в университе́те.','Ya uchus v universitete.','Men universitetda oʻqiyman.'],['Я рабо́таю …','Ya rabotayu …','Men … boʻlib ishlayman.'],['У меня́ есть вопро́с.','U menya yest vopros.','Mening savolim bor.'],['Повтори́те, пожа́луйста.','Povtorite, pojaluysta.','Takrorlang, iltimos.'],['Говори́те ме́дленнее, пожа́луйста.','Govorite medlenneye, pojaluysta.','Sekinroq gapiring, iltimos.'],['Я не понима́ю.','Ya ne ponimayu.','Tushunmayapman.']]}
+];
+const GR=[
+ {e:'⚖️',n:'Rod — soʻzlarning jinsi',h:'<p>Rus tilida har bir ot uch jinsdan biriga ega. Uni odatda soʻz oxiridan bilish mumkin:</p><ul><li><b>Erkak jinsi</b> — undosh yoki -й: <b>стол, дом, чай</b></li><li><b>Ayol jinsi</b> — -а, -я: <b>ма́ма, ко́мната, неде́ля</b></li><li><b>Oʻrta jins</b> — -о, -е: <b>окно́, мо́ре, молоко́</b></li></ul><p>Sifatlar jinsga moslashadi: <b>но́вый</b> дом, <b>но́вая</b> кни́га, <b>но́вое</b> окно́.</p>',q:'Rus tilida rod (soʻzlarning jinsi) mavzusini oddiy qilib tushuntiring va menga 3 ta kichik mashq bering.'},
+ {e:'🔁',n:'Padejlar — kelishiklar',h:'<p>Rus tilida 6 ta kelishik bor, ular soʻz oxirini oʻzgartiradi. Eng koʻp ishlatiladiganlari:</p><ul><li><b>Кто? Что?</b> — э́то <b>Москва́</b></li><li><b>Кого́? Что?</b> — я ви́жу <b>Москву́</b></li><li><b>Где?</b> — я живу́ в <b>Москве́</b></li></ul><p>Boshlanishiga shu uchtasini yaxshi oʻrganish kifoya.</p>',q:'Rus tilidagi padejlarni (kelishiklarni) oʻzbek kelishiklari bilan solishtirib, oddiy misollar bilan tushuntiring.'},
+ {e:'⏳',n:'Fe’l zamonlari',h:'<p>Rus tilida 3 ta zamon bor:</p><ul><li><b>Hozirgi:</b> я <b>чита́ю</b> — men oʻqiyapman</li><li><b>Oʻtgan:</b> я <b>чита́л / чита́ла</b> — men oʻqidim (erkak / ayol)</li><li><b>Kelasi:</b> я <b>бу́ду чита́ть</b> — men oʻqiyman</li></ul><p>Oʻtgan zamonda fe’l gapiruvchining jinsiga qarab oʻzgaradi!</p>',q:'Rus tilida fe’l zamonlarini oddiy tushuntiring va «читать», «говорить» fe’llari bilan mashq qildiring.'},
+ {e:'👥',n:'Ko‘plik shakli',h:'<p>Koʻplikda odatda soʻz oxiri oʻzgaradi:</p><ul><li><b>-ы:</b> стол → <b>столы́</b>, ко́мната → <b>ко́мнаты</b></li><li><b>-и:</b> кни́га → <b>кни́ги</b>, ру́чка → <b>ру́чки</b></li><li><b>-а / -я:</b> окно́ → <b>о́кна</b>, мо́ре → <b>моря́</b></li></ul><p>Istisnolar ham bor: <b>челове́к → лю́ди</b>, <b>ребёнок → де́ти</b>.</p>',q:'Rus tilida otlarning koʻplik shaklini qanday yasashni tushuntiring va menga mashq bering.'}
+];
+const MINI='<svg viewBox="0 0 60 80"><use href="#mt"/></svg>';
+const I_SEND='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+const I_STOP='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>';
+const I_SPK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const MDCSS=`.b{font-size:16.5px;line-height:1.6;color:var(--ink);overflow-wrap:break-word}
+.b>:first-child{margin-top:0}.b>:last-child{margin-bottom:0}
+p,ul,ol{margin:.55em 0}ul,ol{padding-inline-start:1.3em}li{margin:.2em 0}
+h1,h2,h3,h4{font-size:1.1em;margin:1em 0 .4em;font-weight:800}
+strong{font-weight:800;color:var(--blue2)}em{color:var(--mut)}del{color:var(--err)}
+a{color:var(--blue2)}
+code{font-family:ui-monospace,monospace;font-size:.9em;background:var(--sky);padding:.1em .35em;border-radius:5px}
+pre{background:var(--sky);padding:12px 14px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:.8em 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:start;vertical-align:top}
+th{background:var(--sky)}
+blockquote{margin:.8em 0;padding:.1em 1em;border-inline-start:3px solid var(--gold);color:var(--mut)}
+hr{border:0;border-top:1px solid var(--line);margin:1em 0}`;
+const PCFG={FORBID_TAGS:['style','form','button','input','select','textarea','option','img','iframe','video','audio','svg','math'],FORBID_ATTR:['style','color','bgcolor','id']};
+const KEY='govori.v1';
+const NAMES={uz:'Masha'};
+
+const $=i=>document.getElementById(i);
+const ta=$('ta'),go=$('go'),list=$('list'),sc=$('sc'),empty=$('empty'),stat=$('stat');
+let level='a',scene='',msgs=[],busy=false,ctrl=null,aiState='wait',prev=null,toastTimer=0,live=null,raf=0,hooked=false,view='chat',tab='ph',speaking=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+function clean(m){const o={role:m.role,content:m.content||''};for(const k of ['stopped','trunc','cut','err'])if(m[k])o[k]=m[k];return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({msgs:msgs.filter(m=>m.role==='user'||m.content).slice(-60).map(clean),level,scene}))}catch(e){}}
+
+/* ---------- Ovoz: tinglash (TTS) ---------- */
+const canTTS='speechSynthesis' in window;
+function ruVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^ru/i.test(x.lang)&&/google|natural|online/i.test(x.name))||v.find(x=>/^ru/i.test(x.lang))||null}catch(e){return null}}
+if(canTTS){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}}
+function plainRu(text){
+  return text.replace(/```[\s\S]*?```/g,' ').split('\n')
+    .filter(l=>/[а-яё]/i.test(l)&&!/^\s*✏️/.test(l))
+    .map(l=>l.replace(/~~[^~]*~~/g,'').replace(/\([^)]*[a-zʻ'][^)]*\)/gi,'').replace(/[*_`#>|]/g,'').replace(/\u0301/g,'').trim())
+    .filter(Boolean).join(' ');
+}
+function speak(text,b){
+  if(!canTTS)return;
+  if(speaking===b){speechSynthesis.cancel();return}
+  speechSynthesis.cancel();
+  const t=text.replace(/\u0301/g,'').replace(/…/g,'');if(!t.trim())return;
+  const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';u.rate=level==='a'?0.85:0.95;const v=ruVoice();if(v)u.voice=v;
+  const off=()=>{if(speaking===b){speaking=null;b&&b.setAttribute('aria-pressed','false')}};
+  u.onend=off;u.onerror=off;speaking=b;b&&b.setAttribute('aria-pressed','true');speechSynthesis.speak(u);
+}
+
+/* ---------- Mikrofon: gapirib yozish ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recBase='';
+if(SR){
+  $('mic').hidden=false;
+  $('mic').addEventListener('click',()=>{
+    if(rec){rec.stop();return}
+    try{
+      rec=new SR();rec.lang='ru-RU';rec.interimResults=true;rec.continuous=false;recBase=ta.value?ta.value.replace(/\s*$/,' '):'';
+      rec.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript;ta.value=recBase+s;autoGrow();setGo()};
+      rec.onend=()=>{rec=null;$('mic').setAttribute('aria-pressed','false');ta.focus()};
+      rec.onerror=()=>{};
+      rec.start();$('mic').setAttribute('aria-pressed','true');
+    }catch(e){rec=null}
+  });
+}
+
+function setGo(){
+  go.disabled=busy?false:(aiState!=='ok'||!ta.value.trim());
+  go.classList.toggle('busy',busy);
+  go.innerHTML=busy?I_STOP:I_SEND;
+  go.setAttribute('aria-label',busy?'Toʻxtatish':'Yuborish');
+}
+function setStat(){
+  stat.hidden=aiState==='ok';
+  stat.className='stat'+(aiState==='none'||aiState==='nokey'?' bad':'');
+  stat.textContent=aiState==='wait'?'Serverga ulanmoqda…':aiState==='none'?'Server bilan aloqa yoʻq. Birozdan keyin sahifani yangilang.':aiState==='nokey'?'Serverda Gemini API kaliti sozlanmagan — Vercel sozlamalarida GEMINI_API_KEY qoʻshing.':'';
+  setGo();
+}
+function autoGrow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,200)+'px'}
+function nearBottom(){return sc.scrollHeight-sc.scrollTop-sc.clientHeight<140}
+function toBottom(){sc.scrollTop=sc.scrollHeight}
+
+function drawStatic(){
+  $('scenes').innerHTML=SCENES.map(s=>`<button type="button" class="sc" data-sc="${s.id}" aria-pressed="${s.id===scene}"><span class="ic" aria-hidden="true">${s.e}</span><span><b>${esc(s.n)}</b><span>${esc(s.ru)}</span></span></button>`).join('');
+  $('chips').innerHTML=TOPICS.map((x,i)=>`<button type="button" class="chip" data-tp="${i}">${esc(x.n)}</button>`).join('');
+  for(const b of document.querySelectorAll('.lv button'))b.setAttribute('aria-pressed',String(b.dataset.lv===level));
+  const s=SCENES.find(x=>x.id===scene);
+  $('sceneBar').hidden=!s;if(s)$('sceneName').textContent=`${s.e} ${s.n} · ${s.ru}`;
+}
+function drawLib(){
+  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',String(b.dataset.tab===tab));
+  if(tab==='ph'){
+    $('cards').innerHTML=PH.map((c,i)=>`<article class="card"><h3><span class="e" aria-hidden="true">${c.e}</span>${esc(c.n)}</h3>${c.p.map((p,j)=>`<div class="ph"><span class="ru">${esc(p[0])}</span><span class="tr">${esc(p[1])}</span><span class="uz">${esc(p[2])}</span>${canTTS?`<button type="button" class="sp" data-say="${i}.${j}" aria-pressed="false" aria-label="Tinglash: ${esc(p[1])}">${I_SPK}</button>`:''}</div>`).join('')}<div class="acts"><button type="button" class="act q" data-prac="${i}">Masha bilan mashq qilish</button></div></article>`).join('');
+  }else{
+    $('cards').innerHTML=GR.map((g,i)=>`<article class="card gr"><h3><span class="e" aria-hidden="true">${g.e}</span>${esc(g.n)}</h3>${g.h}<div class="acts"><button type="button" class="act q" data-grq="${i}">Masha bilan oʻrganish</button></div></article>`).join('');
+  }
+}
+function setView(v){
+  view=v;$('libBtn').setAttribute('aria-pressed',String(v==='lib'));
+  $('lib').hidden=v!=='lib';list.hidden=v==='lib';
+  empty.hidden=v==='lib'||msgs.length>0;
+  if(v==='lib')drawLib();
+  sc.scrollTop=v==='lib'?0:sc.scrollHeight;
+}
+
+function hook(){
+  if(hooked||!window.DOMPurify)return;hooked=true;
+  DOMPurify.addHook('afterSanitizeAttributes',n=>{if(n.tagName==='A'){const h=n.getAttribute('href')||'';if(/^https:\/\//i.test(h)){n.setAttribute('target','_blank');n.setAttribute('rel','noopener noreferrer')}else n.removeAttribute('href')}});
+}
+function fill(body,text){
+  if(!text){body.textContent='';return}
+  if(!window.marked||!window.DOMPurify){body.textContent=text;return}
+  hook();
+  try{body.innerHTML=DOMPurify.sanitize(marked.parse(text,{gfm:true,breaks:true}),PCFG)}catch(e){body.textContent=text}
+}
+function copy(text,b){const old=b.textContent;try{navigator.clipboard.writeText(text).then(()=>{b.textContent='Nusxalandi';setTimeout(()=>{b.textContent=old},1400)},()=>{})}catch(e){}}
+function btn(html,cls,fn){const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.addEventListener('click',fn);return b}
+function userEl(m){const d=document.createElement('div');d.className='msg me';const b=document.createElement('div');b.className='bub';b.textContent=m.content;d.append(b);return d}
+function botEl(m,last){
+  const d=document.createElement('div');d.className='msg bot';
+  d.innerHTML=`<div class="av" aria-hidden="true">${MINI}</div><div class="body"><div class="who">Masha</div><div class="mdw"><div class="host"></div><div class="dots" hidden><span></span><span></span><span></span><em>yozmoqda…</em></div></div><div class="meta"></div></div>`;
+  const root=d.querySelector('.host').attachShadow({mode:'open'});
+  root.innerHTML=`<style>${MDCSS}</style><div class="b"></div>`;
+  const body=root.querySelector('.b'),dots=d.querySelector('.dots');
+  const isLive=busy&&last;
+  fill(body,m.content);
+  dots.hidden=!(isLive&&!m.content);
+  d.querySelector('.mdw').hidden=!m.content&&!isLive;
+  meta(d.querySelector('.meta'),m,last);
+  if(isLive)live={m,body,dots};
+  return d;
+}
+const ERR={limit:'Hozir soʻrovlar juda koʻp. Birozdan keyin qayta yozing.',nokey:'Serverda Gemini API kaliti sozlanmagan.',blocked:'Bu xabarga javob bera olmadim. Boshqacha yozib koʻring.',fail:'Javob olishda xatolik yuz berdi.'};
+function meta(el,m,last){
+  el.textContent='';
+  if(busy&&last)return;
+  if(m.err){
+    const p=document.createElement('p');p.className='errm';p.textContent=ERR[m.err]||ERR.fail;el.append(p);
+    if(last&&aiState==='ok'){const r=document.createElement('div');r.className='acts';r.append(btn('Qayta urinish','act',retry));el.append(r)}
+    return;
+  }
+  if(m.stopped||m.trunc||m.cut){const p=document.createElement('p');p.className='flag';p.textContent=m.stopped?'Toʻxtatildi.':m.trunc?'Javob qisqartirildi. «Продолжай» deb yozing.':'Javob oʻrtasida toʻxtab qoldi.';el.append(p)}
+  if(!m.content)return;
+  const row=document.createElement('div');row.className='acts';
+  const ru=plainRu(m.content);
+  if(canTTS&&ru){const sb=btn(I_SPK+'Tinglash','act say',ev=>speak(ru,ev.currentTarget));sb.setAttribute('aria-pressed','false');row.append(sb)}
+  if(last&&aiState==='ok')row.append(
+    btn('Tarjima qil','act q',()=>ask('Oxirgi xabaringizni oʻzbekchaga toʻliq tarjima qilib bering.')),
+    btn('Soddaroq','act q',()=>ask('Iltimos, soddaroq va sekinroq yozing, qisqa gaplar bilan.')),
+    btn('Qanday javob beray?','act q',()=>ask('Bunga rus tilida qanday javob bersam boʻladi? 2 ta variant koʻrsating.'))
+  );
+  row.append(btn('Nusxalash','act',ev=>copy(m.content,ev.currentTarget)));
+  el.append(row);
+}
+function renderAll(){
+  live=null;
+  empty.hidden=view==='lib'||msgs.length>0;
+  list.textContent='';
+  msgs.forEach((m,i)=>list.append(m.role==='user'?userEl(m):botEl(m,i===msgs.length-1)));
+}
+function sched(){
+  if(raf)return;
+  raf=requestAnimationFrame(()=>{raf=0;if(!live)return;const st=nearBottom();fill(live.body,live.m.content);live.dots.hidden=!!live.m.content;if(st)toBottom()});
+}
+
+async function send(text){
+  text=(text||'').trim();
+  if(!text||busy||aiState!=='ok')return;
+  if(view!=='chat')setView('chat');
+  if(rec)rec.stop();
+  msgs.push({role:'user',content:text});
+  const a={role:'assistant',content:''};msgs.push(a);
+  busy=true;const c=new AbortController();ctrl=c;
+  ta.value='';autoGrow();setGo();renderAll();toBottom();
+  const history=msgs.slice(0,-1).filter(m=>m.content).slice(-30).map(m=>({role:m.role,content:m.content}));
+  try{
+    const res=await fetch('/api/rus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({level,scene,messages:history}),signal:c.signal});
+    if(!res.ok||!res.body){let j=null;try{j=await res.json()}catch(e){}throw {code:(j&&j.error)||'fail'}}
+    const rd=res.body.getReader(),dec=new TextDecoder();let buf='',end='';
+    for(;;){
+      const {value,done}=await rd.read();if(done)break;
+      buf+=dec.decode(value,{stream:true});
+      for(let i=buf.indexOf('\n');i>=0;i=buf.indexOf('\n')){
+        const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line)continue;
+        let ev;try{ev=JSON.parse(line)}catch(e){continue}
+        if(typeof ev.d==='string'){a.content+=ev.d;sched()}
+        else if(ev.error)throw {code:ev.error};
+        else if(ev.end)end=ev.end;
+      }
+    }
+    if(end==='max')a.trunc=1;
+    else if(end==='blocked')a.err='blocked';
+    else if(end!=='ok'){if(a.content)a.cut=1;else a.err='fail'}
+  }catch(e){
+    if(c.signal.aborted)a.stopped=1;
+    else{const code=e&&e.code;a.err=['limit','nokey','blocked'].includes(code)?code:'fail';if(code==='nokey'){aiState='nokey';setStat()}}
+  }
+  busy=false;ctrl=null;
+  const stick=nearBottom();
+  renderAll();if(stick)toBottom();setGo();save();
+}
+function ask(q){
+  if(busy||aiState!=='ok'){ta.value=q;autoGrow();setGo();ta.focus();return}
+  send(q);
+}
+function retry(){
+  if(busy)return;
+  const a=msgs[msgs.length-1];if(a&&a.role==='assistant')msgs.pop();
+  const u=msgs[msgs.length-1];
+  if(u&&u.role==='user'){msgs.pop();send(u.content)}else renderAll();
+}
+function toast(msg,fn){
+  const el=$('toast');$('toastT').textContent=msg;
+  $('undo').onclick=()=>{fn();el.hidden=true;clearTimeout(toastTimer)};
+  el.hidden=false;clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{el.hidden=true;prev=null},8000);
+}
+function startScene(id){
+  const s=SCENES.find(x=>x.id===id);if(!s)return;
+  if(busy&&ctrl)ctrl.abort();
+  scene=id;drawStatic();save();
+  ask(`Keling, «${s.n}» (${s.ru}) vaziyatini oʻynaymiz! Siz rolni boshlang.`);
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-sc],[data-tp],[data-say],[data-prac],[data-grq],[data-lv],[data-tab]');if(!t)return;
+  const d=t.dataset;
+  if(d.sc)startScene(d.sc);
+  else if(d.tp)ask(TOPICS[+d.tp].q);
+  else if(d.say){const [i,j]=d.say.split('.').map(Number);speak(PH[i].p[j][0],t)}
+  else if(d.prac){const c=PH[+d.prac];ask(`«${c.n}» mavzusidagi iboralarni mashq qilmoqchiman: ${c.p.map(p=>p[0].replace(/\u0301/g,'')).join(', ')}. Shu iboralar bilan qisqa suhbat qiling va meni sinab koʻring.`)}
+  else if(d.grq)ask(GR[+d.grq].q);
+  else if(d.lv){level=d.lv;drawStatic();save()}
+  else if(d.tab){tab=d.tab;drawLib()}
+});
+$('libBtn').addEventListener('click',()=>setView(view==='lib'?'chat':'lib'));
+$('sceneEnd').addEventListener('click',()=>ask('Vaziyatni yakunlaylik. Menga oʻzbek tilida baho bering: nima yaxshi chiqdi, nimani yaxshilash kerak va 3 ta foydali ibora.'));
+$('sceneOff').addEventListener('click',()=>{scene='';drawStatic();save()});
+$('new').addEventListener('click',()=>{
+  if(busy&&ctrl)ctrl.abort();
+  if(canTTS)speechSynthesis.cancel();
+  if(view!=='chat')setView('chat');
+  if(!msgs.length&&!scene)return;
+  prev={msgs,scene};msgs=[];scene='';drawStatic();renderAll();save();ta.focus();
+  toast('Suhbat tozalandi',()=>{if(prev){msgs=prev.msgs;scene=prev.scene;prev=null;drawStatic();renderAll();save();toBottom()}});
+});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(busy){if(ctrl)ctrl.abort();return}send(ta.value)});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)send(ta.value)}});
+ta.addEventListener('input',()=>{autoGrow();setGo()});
+
+const s0=load();
+level=['a','b','c'].includes(s0.level)?s0.level:'a';
+scene=SCENES.some(x=>x.id===s0.scene)?s0.scene:'';
+msgs=Array.isArray(s0.msgs)?s0.msgs.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string'):[];
+drawStatic();renderAll();setStat();toBottom();
+fetch('/api/health',{cache:'no-store'}).then(r=>r.json()).then(j=>{aiState=j&&j.ok?'ok':'nokey'}).catch(()=>{aiState='none'}).finally(()=>{setStat();renderAll();toBottom()});
+}
+</script>
+</body>
+</html>

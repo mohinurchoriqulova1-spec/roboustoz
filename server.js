@@ -14,12 +14,18 @@ try {
 
 const chat = require('./api/chat.js');
 const health = require('./api/health.js');
+const rus = require('./api/rus.js');
 const PORT = Number(process.env.PORT) || 3000;
 
 http.createServer(async (req, res) => {
   const p = new URL(req.url, 'http://localhost').pathname;
   if (p === '/api/chat') return chat(req, res);
   if (p === '/api/health') return health(req, res);
+  if (p === '/api/rus') return rus(req, res);
+  if (req.method === 'GET' && (p === '/rus' || p === '/rus/')) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(fs.readFileSync(path.join(__dirname, 'rus', 'index.html')));
+  }
   if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return res.end(fs.readFileSync(path.join(__dirname, 'index.html')));
