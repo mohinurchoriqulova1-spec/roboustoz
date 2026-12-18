@@ -1,6 +1,16 @@
 {
-  "regions": ["fra1"],
+  "regions": [
+    "fra1"
+  ],
   "functions": {
-    "api/chat.js": { "maxDuration": 60 }
+    "api/chat.js": {
+      "maxDuration": 60
+    },
+    "api/rus.js": {
+      "maxDuration": 60
+    },
+    "api/telefon.js": {
+      "maxDuration": 60
+    }
   }
 }

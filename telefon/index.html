@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobi — telefoningiz boʻyicha maslahatchi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#e4f4ff;--bg2:#cdebff;--card:#fff;--ink:#0d2a46;--mut:#4d6a86;--line:#cfe5f7;--sky:#2fb3ff;--sky2:#0a8de0;--deep:#0d2a46;--coral:#ff7a59;--sun:#ffd25a;--mint:#2bd49b;--err:#c62828}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Manrope',system-ui,sans-serif;overflow:hidden;height:100dvh}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+h1,h2,h3{font-family:'Baloo 2','Manrope',sans-serif;line-height:1.05;margin:0;font-weight:800}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <!-- Mobi: tabassum qilayotgan telefoncha -->
+ <symbol id="mobi" viewBox="0 0 64 80"><rect x="8" y="4" width="48" height="72" rx="12" fill="#0d2a46"/><rect x="12" y="10" width="40" height="58" rx="8" fill="#2fb3ff"/><rect x="26" y="6.5" width="12" height="2.4" rx="1.2" fill="#1d4a72"/><circle cx="24" cy="32" r="4.2" fill="#fff"/><circle cx="40" cy="32" r="4.2" fill="#fff"/><circle cx="25" cy="33" r="2.2" fill="#0d2a46"/><circle cx="41" cy="33" r="2.2" fill="#0d2a46"/><path d="M24 44q8 7 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18.5" cy="41" r="3" fill="#ff7a59" opacity=".8"/><circle cx="45.5" cy="41" r="3" fill="#ff7a59" opacity=".8"/></symbol>
+ <symbol id="cloud" viewBox="0 0 120 60"><path d="M22 54h76a20 20 0 0 0 0-40 28 28 0 0 0-52-4 20 20 0 0 0-24 22 12 12 0 0 0 0 22z" fill="#fff"/></symbol>
+</svg>
+
+<style>
+.page{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1fr);align-items:center;gap:28px;padding:20px 28px;position:relative;overflow:hidden}
+.bgdeco{position:absolute;inset:0;pointer-events:none}
+.bgdeco svg{position:absolute}
+@keyframes drift{to{transform:translateX(30px)}}
+.bgdeco .c1{animation:drift 14s ease-in-out infinite alternate}
+.bgdeco .c2{animation:drift 18s ease-in-out infinite alternate-reverse}
+.intro{align-self:center;justify-self:end;max-width:400px;position:relative}
+.intro .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-weight:700;font-size:14px;box-shadow:0 4px 14px #0a8de01f}
+.intro .badge svg{width:22px;height:28px}
+.intro h1{font-size:clamp(40px,4.4vw,60px);margin:16px 0 12px;color:var(--deep)}
+.intro h1 span{color:var(--sky2)}
+.intro p{color:var(--mut);font-size:17px;margin:0 0 20px}
+.dev{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 10px 30px #0a8de01a}
+.dev b{display:block;font-size:14px;margin-bottom:8px}
+.dev .seg{display:flex;gap:6px}
+.dev .seg button{flex:1;border:2px solid var(--line);background:var(--bg);border-radius:14px;min-height:46px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.dev .seg button[aria-pressed=true]{background:var(--sky2);border-color:var(--sky2);color:#fff}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--deep)}
+.feat span{background:#ffffffb3;border-radius:999px;padding:5px 12px}
+</style>
+<div class="page">
+ <div class="bgdeco" aria-hidden="true">
+  <svg class="c1" style="left:4%;top:8%" width="200" height="100"><use href="#cloud"/></svg>
+  <svg class="c2" style="right:6%;top:4%" width="150" height="75"><use href="#cloud"/></svg>
+  <svg class="c1" style="right:14%;bottom:6%" width="230" height="115"><use href="#cloud"/></svg>
+  <svg class="c2" style="left:12%;bottom:10%" width="130" height="65"><use href="#cloud"/></svg>
+  <svg style="left:46%;top:-180px" width="520" height="520"><circle cx="260" cy="260" r="260" fill="#ffffff55"/></svg>
+ </div>
+
+ <section class="intro">
+  <span class="badge"><svg aria-hidden="true"><use href="#mobi"/></svg>Mobi · telefon maslahatchisi</span>
+  <h1>Telefoningiz boʻyicha <span>har qanday savol</span></h1>
+  <p>Qaysi telefonni olish, batareya tez tugashi, xotira toʻlib qolishi, internet, kamera sozlamalari, firibgarlardan himoya — Mobi oddiy tilda, qadam-baqadam tushuntiradi.</p>
+  <div class="dev"><b>Sizning telefoningiz:</b><div class="seg" role="group" aria-label="Telefon turi"><button type="button" data-dev="android" aria-pressed="false">🤖 Android</button><button type="button" data-dev="iphone" aria-pressed="false">🍏 iPhone</button><button type="button" data-dev="" aria-pressed="true">Bilmayman</button></div></div>
+  <div class="feat"><span>📷 Skrinshot yuboring</span><span>🎤 Gapirib soʻrang</span><span>🇺🇿 🇷🇺 🇬🇧</span></div>
+ </section>
+
+<style>
+.phone{justify-self:center;width:100%;max-width:430px;height:min(880px,calc(100dvh - 40px));background:var(--deep);border-radius:54px;padding:12px;box-shadow:0 30px 60px #0a4f8a40,inset 0 0 0 2px #2b4d70;position:relative}
+.phone::before{content:'';position:absolute;right:-4px;top:150px;width:4px;height:70px;background:#1d3d60;border-radius:0 3px 3px 0}
+.scr{height:100%;background:var(--bg);border-radius:43px;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;position:relative}
+.sbar{display:flex;align-items:center;justify-content:space-between;padding:12px 28px 4px;font-weight:800;font-size:14px;background:#fff}
+.island{width:110px;height:30px;background:var(--deep);border-radius:20px;position:absolute;left:50%;top:10px;transform:translateX(-50%)}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.ahead{display:flex;align-items:center;gap:10px;padding:8px 16px 10px;background:#fff;border-bottom:1.5px solid var(--line)}
+.ahead .av{width:42px;height:42px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;flex:none}
+.ahead .av svg{width:26px;height:33px}
+.ahead .nm{flex:1;min-width:0}
+.ahead .nm b{display:block;font-size:16px;line-height:1.2}
+.ahead .nm small{color:var(--mint);font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:5px}
+.ahead .nm small::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.ahead .nm small.wait{color:var(--mut)}.ahead .nm small.wait::before{background:var(--mut)}
+.ahead .nm small.bad{color:var(--err)}.ahead .nm small.bad::before{background:var(--err)}
+.hbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;flex:none}
+.hbtn:hover{background:var(--bg2)}
+.chat{overflow-y:auto;overflow-x:hidden;padding:14px 14px 10px;scrollbar-width:thin}
+@media(max-width:1100px){.page{grid-template-columns:minmax(0,1fr) minmax(0,430px)}.side{display:none!important}}
+@media(max-width:760px){
+ body{overflow:hidden}
+ .page{display:block;padding:0}
+ .intro,.bgdeco{display:none}
+ .phone{max-width:none;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+ .phone::before,.island{display:none}
+ .scr{border-radius:0}
+ .sbar{display:none}
+}
+</style>
+ <div class="phone">
+  <div class="scr">
+   <div class="sbar" aria-hidden="true"><span id="clock">9:41</span><span class="island"></span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#0d2a46"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#0d2a46"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#0d2a46"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#0d2a46"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#0d2a46"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.5" fill="#2bd49b"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#0d2a46"/></svg></span></div>
+   <div class="ahead">
+    <span class="av" aria-hidden="true"><svg><use href="#mobi"/></svg></span>
+    <div class="nm"><b>Mobi</b><small id="stat" class="wait">ulanmoqda…</small></div>
+    <button type="button" class="hbtn" id="wizBtn" aria-label="Menga mos telefon topish" title="Menga mos telefon topish"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button type="button" class="hbtn" id="new" aria-label="Yangi suhbat" title="Yangi suhbat"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+   </div>
+<style>
+.empty{padding:6px 2px 10px;text-align:center}
+.hello{position:relative;width:170px;margin:4px auto 8px}
+.hello svg.m{width:110px;height:138px;display:block;margin:0 auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hello .bub{position:absolute;right:-50px;top:-2px;background:#fff;border-radius:16px 16px 16px 4px;padding:6px 12px;font-weight:800;font-size:14px;box-shadow:0 4px 14px #0a8de026}
+.empty h2{font-size:26px;color:var(--deep)}
+.empty p{color:var(--mut);font-size:14.5px;margin:4px 8px 14px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:start}
+.qc{border:0;background:#fff;border-radius:18px;padding:10px 12px;min-height:64px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 10px #0a8de014;font-weight:700;font-size:13.5px;line-height:1.25;text-align:start}
+.qc:hover{box-shadow:0 0 0 2px var(--sky) inset}
+.qc .e{width:36px;height:36px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:19px;flex:none}
+.qc.hot{background:var(--sky2);color:#fff}.qc.hot .e{background:#ffffff33}
+.list{display:flex;flex-direction:column;gap:14px}
+.msg.me{align-self:flex-end;max-width:86%;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.bubm{background:var(--sky2);color:#fff;padding:9px 14px;border-radius:20px 20px 6px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600;font-size:15px}
+.msg.me img{max-width:200px;max-height:220px;border-radius:16px;display:block;border:3px solid var(--sky2)}
+.imgtag{font-size:13px;color:var(--mut);font-weight:700}
+.msg.bot{max-width:94%}
+.mdw{contain:paint;overflow:auto;background:#fff;border-radius:6px 20px 20px 20px;padding:10px 14px;box-shadow:0 3px 10px #0a8de014}
+.dots{display:flex;gap:5px;padding:4px 2px}
+.dots span{width:8px;height:8px;border-radius:50%;background:var(--sky);animation:bl 1s infinite ease-in-out}
+.dots span:nth-child(2){animation-delay:.15s;background:var(--coral)}.dots span:nth-child(3){animation-delay:.3s;background:var(--sun)}
+@keyframes bl{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.errm{color:var(--err);margin:6px 2px;font-size:13.5px;font-weight:700}
+.flag{color:var(--mut);font-size:12.5px;margin:6px 2px 0}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.act{border:0;background:#fff;border-radius:999px;padding:0 12px;min-height:36px;font-size:13px;font-weight:700;color:var(--sky2);box-shadow:0 2px 8px #0a8de014}
+.act:hover{background:var(--sky2);color:#fff}
+</style>
+   <div class="chat" id="sc">
+    <section class="empty" id="empty">
+     <div class="hello"><svg class="m" aria-hidden="true"><use href="#mobi"/></svg><span class="bub">Salom! 👋</span></div>
+     <h2>Men — Mobi</h2>
+     <p>Telefoningiz haqida istalgan savolni bering yoki muammo skrinshotini yuboring.</p>
+     <div class="qgrid" id="qgrid"></div>
+    </section>
+    <div class="list" id="list" aria-live="polite"></div>
+   </div>
+<style>
+.comp{background:#fff;border-top:1.5px solid var(--line);padding:8px 10px 12px}
+.prev{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-size:13px;font-weight:700;color:var(--mut)}
+.prev img{width:46px;height:46px;object-fit:cover;border-radius:10px}
+.prev button{margin-inline-start:auto;border:0;background:var(--bg);border-radius:999px;min-height:32px;padding:0 10px;font-weight:700;font-size:12.5px}
+.row{display:flex;align-items:flex-end;gap:6px;background:var(--bg);border-radius:26px;padding:4px}
+.row:focus-within{box-shadow:0 0 0 2px var(--sky) inset}
+.row textarea{flex:1;border:0;background:none;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.45;resize:none;outline:none;padding:9px 4px;max-height:140px}
+.ib{width:42px;height:42px;border:0;border-radius:50%;display:grid;place-items:center;flex:none;background:none;color:var(--sky2)}
+.ib:hover{background:#fff}
+.mic[aria-pressed=true]{background:var(--coral);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #ff7a5933}}
+.go{background:var(--sky2);color:#fff}
+.go:hover{background:var(--deep)}
+.go:disabled{opacity:.35;cursor:default}
+.go.busy{background:var(--coral)}
+.note{text-align:center;font-size:11.5px;color:var(--mut);margin:6px 0 0}
+</style>
+   <form class="comp" id="form">
+    <div class="prev" id="prev" hidden><img id="prevImg" alt="Yuboriladigan rasm"><span>Rasm biriktirildi</span><button type="button" id="prevX">Olib tashlash</button></div>
+    <div class="row">
+     <button type="button" class="ib" id="att" aria-label="Rasm yoki skrinshot biriktirish" title="Rasm / skrinshot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></button>
+     <input type="file" id="file" accept="image/*" hidden>
+     <textarea id="ta" rows="1" placeholder="Savolingizni yozing…" aria-label="Savolingiz"></textarea>
+     <button type="button" class="ib mic" id="mic" aria-pressed="false" aria-label="Gapirib soʻrash" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+     <button type="submit" class="ib go" id="go" aria-label="Yuborish" disabled></button>
+    </div>
+    <p class="note">Javoblarni Gemini AI yozadi va xato qilishi mumkin. Narxlar taxminiy.</p>
+   </form>
+  </div>
+ </div>
+
+<style>
+.side{align-self:center;max-width:380px;display:flex;flex-direction:column;gap:14px;position:relative}
+.wiz{background:#fff;border-radius:26px;padding:20px;box-shadow:0 14px 36px #0a8de01f}
+.wiz h3{font-size:24px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.wiz>p{color:var(--mut);font-size:14px;margin:0 0 12px}
+.wiz label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:40px;padding:0 12px;font-weight:700;font-size:13.5px}
+.opts button[aria-pressed=true]{background:var(--sky2);border-color:var(--sky2);color:#fff}
+.cta{margin-top:16px;width:100%;border:0;border-radius:16px;background:var(--coral);color:#fff;font-weight:800;font-size:16px;min-height:52px;box-shadow:0 6px 0 #d9573a}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #d9573a}
+.tip{background:var(--deep);color:#e6f4ff;border-radius:22px;padding:16px 18px;font-size:14px}
+.tip b{color:var(--sun);display:block;font-family:'Baloo 2',sans-serif;font-size:18px;margin-bottom:4px}
+.sheet{position:fixed;inset:0;background:#0d2a4680;display:grid;align-items:end;justify-items:center;z-index:20;padding:12px}
+.sheet .wiz{max-width:440px;width:100%;max-height:calc(100dvh - 24px);overflow:auto}
+.sheet .x{float:right;border:0;background:var(--bg);border-radius:50%;width:40px;height:40px;font-size:18px}
+@media(min-width:761px){.sheet{align-items:center}}
+</style>
+ <aside class="side" aria-label="Telefon tanlash">
+  <div class="wiz" id="wizSide"></div>
+  <div class="tip"><b>💡 Kun maslahati</b><span id="tipT"></span></div>
+ </aside>
+</div>
+<div class="sheet" id="sheet" hidden><div class="wiz" id="wizSheet" role="dialog" aria-modal="true" aria-label="Menga mos telefon topish"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+{
+const QUICK=[
+ {e:'📱',n:'Menga mos telefon',wiz:1,hot:1},
+ {e:'🔋',n:'Batareya tez tugayapti',q:'Telefonim batareyasi juda tez tugayapti. Nima qilsam boʻladi?'},
+ {e:'🐢',n:'Telefon sekin ishlayapti',q:'Telefonim sekinlashib qoldi, qotib qolyapti. Qanday tezlashtirsam boʻladi?'},
+ {e:'💾',n:'Xotira toʻlib qoldi',q:'Telefon xotirasi toʻlib qoldi. Nimalarni oʻchirsam xavfsiz va qanday joy boʻshatsam boʻladi?'},
+ {e:'📶',n:'Internet / Wi‑Fi muammosi',q:'Telefonimda internet sekin yoki Wi‑Fi ulanmayapti. Nima qilay?'},
+ {e:'🔒',n:'Xavfsizlik va firibgarlar',q:'Telefonimni viruslar va firibgarlardan qanday himoya qilaman? Nimalarga ehtiyot boʻlish kerak?'},
+ {e:'📸',n:'Yaxshi surat olish',q:'Telefon kamerasida chiroyli surat olish uchun qanday sozlamalar va maslahatlar bor?'},
+ {e:'☁️',n:'Zaxira nusxa (backup)',q:'Telefonimdagi rasmlar, kontaktlar va xabarlarning zaxira nusxasini qanday olaman?'},
+ {e:'🌡️',n:'Telefon qizib ketyapti',q:'Telefonim tez-tez qizib ketyapti. Bu xavflimi va nima qilish kerak?'},
+ {e:'👶',n:'Bolalar uchun nazorat',q:'Bolam uchun telefonda ota-ona nazoratini qanday sozlayman?'}
+];
+const TIPS=['Telefonni 20–80% oraligʻida quvvatlab tursangiz, batareya uzoqroq xizmat qiladi.','Hech kimga SMS orqali kelgan kodni aytmang — bank xodimlari ham uni soʻramaydi.','Ilovalarni faqat Google Play yoki App Store’dan oʻrnating, notanish APK fayllardan saqlaning.','Haftada bir marta telefonni oʻchirib-yoqish koʻp kichik nosozliklarni tuzatadi.','Muhim rasmlarning zaxira nusxasini bulutda saqlang — telefon yoʻqolsa ham ular qoladi.'];
+const BUDGET=[['1–2 mln','1–2 million soʻm'],['2–4 mln','2–4 million soʻm'],['4–7 mln','4–7 million soʻm'],['7 mln+','7 million soʻmdan yuqori']];
+const PRIO=[['📸','Kamera'],['🔋','Batareya'],['🎮','Oʻyinlar'],['💬','Oddiy foydalanish'],['👴','Ota-onam uchun']];
+const OSO=[['Android','Android'],['iPhone','iPhone'],['Farqi yoʻq','Farqi yoʻq']];
+const MINI='<svg viewBox="0 0 64 80" width="22" height="28"><use href="#mobi"/></svg>';
+const I_SEND='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+const I_STOP='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>';
+const MDCSS=`.b{font-size:15.5px;line-height:1.58;color:var(--ink);overflow-wrap:break-word}
+.b>:first-child{margin-top:0}.b>:last-child{margin-bottom:0}
+p,ul,ol{margin:.5em 0}ul,ol{padding-inline-start:1.3em}li{margin:.25em 0}li::marker{color:var(--sky2);font-weight:800}
+h1,h2,h3,h4{font-size:1.08em;margin:.9em 0 .35em;font-weight:800;color:var(--deep)}
+strong{font-weight:800;color:var(--sky2)}a{color:var(--sky2)}
+code{font-family:ui-monospace,monospace;font-size:.9em;background:var(--bg);padding:.1em .35em;border-radius:5px}
+pre{background:var(--bg);padding:10px 12px;border-radius:12px;overflow-x:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:.7em 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:start;vertical-align:top}th{background:var(--bg)}
+blockquote{margin:.7em 0;padding:.4em .9em;border-radius:10px;background:#fff4e0;color:var(--ink)}
+hr{border:0;border-top:1px solid var(--line);margin:1em 0}`;
+const PCFG={FORBID_TAGS:['style','form','button','input','select','textarea','option','img','iframe','video','audio','svg','math'],FORBID_ATTR:['style','color','bgcolor','id']};
+const KEY='mobi.v1';
+
+const $=i=>document.getElementById(i);
+const ta=$('ta'),go=$('go'),list=$('list'),sc=$('sc');
+let device='',msgs=[],busy=false,ctrl=null,aiState='wait',live=null,raf=0,hooked=false,img=null,W={b:'',p:'',o:'Farqi yoʻq'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');device=['android','iphone'].includes(o.device)?o.device:'';msgs=Array.isArray(o.msgs)?o.msgs.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string'):[]}catch(e){}}
+function clean(m){const o={role:m.role,content:m.content||''};for(const k of ['stopped','trunc','cut','err'])if(m[k])o[k]=m[k];if(m.img)o.img=1;return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({device,msgs:msgs.filter(m=>m.role==='user'||m.content).slice(-60).map(clean)}))}catch(e){}}
+
+function tick(){const d=new Date();$('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+tick();setInterval(tick,20000);
+$('tipT').textContent=TIPS[new Date().getDate()%TIPS.length];
+
+function drawDev(){for(const b of document.querySelectorAll('[data-dev]'))b.setAttribute('aria-pressed',String(b.dataset.dev===device))}
+function drawQuick(){$('qgrid').innerHTML=QUICK.map((q,i)=>`<button type="button" class="qc${q.hot?' hot':''}" data-q="${i}"><span class="e" aria-hidden="true">${q.e}</span>${esc(q.n)}</button>`).join('')}
+function wizHtml(close){
+  const og=(k,arr,lab)=>`<div class="opts" role="group" aria-label="${lab}">${arr.map(a=>`<button type="button" data-w="${k}" data-v="${esc(a[1])}" aria-pressed="${W[k]===a[1]}">${esc(k==='p'?a[0]+' '+a[1]:a[0])}</button>`).join('')}</div>`;
+  return `${close?'<button type="button" class="x" data-close aria-label="Yopish">✕</button>':''}<h3>📱 Menga mos telefon</h3><p>3 ta savolga javob bering — Mobi sizga 2–3 ta variant tavsiya qiladi.</p><label>Byudjet</label>${og('b',BUDGET,'Byudjet')}<label>Eng muhimi</label>${og('p',PRIO,'Eng muhimi')}<label>Tizim</label>${og('o',OSO,'Tizim')}<button type="button" class="cta" data-wgo>Telefon topish →</button>`;
+}
+function drawWiz(){$('wizSide').innerHTML=wizHtml(false);if(!$('sheet').hidden)$('wizSheet').innerHTML=wizHtml(true)}
+function openSheet(){$('wizSheet').innerHTML=wizHtml(true);$('sheet').hidden=false;const f=$('wizSheet').querySelector('button[data-w]');if(f)f.focus()}
+function closeSheet(){$('sheet').hidden=true}
+function wizGo(){
+  const b=W.b||'aniq emas',p=W.p||'umumiy foydalanish',o=W.o||'Farqi yoʻq';
+  closeSheet();
+  ask(`Menga yangi telefon tanlashda yordam bering. Byudjet: ${b}. Eng muhimi: ${p}. Tizim: ${o}. 2–3 ta variant tavsiya qiling, har birining afzalligi va kamchiligini ayting.`);
+}
+
+/* mikrofon (o'zbek / rus / ingliz) */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recBase='';
+if(SR){$('mic').hidden=false;$('mic').addEventListener('click',()=>{
+  if(rec){rec.stop();return}
+  try{rec=new SR();rec.lang=/[а-яё]/i.test(ta.value)?'ru-RU':'uz-UZ';rec.interimResults=true;recBase=ta.value?ta.value.replace(/\s*$/,' '):'';
+    rec.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript;ta.value=recBase+s;autoGrow();setGo()};
+    rec.onend=()=>{rec=null;$('mic').setAttribute('aria-pressed','false');ta.focus()};rec.onerror=()=>{};
+    rec.start();$('mic').setAttribute('aria-pressed','true')}catch(e){rec=null}})}
+
+/* rasm biriktirish: 1280px gacha kichraytirib JPEG qilamiz */
+$('att').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async()=>{
+  const f=$('file').files[0];$('file').value='';if(!f||!/^image\//.test(f.type))return;
+  try{
+    const bmp=await createImageBitmap(f);const k=Math.min(1,1280/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const url=c.toDataURL('image/jpeg',.82);img={mime:'image/jpeg',data:url.split(',')[1],url};
+    $('prevImg').src=url;$('prev').hidden=false;setGo();ta.focus();
+  }catch(e){img=null}
+});
+$('prevX').addEventListener('click',()=>{img=null;$('prev').hidden=true;setGo()});
+
+function setGo(){
+  go.disabled=busy?false:(aiState!=='ok'||(!ta.value.trim()&&!img));
+  go.classList.toggle('busy',busy);go.innerHTML=busy?I_STOP:I_SEND;
+  go.setAttribute('aria-label',busy?'Toʻxtatish':'Yuborish');
+}
+function setStat(){
+  const s=$('stat');
+  s.className=aiState==='ok'?'':aiState==='wait'?'wait':'bad';
+  s.textContent=busy?'yozmoqda…':aiState==='ok'?'onlayn':aiState==='wait'?'ulanmoqda…':aiState==='nokey'?'API kalit sozlanmagan':'server bilan aloqa yoʻq';
+  setGo();
+}
+function autoGrow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'}
+function nearBottom(){return sc.scrollHeight-sc.scrollTop-sc.clientHeight<120}
+function toBottom(){sc.scrollTop=sc.scrollHeight}
+function hook(){if(hooked||!window.DOMPurify)return;hooked=true;DOMPurify.addHook('afterSanitizeAttributes',n=>{if(n.tagName==='A'){const h=n.getAttribute('href')||'';if(/^https:\/\//i.test(h)){n.setAttribute('target','_blank');n.setAttribute('rel','noopener noreferrer')}else n.removeAttribute('href')}})}
+function fill(body,text){
+  if(!text){body.textContent='';return}
+  if(!window.marked||!window.DOMPurify){body.textContent=text;return}
+  hook();try{body.innerHTML=DOMPurify.sanitize(marked.parse(text,{gfm:true,breaks:true}),PCFG)}catch(e){body.textContent=text}
+}
+function btn(t,fn){const b=document.createElement('button');b.type='button';b.className='act';b.textContent=t;b.addEventListener('click',fn);return b}
+function copy(text,b){const o=b.textContent;try{navigator.clipboard.writeText(text).then(()=>{b.textContent='Nusxalandi ✓';setTimeout(()=>{b.textContent=o},1400)},()=>{})}catch(e){}}
+function userEl(m){
+  const d=document.createElement('div');d.className='msg me';
+  if(m.imgUrl){const i=document.createElement('img');i.src=m.imgUrl;i.alt='Yuborilgan rasm';d.append(i)}
+  else if(m.img){const t=document.createElement('span');t.className='imgtag';t.textContent='📷 Rasm yuborilgan';d.append(t)}
+  if(m.content){const b=document.createElement('div');b.className='bubm';b.textContent=m.content;d.append(b)}
+  return d;
+}
+function botEl(m,last){
+  const d=document.createElement('div');d.className='msg bot';
+  d.innerHTML=`<div class="mdw"><div class="host"></div><div class="dots" hidden><span></span><span></span><span></span></div></div><div class="meta"></div>`;
+  const root=d.querySelector('.host').attachShadow({mode:'open'});
+  root.innerHTML=`<style>${MDCSS}</style><div class="b"></div>`;
+  const body=root.querySelector('.b'),dots=d.querySelector('.dots');
+  const isLive=busy&&last;
+  fill(body,m.content);dots.hidden=!(isLive&&!m.content);
+  d.querySelector('.mdw').hidden=!m.content&&!isLive;
+  meta(d.querySelector('.meta'),m,last);
+  if(isLive)live={m,body,dots};
+  return d;
+}
+const ERR={limit:'Hozir soʻrovlar juda koʻp. Birozdan keyin qayta yozing.',nokey:'Serverda Gemini API kaliti sozlanmagan.',blocked:'Bu xabarga javob bera olmadim. Boshqacha yozib koʻring.',fail:'Javob olishda xatolik yuz berdi.'};
+function meta(el,m,last){
+  el.textContent='';if(busy&&last)return;
+  if(m.err){const p=document.createElement('p');p.className='errm';p.textContent=ERR[m.err]||ERR.fail;el.append(p);
+    if(last&&aiState==='ok'){const r=document.createElement('div');r.className='acts';r.append(btn('Qayta urinish',retry));el.append(r)}return}
+  if(m.stopped||m.trunc||m.cut){const p=document.createElement('p');p.className='flag';p.textContent=m.stopped?'Toʻxtatildi.':m.trunc?'Javob qisqartirildi. «Davom et» deb yozing.':'Javob oʻrtasida toʻxtab qoldi.';el.append(p)}
+  if(!m.content)return;
+  const row=document.createElement('div');row.className='acts';
+  if(last&&aiState==='ok')row.append(btn('Yordam berdi 👍',()=>ask('Rahmat, yordam berdi!')),btn('Ishlamadi 🤔',()=>ask('Bu yordam bermadi. Boshqa yechim bormi?')),btn('Soddaroq',()=>ask('Iltimos, buni soddaroq tushuntiring.')));
+  row.append(btn('Nusxalash',ev=>copy(m.content,ev.currentTarget)));
+  el.append(row);
+}
+function renderAll(){live=null;$('empty').hidden=msgs.length>0;list.textContent='';msgs.forEach((m,i)=>list.append(m.role==='user'?userEl(m):botEl(m,i===msgs.length-1)))}
+function sched(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!live)return;const st=nearBottom();fill(live.body,live.m.content);live.dots.hidden=!!live.m.content;if(st)toBottom()})}
+
+async function send(text){
+  text=(text||'').trim();
+  if((!text&&!img)||busy||aiState!=='ok')return;
+  if(rec)rec.stop();
+  const pic=img;img=null;$('prev').hidden=true;
+  const um={role:'user',content:text||(pic?'Bu rasmga qarab yordam bering.':'')};if(pic){um.img=1;um.imgUrl=pic.url}
+  msgs.push(um);const a={role:'assistant',content:''};msgs.push(a);
+  busy=true;const c=new AbortController();ctrl=c;
+  ta.value='';autoGrow();setStat();renderAll();toBottom();
+  const history=msgs.slice(0,-1).filter(m=>m.content).slice(-30).map(m=>({role:m.role,content:m.content}));
+  try{
+    const body={device,messages:history};if(pic)body.image={mime:pic.mime,data:pic.data};
+    const res=await fetch('/api/telefon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});
+    if(!res.ok||!res.body){let j=null;try{j=await res.json()}catch(e){}throw {code:(j&&j.error)||'fail'}}
+    const rd=res.body.getReader(),dec=new TextDecoder();let buf='',end='';
+    for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
+      for(let i=buf.indexOf('\n');i>=0;i=buf.indexOf('\n')){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line)continue;
+        let ev;try{ev=JSON.parse(line)}catch(e){continue}
+        if(typeof ev.d==='string'){a.content+=ev.d;sched()}else if(ev.error)throw {code:ev.error};else if(ev.end)end=ev.end}}
+    if(end==='max')a.trunc=1;else if(end==='blocked')a.err='blocked';else if(end!=='ok'){if(a.content)a.cut=1;else a.err='fail'}
+  }catch(e){
+    if(c.signal.aborted)a.stopped=1;
+    else{const code=e&&e.code;a.err=['limit','nokey','blocked'].includes(code)?code:'fail';if(code==='nokey')aiState='nokey'}
+  }
+  if(ctrl===c){busy=false;ctrl=null}
+  const stick=nearBottom();renderAll();if(stick)toBottom();setStat();save();
+}
+function ask(q){if(busy||aiState!=='ok'){ta.value=q;autoGrow();setGo();ta.focus();return}send(q)}
+function retry(){if(busy)return;const a=msgs[msgs.length-1];if(a&&a.role==='assistant')msgs.pop();const u=msgs[msgs.length-1];if(u&&u.role==='user'){msgs.pop();send(u.content)}else renderAll()}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-dev],[data-q],[data-w],[data-wgo],[data-close]');if(!t)return;const d=t.dataset;
+  if(d.dev!==undefined){device=d.dev;drawDev();save()}
+  else if(d.q!==undefined){const q=QUICK[+d.q];if(q.wiz){if(window.innerWidth>1100)$('wizSide').scrollIntoView({behavior:'smooth'});else openSheet()}else ask(q.q)}
+  else if(d.w){W[d.w]=d.v;drawWiz()}
+  else if(d.wgo!==undefined)wizGo();
+  else if(d.close!==undefined)closeSheet();
+});
+$('wizBtn').addEventListener('click',()=>{if(window.innerWidth>1100){const b=$('wizSide').querySelector('button');if(b)b.focus()}else openSheet()});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('new').addEventListener('click',()=>{if(busy&&ctrl){ctrl.abort();busy=false;ctrl=null}msgs=[];renderAll();save();setStat();ta.focus()});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(busy){if(ctrl)ctrl.abort();return}send(ta.value)});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)send(ta.value)}});
+ta.addEventListener('input',()=>{autoGrow();setGo()});
+
+load();drawDev();drawQuick();drawWiz();renderAll();setStat();toBottom();
+fetch('/api/health',{cache:'no-store'}).then(r=>r.json()).then(j=>{aiState=j&&j.ok?'ok':'nokey'}).catch(()=>{aiState='none'}).finally(()=>{setStat();renderAll();toBottom()});
+}
+</script>
+</body>
+</html>
