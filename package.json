@@ -1,0 +1,8 @@
+{
+  "name": "roboustoz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RoboUstoz — robototexnika asoslarini o'rgatuvchi Gemini chat-boti (Vercel)",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
