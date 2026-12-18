@@ -128,7 +128,9 @@ async function handleChat(req, res) {
   // Asosiy model band bo'lsa (503/429/404), zaxira modellarni navbat bilan sinaymiz
   const models = [MODEL, ...FALLBACKS.filter(m => m !== MODEL)];
   let up, detail = '';
+  let used = '';
   for (const model of models) {
+    used = model;
     const at = new AbortController();
     const onAbort = () => at.abort();
     ac.signal.addEventListener('abort', onAbort);
@@ -207,7 +209,7 @@ async function handleChat(req, res) {
   if (finish === 'MAX_TOKENS') end = 'max';
   else if (/BLOCK|SAFETY|PROHIBITED|SPII|RECITATION/.test(finish)) end = any ? 'cut' : 'blocked';
   else if (!any) end = 'empty';
-  emit({ end });
+  emit({ end, model: used, finish });
   res.end();
 }
 
