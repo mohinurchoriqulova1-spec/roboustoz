@@ -8,8 +8,8 @@ const MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
 const THINKING = (process.env.GEMINI_THINKING || '').trim(); // ixtiyoriy: low | medium | high
 const API_BASE = (process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
 // Zaxira modellar (vergul bilan): GEMINI_FALLBACKS=gemini-flash-latest,gemini-flash-lite-latest
-const FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest').split(',').map(x => x.trim()).filter(Boolean);
-const ATTEMPT_MS = Number(process.env.GEMINI_ATTEMPT_MS) || 15000;
+const FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-flash-lite-latest,gemini-flash-latest').split(',').map(x => x.trim()).filter(Boolean);
+const ATTEMPT_MS = Number(process.env.GEMINI_ATTEMPT_MS) || 10000;
 const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_10_MIN) || 40;
 
 const MAX_MESSAGES = 30;   // Gemini'ga yuboriladigan oxirgi xabarlar soni
