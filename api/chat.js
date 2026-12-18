@@ -9,6 +9,7 @@ const THINKING = (process.env.GEMINI_THINKING || '').trim(); // ixtiyoriy: low |
 const API_BASE = (process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
 // Zaxira modellar (vergul bilan): GEMINI_FALLBACKS=gemini-flash-latest,gemini-flash-lite-latest
 const FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest').split(',').map(x => x.trim()).filter(Boolean);
+const ATTEMPT_MS = Number(process.env.GEMINI_ATTEMPT_MS) || 15000;
 const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_10_MIN) || 40;
 
 const MAX_MESSAGES = 30;   // Gemini'ga yuboriladigan oxirgi xabarlar soni
@@ -128,18 +129,24 @@ async function handleChat(req, res) {
   const models = [MODEL, ...FALLBACKS.filter(m => m !== MODEL)];
   let up, detail = '';
   for (const model of models) {
+    const at = new AbortController();
+    const onAbort = () => at.abort();
+    ac.signal.addEventListener('abort', onAbort);
+    const timer = setTimeout(() => at.abort(), ATTEMPT_MS); // model juda sekin bo'lsa keyingisiga o'tamiz
     try {
       up = await fetch(`${API_BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
         body: JSON.stringify(payload),
-        signal: ac.signal
+        signal: at.signal
       });
     } catch (e) {
+      clearTimeout(timer);
       if (ac.signal.aborted) return;
-      console.error(`[gemini] ${model}: tarmoq xatosi:`, e.message);
+      console.error(`[gemini] ${model}: javob kelmadi:`, e.message);
       up = null; continue;
     }
+    clearTimeout(timer);
     if (up.ok) break;
     detail = await up.text().catch(() => '');
     console.error(`[gemini] ${model}: HTTP ${up.status}: ${detail.slice(0, 400)}`);
