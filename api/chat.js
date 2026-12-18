@@ -7,6 +7,8 @@ const API_KEY = (process.env.GEMINI_API_KEY || '').trim();
 const MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
 const THINKING = (process.env.GEMINI_THINKING || '').trim(); // ixtiyoriy: low | medium | high
 const API_BASE = (process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
+// Zaxira modellar (vergul bilan): GEMINI_FALLBACKS=gemini-flash-latest,gemini-flash-lite-latest
+const FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest').split(',').map(x => x.trim()).filter(Boolean);
 const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_10_MIN) || 40;
 
 const MAX_MESSAGES = 30;   // Gemini'ga yuboriladigan oxirgi xabarlar soni
@@ -122,29 +124,36 @@ async function handleChat(req, res) {
   const ac = new AbortController();
   res.on('close', () => { if (!res.writableEnded) ac.abort(); }); // foydalanuvchi "To'xtatish"ni bossa
 
-  let up;
-  try {
-    up = await fetch(`${API_BASE}/models/${encodeURIComponent(MODEL)}:streamGenerateContent?alt=sse`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
-      body: JSON.stringify(payload),
-      signal: ac.signal
-    });
-  } catch (e) {
-    if (ac.signal.aborted) return;
-    console.error('[gemini] tarmoq xatosi:', e.message);
-    return sendJson(res, 502, { error: 'fail' });
+  // Asosiy model band bo'lsa (503/429/404), zaxira modellarni navbat bilan sinaymiz
+  const models = [MODEL, ...FALLBACKS.filter(m => m !== MODEL)];
+  let up, detail = '';
+  for (const model of models) {
+    try {
+      up = await fetch(`${API_BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
+        body: JSON.stringify(payload),
+        signal: ac.signal
+      });
+    } catch (e) {
+      if (ac.signal.aborted) return;
+      console.error(`[gemini] ${model}: tarmoq xatosi:`, e.message);
+      up = null; continue;
+    }
+    if (up.ok) break;
+    detail = await up.text().catch(() => '');
+    console.error(`[gemini] ${model}: HTTP ${up.status}: ${detail.slice(0, 400)}`);
+    if (![404, 429, 500, 503].includes(up.status)) break;
   }
 
-  if (!up.ok) {
-    const detail = await up.text().catch(() => '');
-    console.error(`[gemini] HTTP ${up.status}: ${detail.slice(0, 600)}`);
+  if (!up || !up.ok) {
+    const status = up ? up.status : 0;
     let code = 'fail';
-    if (up.status === 429) code = 'limit';
-    else if (up.status === 401 || up.status === 403 || (up.status === 400 && /api[ _-]?key/i.test(detail))) code = 'nokey';
+    if (status === 429 || status === 503) code = 'limit';
+    else if (status === 401 || status === 403 || (status === 400 && /api[ _-]?key/i.test(detail))) code = 'nokey';
     let reason = '';
     try { reason = (JSON.parse(detail).error || {}).message || ''; } catch {}
-    return sendJson(res, up.status === 429 ? 429 : 502, { error: code, status: up.status, reason: reason.slice(0, 300) });
+    return sendJson(res, code === 'limit' ? 429 : 502, { error: code, status, reason: reason.slice(0, 300) });
   }
 
   res.writeHead(200, {
