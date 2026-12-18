@@ -142,7 +142,9 @@ async function handleChat(req, res) {
     let code = 'fail';
     if (up.status === 429) code = 'limit';
     else if (up.status === 401 || up.status === 403 || (up.status === 400 && /api[ _-]?key/i.test(detail))) code = 'nokey';
-    return sendJson(res, up.status === 429 ? 429 : 502, { error: code });
+    let reason = '';
+    try { reason = (JSON.parse(detail).error || {}).message || ''; } catch {}
+    return sendJson(res, up.status === 429 ? 429 : 502, { error: code, status: up.status, reason: reason.slice(0, 300) });
   }
 
   res.writeHead(200, {
