@@ -2,199 +2,379 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
 <title>Gitbek — Git va GitHub ustozi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fbf4e8;--grid:#efe2cc;--card:#fffdf8;--ink:#1d2a44;--mut:#5e6a80;--line:#eadcc4;--org:#f0602f;--org2:#ff8a5c;--teal:#13a89e;--vio:#7b61ff;--code:#1d2a44;--err:#c62828}
+:root{color-scheme:dark;--bg:#07080c;--s1:#0d0f16;--s2:#141722;--s3:#1b1f2d;--ln:#ffffff12;--ln2:#ffffff21;--tx:#eceef5;--mu:#8a90a4;--mu2:#646a7e;--vi:#8b7bff;--mi:#2fe0c8;--or:#ff7a45;--rd:#ff6b7a;--grad:linear-gradient(135deg,#8b7bff,#2fe0c8)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;overflow:hidden;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);
- background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--org);outline-offset:2px}
-h1,h2,h3{font-family:'Sora','Inter',sans-serif;line-height:1.1;margin:0;font-weight:800}
-code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+body{margin:0;background:var(--bg);color:var(--tx);font:15.5px/1.55 'Geist',system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--mi);outline-offset:2px}
+code,kbd,.mono{font-family:'Geist Mono',ui-monospace,monospace}
+kbd{font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--mu);background:#ffffff06}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.025em}
 [hidden]{display:none!important}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <!-- Gitbek: yuzli commit tugunchasi va tarmoqlar -->
- <symbol id="gb" viewBox="0 0 64 64"><path d="M14 60V40c0-8 6-10 12-14" stroke="#13a89e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 60V42c0-8-6-10-12-14" stroke="#7b61ff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="14" cy="60" r="4" fill="#13a89e"/><circle cx="50" cy="60" r="4" fill="#7b61ff"/><circle cx="32" cy="22" r="19" fill="#f0602f" stroke="#1d2a44" stroke-width="3"/><circle cx="25.5" cy="20" r="3" fill="#1d2a44"/><circle cx="38.5" cy="20" r="3" fill="#1d2a44"/><circle cx="26.5" cy="19" r="1" fill="#fff"/><circle cx="39.5" cy="19" r="1" fill="#fff"/><path d="M25 28q7 6 14 0" stroke="#1d2a44" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="20" cy="26" r="2.6" fill="#ffb199"/><circle cx="44" cy="26" r="2.6" fill="#ffb199"/></symbol>
- <symbol id="br" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3-11 6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+ <defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#2fe0c8"/></linearGradient></defs>
+ <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#lgG)"/><path d="M14 12v16M14 23c0-6 12-3.5 12-10" stroke="#07080c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="14" cy="11.5" r="3.6" fill="#07080c"/><circle cx="14" cy="28.5" r="3.6" fill="#07080c"/><circle cx="26" cy="12.5" r="3.6" fill="#07080c"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z"/></symbol>
+ <symbol id="i-les" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="8.5" r="2.2"/><path d="M6 7.7v8.6M18 10.7c0 3.6-5.5 3-10.6 6"/></symbol>
+ <symbol id="i-cmd" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7.5 10 2.5 2-2.5 2M12.5 15h4"/></symbol>
+ <symbol id="i-bug" viewBox="0 0 24 24"><path d="M10.3 4.9a2 2 0 0 1 3.4 0l7.2 12.4A2 2 0 0 1 19.2 20H4.8a2 2 0 0 1-1.7-2.7z"/><path d="M12 9.5v4M12 16.6v.1"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/></symbol>
+ <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19.5 12.5a7.5 7.5 0 1 1-2.2-5.8L20 9.3M20 4.5v4.8h-4.8"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+ <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 5-4.5 3.5 3 3-2.5 3.5 3"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4.5M5 4.5h11l-2 4 2 4H5"/></symbol>
+ <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M8.5 20.5h7M12 17v3.5"/></symbol>
+ <symbol id="i-lvl" viewBox="0 0 24 24"><path d="M5 19v-4M10 19v-8M15 19V8M20 19V4.5"/></symbol>
 </svg>
 
 <style>
-.top{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px clamp(12px,2.5vw,24px);background:#fffdf8e6;backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
-.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
-.brand svg{width:44px;height:44px;flex:none}
-.brand b{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;letter-spacing:-.02em}
-.brand b i{font-style:normal;color:var(--org)}
-.brand small{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-top:1px}
-.sg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
-.sg button{border:0;background:none;min-height:40px;padding:0 12px;font-weight:600;font-size:13.5px;color:var(--mut)}
-.sg button+button{border-inline-start:1.5px solid var(--line)}
-.sg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.tb{border:2px solid var(--ink);background:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;box-shadow:3px 3px 0 var(--ink)}
-.tb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.tb.o{background:var(--org);color:#fff}
-#sheetBtn{display:none}
-@media(max-width:1180px){#sheetBtn{display:flex}}
-@media(max-width:760px){.brand small{display:none}.sg button{padding:0 9px;font-size:12.5px}.tb span{display:none}.tb{padding:0 12px}}
-</style>
-<header class="top">
- <div class="brand"><svg aria-hidden="true"><use href="#gb"/></svg><div><b>Git<i>bek</i></b><small>Git va GitHub ustozi</small></div></div>
- <div class="sg" role="group" aria-label="Darajangiz"><button type="button" data-lv="yangi" aria-pressed="true">Yangi boshlovchi</button><button type="button" data-lv="orta" aria-pressed="false">Oʻrta</button><button type="button" data-lv="tajribali" aria-pressed="false">Tajribali</button></div>
- <div class="sg" role="group" aria-label="Kompyuteringiz"><button type="button" data-os="windows" aria-pressed="false">Windows</button><button type="button" data-os="mac" aria-pressed="false">macOS</button><button type="button" data-os="linux" aria-pressed="false">Linux</button></div>
- <button type="button" class="tb" id="sheetBtn">📋 <span>Shpargalka</span></button>
- <button type="button" class="tb o" id="new">＋ <span>Yangi suhbat</span></button>
-</header>
+/* ---------- Umumiy tuzilma: chap panel (rail) · yon oyna · chat · holat qatori ---------- */
+.app{height:100dvh;display:grid;grid-template-columns:68px auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;position:relative;isolation:isolate}
+.app::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(640px 420px at 18% -8%,#8b7bff24,transparent 70%),radial-gradient(560px 420px at 105% 105%,#2fe0c81c,transparent 70%),radial-gradient(400px 300px at 70% 30%,#ff7a450b,transparent 70%)}
 
-<style>
-.wrap{display:grid;grid-template-columns:270px minmax(0,1fr) 340px;gap:16px;padding:14px clamp(10px,2vw,20px);min-height:0}
-.panel{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);min-height:0}
-.path{overflow:auto;padding:16px 14px}
-.path h2,.cheat h2{font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.path h2 svg,.cheat h2 svg{width:20px;height:20px;color:var(--org)}
-.path .sub{font-size:13px;color:var(--mut);margin:0 0 10px}
+.rail{grid-row:1;grid-column:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;border-inline-end:1px solid var(--ln);background:#07080ccc}
+.rail .mark{width:38px;height:38px;margin-bottom:12px;flex:none}
+.ri{position:relative;width:56px;min-height:54px;border:0;background:none;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mu);font-size:10.5px;font-weight:500;transition:color .15s,background .15s}
+.ri .ic{width:22px;height:22px}
+.ri:hover{color:var(--tx);background:#ffffff08}
+.ri[aria-pressed=true]{color:var(--tx);background:#ffffff0d}
+.ri[aria-pressed=true]::before{content:'';position:absolute;left:-6px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--grad)}
+.ri .bd{position:absolute;top:7px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--mi);box-shadow:0 0 8px var(--mi)}
+.rail .sp{flex:1}
+.ri.mob{display:none}
+
+/* ---------- Yon oyna (darslar / buyruqlar / xatolar) ---------- */
+.side{grid-row:1;grid-column:2;width:312px;border-inline-end:1px solid var(--ln);background:#0b0c12e6;backdrop-filter:blur(10px);display:none;min-height:0}
+.app:not([data-pane=chat]) .side{display:flex}
+.pane{display:none;flex-direction:column;gap:12px;width:100%;overflow-y:auto;padding:18px 16px 24px}
+.app[data-pane=les] .pane[data-pane=les],.app[data-pane=cmd] .pane[data-pane=cmd],.app[data-pane=bug] .pane[data-pane=bug]{display:flex}
+.pane>*{flex:none}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ph h2{flex:1;font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);font-weight:600}
+.ph .x{display:none}
+.psub{margin:0;font-size:13.5px;color:var(--mu)}
+.bar{height:6px;border-radius:6px;background:#ffffff0d;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:6px;transition:width .4s}
+.pm{font-size:12px;color:var(--mi)}
 .graph{position:relative}
 .graph svg.g{position:absolute;left:0;top:0;pointer-events:none}
-.ls{position:relative;display:flex;align-items:center;gap:8px;height:58px;width:100%;border:0;background:none;text-align:start;padding:0 6px 0 58px;border-radius:12px}
-.ls:hover{background:#fff1e3}
-.ls .h{font-size:11.5px;color:var(--mut);display:block}
-.ls b{display:block;font-size:14px;line-height:1.25;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ls.done b::after{content:' ✓';color:var(--teal)}
-@media(max-width:1180px){.wrap{grid-template-columns:250px minmax(0,1fr)}.wrap>.cheat{display:none}.brand small{display:none}.tb span{display:none}.tb{padding:0 12px}}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px;padding:8px}
- .path{display:flex;gap:6px;overflow-x:auto;padding:8px;border-radius:14px;box-shadow:3px 3px 0 var(--ink)}
- .path h2,.path .sub,.graph svg.g{display:none}.graph{display:contents}
- .ls{flex:none;width:auto;height:auto;min-height:40px;padding:6px 12px;border:1.5px solid var(--line);background:#fff}
- .ls .h{display:none}.ls b{font-size:13.5px;white-space:nowrap;-webkit-line-clamp:1}}
+.ls{position:relative;display:flex;align-items:center;width:100%;height:56px;border:0;background:none;text-align:start;padding:0 8px 0 52px;border-radius:10px;color:var(--tx)}
+.ls:hover{background:#ffffff08}
+.ls .h{font-size:11px;color:var(--mu2);display:block}
+.ls .h em{font-style:normal;color:var(--mi)}
+.ls b{display:block;font-size:14px;font-weight:500;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ls.done b{color:var(--mu)}
+
+.ctabs{display:flex;gap:2px;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+.ctabs button{flex:none;border:0;background:none;padding:8px 10px;font-size:13px;font-weight:500;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px}
+.ctabs button[aria-pressed=true]{color:var(--tx);border-image:var(--grad) 1;border-bottom:2px solid}
+.cm{border:1px solid var(--ln);border-radius:12px;background:var(--s1);overflow:hidden}
+.cm .cl{display:flex;align-items:center;gap:8px;padding:9px 8px 9px 12px;background:#05060a;border-bottom:1px solid var(--ln)}
+.cm .cl code{flex:1;font-size:12.5px;color:#e9ebf3;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.cm .cl code::before{content:'$ ';color:var(--mi)}
+.cm .cl button{flex:none;border:0;background:none;color:var(--mu);width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+.cm .cl button:hover{background:#ffffff10;color:var(--tx)}
+.cm .cl .ic{width:16px;height:16px}
+.cm .cd{padding:8px 12px 10px;font-size:13.5px;color:#c9cdd9}
+.cm .cd .w{display:block;color:var(--or);font-size:12.5px;margin-top:2px}
+.cm .cd button{border:0;background:none;padding:0;margin-top:4px;color:var(--vi);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.cm .cd button .ic{width:14px;height:14px}
+.prac{border-radius:14px;padding:14px;background:linear-gradient(#0d0f16,#0d0f16) padding-box,var(--grad) border-box;border:1px solid transparent}
+.prac b{display:block;font-size:15px}
+.prac p{margin:4px 0 12px;font-size:13px;color:var(--mu)}
+.prac .two{display:flex;gap:8px}
+.prac button{flex:1;min-height:40px;border-radius:10px;font-weight:600;font-size:13.5px;border:1px solid var(--ln2);background:#ffffff08}
+.prac button.p{background:var(--grad);color:#07080c;border:0}
+.bg{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--ln);background:var(--s1);border-radius:12px;padding:11px 12px;color:var(--tx)}
+.bg:hover{border-color:var(--ln2);background:var(--s2)}
+.bg code{flex:none;font-size:11.5px;color:var(--or);background:#ff7a4514;border:1px solid #ff7a4533;border-radius:6px;padding:3px 7px}
+.bg span{flex:1;font-size:14px}
+.bg .ic{width:16px;height:16px;color:var(--mu2)}
+
+/* ---------- Chat ---------- */
+.main{grid-row:1;grid-column:3;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.top{display:flex;align-items:center;gap:12px;height:52px;padding:0 16px;border-bottom:1px solid var(--ln)}
+.tab{display:flex;align-items:center;gap:8px;height:52px;font-size:13.5px;color:var(--tx);border-bottom:2px solid;border-image:var(--grad) 1;margin-bottom:-1px;padding:0 4px}
+.tab .ic{width:16px;height:16px;color:var(--mi)}
+.tab .mono{color:var(--mu2);font-size:12px}
+.srch{flex:1;max-width:440px;margin-inline:auto;display:flex;align-items:center;gap:10px;height:36px;border:1px solid var(--ln);background:#ffffff06;border-radius:10px;padding:0 10px;color:var(--mu);font-size:13.5px;text-align:start}
+.srch:hover{border-color:var(--ln2);color:var(--tx)}
+.srch .ic{width:16px;height:16px}
+.srch span{flex:1}
+.nb{display:flex;align-items:center;gap:6px;height:36px;border:1px solid var(--ln2);background:#ffffff08;border-radius:10px;padding:0 12px;font-size:13.5px;font-weight:500}
+.nb:hover{background:#ffffff12}
+.nb .ic{width:16px;height:16px}
+.top{grid-row:1}.scr{grid-row:2;overflow-y:auto;overflow-x:hidden;padding:28px clamp(14px,4vw,40px) 18px}
+.col{max-width:780px;margin:0 auto}
+
+.empty{padding-top:clamp(0px,3vh,28px)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid var(--ln2);background:#ffffff06;font-size:12.5px;color:var(--mu)}
+.badge svg{width:20px;height:20px}
+.badge b{color:var(--tx);font-weight:600;font-family:'Geist Mono',monospace}
+.empty h1{font-size:clamp(30px,4.6vw,48px);font-weight:700;margin:16px 0 10px}
+.empty>p{color:var(--mu);margin:0 0 22px;max-width:56ch;font-size:16px}
+.term{border:1px solid var(--ln2);border-radius:14px;background:#05060acc;overflow:hidden;margin-bottom:16px;box-shadow:0 20px 60px -20px #8b7bff40}
+.term .tt{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--ln);font:12px 'Geist Mono',monospace;color:var(--mu2)}
+.term .tt i{width:10px;height:10px;border-radius:50%;background:#ffffff1a}
+.term .tt span{margin-inline-start:8px}
+.term pre{margin:0;padding:12px 14px 14px;font:13px/1.75 'Geist Mono',monospace;color:#e9ebf3;overflow:hidden}
+.term .ln{display:block;width:0;overflow:hidden;white-space:nowrap;animation:type .7s steps(var(--n)) forwards;animation-delay:var(--d)}
+.term .ln::first-letter{color:var(--mi)}
+.term .out{display:block;opacity:0;animation:fade .3s forwards;animation-delay:var(--d);color:var(--mu)}
+.term .ok{color:var(--mi)}
+.term .cur{display:inline-block;width:8px;height:15px;background:var(--mi);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes type{to{width:calc(var(--n) * 1ch + 1px)}}
+@keyframes fade{to{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.term .ln{width:auto}.term .out{opacity:1}}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.bn{position:relative;text-align:start;border:1px solid var(--ln);background:var(--s1);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:128px;color:var(--tx);overflow:hidden;transition:border-color .15s,transform .15s}
+.bn:hover{border-color:var(--ln2);transform:translateY(-2px)}
+.bn::after{content:'';position:absolute;inset:auto -30% -60% auto;width:120px;height:120px;border-radius:50%;background:var(--c,#8b7bff);filter:blur(40px);opacity:.18}
+.bn .ib2{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#ffffff0a;border:1px solid var(--ln);color:var(--c,#8b7bff)}
+.bn .ib2 .ic{width:18px;height:18px}
+.bn b{font-size:14.5px;font-weight:600}
+.bn small{display:block;color:var(--mu);font-size:12.5px;line-height:1.4;margin-top:2px}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--mu2);font-weight:600;margin:0 0 10px}
+.errs{display:flex;flex-wrap:wrap;gap:8px}
+.ec{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);background:#ffffff05;border-radius:10px;padding:7px 11px;font-size:13.5px}
+.ec:hover{border-color:#ff7a4566;background:#ff7a450d}
+.ec code{font-size:11.5px;color:var(--or)}
+
+.list{display:flex;flex-direction:column;gap:26px}
+.msg.me{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--ln)}
+.msg.me .pc{font:600 15px/1.5 'Geist Mono',monospace;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
+.msg.me .ut{white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.msg.me img{display:block;max-width:220px;max-height:220px;border-radius:10px;border:1px solid var(--ln2);margin-bottom:8px}
+.msg.me .itag{display:block;font-size:12.5px;color:var(--mu);margin-bottom:4px}
+.msg.bot .bh{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
+.msg.bot .bh svg{width:24px;height:24px}
+.msg.bot .bh b{font-family:'Geist Mono',monospace;font-weight:600}
+.msg.bot .bh span{color:var(--mu2);font-family:'Geist Mono',monospace;font-size:12px}
+.host{contain:paint;overflow:auto}
+.typing{display:flex;gap:5px;padding:6px 0}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--vi);animation:bl 1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s;background:#5eaee4}.typing i:nth-child(3){animation-delay:.3s;background:var(--mi)}
+@keyframes bl{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.errm{color:var(--rd);font-size:14px;margin:4px 0}
+.flag{color:var(--mu);font-size:13px;margin:8px 0 0}
+.tools{display:flex;gap:2px;margin-top:10px;margin-inline-start:-6px}
+.tl{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mu2);height:32px;padding:0 8px;border-radius:8px;font-size:12.5px}
+.tl:hover{background:#ffffff0a;color:var(--tx)}
+.tl .ic{width:16px;height:16px}
+.next{margin-top:14px;border-top:1px solid var(--ln)}
+.next .nh{display:flex;align-items:center;gap:6px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--mu2);font-weight:600;padding:12px 0 4px}
+.nq{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--ln);background:none;text-align:start;padding:11px 4px;font-size:14.5px;color:#d5d8e3}
+.nq .ic{width:16px;height:16px;color:var(--vi);transition:transform .15s}
+.nq:hover{color:#fff}
+.nq:hover .ic{transform:translateX(3px);color:var(--mi)}
+
+.comp{grid-row:3;position:relative;padding:8px clamp(12px,4vw,40px) 10px}
+.comp .col{position:relative}
+.box{display:flex;align-items:flex-end;gap:4px;padding:6px;border-radius:16px;background:linear-gradient(var(--s2),var(--s2)) padding-box,linear-gradient(135deg,#ffffff24,#ffffff0d) border-box;border:1px solid transparent;transition:background .2s}
+.box:focus-within{background:linear-gradient(var(--s2),var(--s2)) padding-box,var(--grad) border-box;box-shadow:0 0 0 4px #8b7bff1f}
+.box textarea{flex:1;border:0;background:none;color:var(--tx);font:16px/1.45 'Geist',sans-serif;resize:none;outline:none;padding:9px 6px;max-height:170px}
+.box textarea::placeholder{color:var(--mu2)}
+.ib{width:42px;height:42px;flex:none;border:0;border-radius:11px;background:none;color:var(--mu);display:grid;place-items:center}
+.ib:hover{background:#ffffff0d;color:var(--tx)}
+.mic[aria-pressed=true]{color:#07080c;background:var(--mi);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #2fe0c833}}
+.go{background:var(--grad);color:#07080c}
+.go:hover{background:var(--grad);filter:brightness(1.1);color:#07080c}
+.go:disabled{opacity:.3;cursor:default;filter:none}
+.go.busy{background:var(--tx)}
+.hints{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font-size:12px;color:var(--mu2)}
+.hints span{display:flex;align-items:center;gap:5px}
+.prev{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:6px;border:1px solid var(--ln);border-radius:12px;background:var(--s1);font-size:13px;color:var(--mu)}
+.prev img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.prev button{margin-inline-start:auto;border:1px solid var(--ln2);background:none;border-radius:8px;height:32px;padding:0 10px;font-size:12.5px}
+.slash{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:5;max-height:min(330px,46dvh);overflow-y:auto;padding:6px;border:1px solid var(--ln2);border-radius:14px;background:#11131bf2;backdrop-filter:blur(14px);box-shadow:0 18px 50px #0009}
+.slash .sh{padding:6px 10px 4px;font-size:11.5px;color:var(--mu2);text-transform:uppercase;letter-spacing:.09em}
+.slash button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:start;padding:9px 10px;border-radius:9px;font-size:14px;color:#cfd3df}
+.slash button code{min-width:96px;color:var(--mi);font-size:13px}
+.slash button[aria-selected=true]{background:#ffffff10;color:#fff}
+
+/* ---------- Holat qatori (pastki) ---------- */
+.status{grid-column:1/-1;grid-row:2;display:flex;align-items:stretch;height:30px;border-top:1px solid var(--ln);background:#0a0b10;font:12px 'Geist Mono',monospace;color:var(--mu);padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}
+.sb{display:flex;align-items:center;gap:6px;padding:0 10px;border:0;background:none;color:inherit;font:inherit;white-space:nowrap}
+.sb .ic{width:14px;height:14px}
+button.sb:hover{background:#ffffff0d;color:var(--tx)}
+.sb.br{background:var(--grad);color:#07080c;font-weight:600}
+.sb.grow{flex:1;padding:0}
+.st::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--mi)}.st.bad{color:var(--rd)}
+
+/* ---------- Ochiladigan menyular ---------- */
+.pop{position:fixed;z-index:30;min-width:230px;padding:6px;border:1px solid var(--ln2);border-radius:14px;background:#11131bf5;backdrop-filter:blur(14px);box-shadow:0 18px 50px #000a}
+.pop .poh{padding:6px 10px 6px;font-size:11.5px;color:var(--mu2);text-transform:uppercase;letter-spacing:.09em}
+.pop button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:start;padding:9px 10px;border-radius:9px}
+.pop button:hover,.pop button:focus-visible{background:#ffffff10;outline:none}
+.pop b{display:block;font-weight:500;font-size:14px}
+.pop small{display:block;color:var(--mu);font-size:12px}
+.pop span{flex:1}
+.pop .ck{width:16px;height:16px;color:var(--mi);visibility:hidden}
+.pop [aria-checked=true] .ck{visibility:visible}
+.pal{position:fixed;inset:0;z-index:40;background:#03040799;backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:min(14vh,120px) 12px 12px}
+.pbox{width:min(620px,100%);max-height:min(560px,76dvh);display:flex;flex-direction:column;border:1px solid var(--ln2);border-radius:18px;background:#0f1118f7;box-shadow:0 30px 90px #000c,0 0 0 1px #8b7bff22;overflow:hidden}
+.pin{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--ln)}
+.pin .ic{color:var(--mu)}
+.pin input{flex:1;height:54px;border:0;background:none;color:var(--tx);font:16px 'Geist',sans-serif;outline:none}
+.pl{overflow-y:auto;padding:6px}
+.pg{padding:10px 10px 4px;font-size:11.5px;color:var(--mu2);text-transform:uppercase;letter-spacing:.09em}
+.pi{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:start;padding:9px 10px;border-radius:10px;color:#d5d8e3}
+.pi .ic{width:17px;height:17px;color:var(--mu)}
+.pi .pt{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi.mo .pt{font-family:'Geist Mono',monospace;font-size:13px}
+.pi .ps{flex:none;max-width:45%;color:var(--mu2);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi[aria-selected=true]{background:#ffffff10;color:#fff}
+.pi[aria-selected=true] .ic{color:var(--mi)}
+.pe{color:var(--mu);padding:18px;text-align:center;margin:0}
+.pf{display:flex;gap:14px;padding:8px 14px;border-top:1px solid var(--ln);font-size:12px;color:var(--mu2)}
+
+/* ---------- O'rta va kichik ekranlar ---------- */
+@media(max-width:1100px){.side{width:288px}.srch kbd{display:none}}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+ .rail{grid-row:1;grid-column:1;flex-direction:row;justify-content:space-between;gap:0;padding:6px 8px;border-inline-end:0;border-bottom:1px solid var(--ln)}
+ .rail .mark{width:30px;height:30px;margin:0 4px 0 2px}
+ .rail .sp{display:none}
+ .ri{width:auto;flex:1;min-height:48px;font-size:10.5px}
+ .ri.mob{display:flex}
+ .ri[aria-pressed=true]::before{left:22%;right:22%;top:auto;bottom:-7px;width:auto;height:2px}
+ .side{grid-row:2;grid-column:1;width:auto;border:0;background:none;backdrop-filter:none}
+ .main{grid-row:2;grid-column:1}
+ .app:not([data-pane=chat]) .main{display:none}
+ .top{display:none}
+ .ph .x{display:grid;width:34px;height:34px;border-radius:9px;border:1px solid var(--ln2);background:none;place-items:center;color:var(--mu)}
+ .ph .x .ic{width:16px;height:16px}
+ .pane{padding:16px 14px 20px}
+ .scr{padding-top:20px}
+ .status{grid-row:3}
+ .sb.nm,.sb.prog,.hints .hk{display:none}
+ .sb{padding:0 8px}
+ .msg.me img{max-width:180px}
+}
+@media(max-width:420px){.empty h1{font-size:28px}.bn{min-height:112px;padding:12px}.bn small{display:none}.term pre{font-size:12px}.sb .lbl{max-width:96px;overflow:hidden;text-overflow:ellipsis}}
 </style>
-<div class="wrap">
- <nav class="panel path" aria-labelledby="pathH">
-  <h2 id="pathH"><svg aria-hidden="true"><use href="#br"/></svg>Oʻquv yoʻli</h2>
-  <p class="sub">Har bir dars — bitta commit. Bosing va Gitbek tushuntiradi.</p>
-  <div class="graph" id="graph"></div>
+
+<div class="app" id="app" data-pane="chat">
+ <nav class="rail" aria-label="Asosiy menyu">
+  <svg class="mark" role="img" aria-label="Gitbek"><use href="#logo"/></svg>
+  <button type="button" class="ri" data-go="chat" aria-pressed="true"><svg class="ic"><use href="#i-chat"/></svg>Suhbat<span class="bd" id="busyDot" hidden></span></button>
+  <button type="button" class="ri" data-go="les" aria-pressed="false"><svg class="ic"><use href="#i-les"/></svg>Darslar</button>
+  <button type="button" class="ri" data-go="cmd" aria-pressed="false"><svg class="ic"><use href="#i-cmd"/></svg>Buyruqlar</button>
+  <button type="button" class="ri" data-go="bug" aria-pressed="false"><svg class="ic"><use href="#i-bug"/></svg>Xatolar</button>
+  <span class="sp"></span>
+  <button type="button" class="ri mob" data-pal><svg class="ic"><use href="#i-search"/></svg>Qidiruv</button>
+  <button type="button" class="ri mob" data-new><svg class="ic"><use href="#i-plus"/></svg>Yangi</button>
  </nav>
 
-<style>
-.chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
-.ch{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:16px 16px 0 0}
-.ch .dots3{display:flex;gap:6px}
-.ch .dots3 i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.ch .dots3 i:nth-child(2){background:#febc2e}.ch .dots3 i:nth-child(3){background:#28c840}
-.ch .t{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#c8d2e6}
-.ch .st{font-size:12.5px;font-weight:600;color:#6ee7b7;display:flex;align-items:center;gap:5px}
-.ch .st::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
-.ch .st.wait{color:#c8d2e6}.ch .st.bad{color:#ff9b9b}
-.scr{overflow-y:auto;overflow-x:hidden;padding:18px clamp(12px,2.4vw,22px)}
-.empty{text-align:center;padding:4px 0}
-.hero{width:min(100%,460px);height:auto;display:block;margin:0 auto 4px}
-.empty h1{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em}
-.empty h1 i{font-style:normal;color:var(--org)}
-.empty>p{color:var(--mut);margin:8px auto 16px;max-width:52ch}
-.probs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.pr{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:3px 3px 0 var(--line)}
-.pr:hover{background:#fff1e3;box-shadow:3px 3px 0 var(--org)}
-.pr code{font-size:12px;color:var(--org);font-weight:700}
-.list{display:flex;flex-direction:column;gap:18px}
-.msg.me{align-self:flex-end;max-width:min(84%,620px);display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.bubm{background:var(--org);color:#fff;padding:10px 16px;border-radius:18px 18px 4px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500;border:2px solid var(--ink)}
-.msg.me img{max-width:240px;max-height:240px;border-radius:12px;display:block;border:2px solid var(--ink)}
-.imgtag{font-size:13px;color:var(--mut);font-weight:600}
-.msg.bot{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px}
-.msg.bot .av{width:38px;height:38px}
-.mdw{contain:paint;overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:4px 18px 18px 18px;padding:12px 16px}
-.dots{display:flex;gap:5px;padding:4px 2px}
-.dots span{width:8px;height:8px;border-radius:50%;background:var(--org);animation:bl 1s infinite ease-in-out}
-.dots span:nth-child(2){animation-delay:.15s;background:var(--teal)}.dots span:nth-child(3){animation-delay:.3s;background:var(--vio)}
-@keyframes bl{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-.errm{color:var(--err);margin:6px 2px;font-size:14px;font-weight:600}
-.flag{color:var(--mut);font-size:13px;margin:6px 2px 0}
-.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.act{border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:0 11px;min-height:36px;font-size:13.5px;font-weight:600}
-.act:hover{background:#fff1e3}
-.comp{border-top:2px solid var(--ink);padding:10px 12px 12px;background:#fffaf2;border-radius:0 0 16px 16px}
-.prev{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-size:13px;font-weight:600;color:var(--mut)}
-.prev img{width:46px;height:46px;object-fit:cover;border-radius:8px;border:1.5px solid var(--ink)}
-.prev button{margin-inline-start:auto;border:1.5px solid var(--ink);background:#fff;border-radius:8px;min-height:32px;padding:0 10px;font-weight:600;font-size:12.5px}
-.row{display:flex;align-items:flex-end;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:4px}
-.row:focus-within{box-shadow:3px 3px 0 var(--org)}
-.row .ps{font-family:'JetBrains Mono',monospace;color:var(--org);font-weight:700;padding:10px 0 10px 8px;align-self:center}
-.row textarea{flex:1;border:0;background:none;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.45;resize:none;outline:none;padding:9px 2px;max-height:160px}
-.ib{width:44px;height:44px;border:0;border-radius:10px;display:grid;place-items:center;flex:none;background:none;color:var(--ink)}
-.ib:hover{background:#fff1e3}
-.mic[aria-pressed=true]{background:var(--teal);color:#fff;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px #13a89e33}}
-.go{background:var(--org);color:#fff}
-.go:hover{background:var(--ink)}
-.go:disabled{opacity:.35;cursor:default}
-.go.busy{background:var(--ink)}
-.note{text-align:center;font-size:12px;color:var(--mut);margin:6px 0 0}
-</style>
- <section class="panel chat" aria-label="Gitbek bilan suhbat">
-  <div class="ch"><span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">gitbek@chat:~/darslar</span><span class="st wait" id="stat">ulanmoqda…</span></div>
+ <aside class="side" aria-label="Yon oyna">
+  <section class="pane" data-pane="les" aria-labelledby="hLes">
+   <header class="ph"><h2 id="hLes">Darslar</h2><span class="pm mono" id="progT">0/10</span><button type="button" class="x" data-go="chat" aria-label="Suhbatga qaytish"><svg class="ic"><use href="#i-close"/></svg></button></header>
+   <div class="bar" aria-hidden="true"><i id="barI"></i></div>
+   <p class="psub">Har bir dars — bitta commit. Bosing, Gitbek tushuntiradi.</p>
+   <div class="graph" id="graph"></div>
+  </section>
+  <section class="pane" data-pane="cmd" aria-labelledby="hCmd">
+   <header class="ph"><h2 id="hCmd">Buyruqlar</h2><button type="button" class="x" data-go="chat" aria-label="Suhbatga qaytish"><svg class="ic"><use href="#i-close"/></svg></button></header>
+   <div class="ctabs" id="ctabs" role="group" aria-label="Boʻlim"></div>
+   <div id="cmds" style="display:flex;flex-direction:column;gap:10px"></div>
+   <div class="prac"><b>Amaliyot vaqti</b><p>Darajangizga mos topshiriq oling yoki 5 savollik testdan oʻting.</p><div class="two"><button type="button" class="p" data-task>Topshiriq</button><button type="button" data-quiz>Test</button></div></div>
+  </section>
+  <section class="pane" data-pane="bug" aria-labelledby="hBug">
+   <header class="ph"><h2 id="hBug">Xatolar</h2><button type="button" class="x" data-go="chat" aria-label="Suhbatga qaytish"><svg class="ic"><use href="#i-close"/></svg></button></header>
+   <p class="psub">Terminalda shunday yozuv chiqdimi? Bosing — sababini va yechimini aytaman. Boshqa xato boʻlsa, skrinshotini yuboring.</p>
+   <div id="bugs" style="display:flex;flex-direction:column;gap:8px"></div>
+  </section>
+ </aside>
+
+ <main class="main" aria-label="Gitbek bilan suhbat">
+  <div class="top">
+   <span class="tab"><svg class="ic"><use href="#i-chat"/></svg>suhbat <span class="mono" id="cnt"></span></span>
+   <button type="button" class="srch" data-pal><svg class="ic"><use href="#i-search"/></svg><span>Dars, buyruq yoki xato qidiring…</span><kbd>Ctrl K</kbd></button>
+   <button type="button" class="nb" data-new><svg class="ic"><use href="#i-plus"/></svg>Yangi suhbat</button>
+  </div>
   <div class="scr" id="sc">
-   <section class="empty" id="empty">
-    <svg class="hero" viewBox="0 0 460 170" role="img" aria-label="main va feature tarmoqlari birlashayotgan commit grafigi, oʻrtada Gitbek">
-     <path d="M20 110H440" stroke="#f0602f" stroke-width="6" stroke-linecap="round"/>
-     <path d="M110 110C140 110 140 50 180 50H300C340 50 340 110 370 110" stroke="#13a89e" stroke-width="6" fill="none" stroke-linecap="round"/>
-     <path d="M200 50C220 50 220 150 250 150H300C320 150 330 110 350 110" stroke="#7b61ff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="1 12"/>
-     <g stroke="#1d2a44" stroke-width="3"><circle cx="40" cy="110" r="10" fill="#fff"/><circle cx="110" cy="110" r="10" fill="#fff"/><circle cx="370" cy="110" r="12" fill="#f0602f"/><circle cx="430" cy="110" r="10" fill="#fff"/><circle cx="180" cy="50" r="9" fill="#fff"/><circle cx="300" cy="50" r="9" fill="#fff"/><circle cx="270" cy="150" r="8" fill="#fff"/></g>
-     <g font-family="JetBrains Mono, monospace" font-size="12" font-weight="700"><text x="20" y="140" fill="#f0602f">main</text><text x="180" y="30" fill="#13a89e">feature</text><text x="352" y="140" fill="#1d2a44">merge</text></g>
-     <use href="#gb" x="208" y="66" width="64" height="64"/>
-    </svg>
-    <h1>Git'ni <i>qoʻrqmasdan</i> oʻrganamiz</h1>
-    <p>Commit, branch, merge va GitHub — barchasini oddiy tilda, qadam-baqadam. Xatolik chiqdimi? Uni shu yerga nusxalang yoki skrinshot yuboring.</p>
-    <div class="probs" id="probs"></div>
-   </section>
-   <div class="list" id="list" aria-live="polite"></div>
+   <div class="col">
+    <section class="empty" id="empty">
+     <span class="badge"><svg><use href="#logo"/></svg><b>gitbek</b> · Git va GitHub boʻyicha AI ustoz</span>
+     <h1>Git'ni <span class="gt">qoʻrqmasdan</span> oʻrganing</h1>
+     <p>Commit, branch, merge, pull request — hammasini oddiy tilda, qadam-baqadam. Xatolik chiqsa, matnini yoki skrinshotini yuboring.</p>
+     <div class="term" aria-hidden="true">
+      <div class="tt"><i></i><i></i><i></i><span>~/mening-loyiham</span></div>
+<pre><span class="ln" style="--n:25;--d:.2s">$ git init mening-loyiham</span><span class="ln" style="--n:11;--d:1s">$ git add .</span><span class="ln" style="--n:32;--d:1.7s">$ git commit -m "Birinchi qadam"</span><span class="out" style="--d:2.5s">[main (root-commit) a1f3c2e] Birinchi qadam</span><span class="ln" style="--n:25;--d:2.9s">$ git push -u origin main</span><span class="out ok" style="--d:3.7s">✓ GitHub'ga yuklandi <span class="cur"></span></span></pre>
+     </div>
+     <div class="bento">
+      <button type="button" class="bn" style="--c:#8b7bff" data-start><span class="ib2"><svg class="ic"><use href="#i-flag"/></svg></span><span><b>Noldan boshlash</b><small>Git nima va nega kerak</small></span></button>
+      <button type="button" class="bn" style="--c:#ff7a45" data-go="bug"><span class="ib2"><svg class="ic"><use href="#i-bug"/></svg></span><span><b>Xatoni tuzatish</b><small>Conflict, rejected, 403…</small></span></button>
+      <button type="button" class="bn" style="--c:#2fe0c8" data-go="cmd"><span class="ib2"><svg class="ic"><use href="#i-cmd"/></svg></span><span><b>Buyruqlar</b><small>Nusxalab ishlating</small></span></button>
+      <button type="button" class="bn" style="--c:#e9d36b" data-quiz><span class="ib2"><svg class="ic"><use href="#i-target"/></svg></span><span><b>Bilimni sinash</b><small>5 savollik test</small></span></button>
+     </div>
+     <p class="sec">Tez-tez uchraydigan xatolar</p>
+     <div class="errs" id="errs"></div>
+    </section>
+    <div class="list" id="list" aria-live="polite"></div>
+   </div>
   </div>
   <form class="comp" id="form">
-   <div class="prev" id="prev" hidden><img id="prevImg" alt="Yuboriladigan rasm"><span>Skrinshot biriktirildi</span><button type="button" id="prevX">Olib tashlash</button></div>
-   <div class="row">
-    <button type="button" class="ib" id="att" aria-label="Xatolik skrinshotini biriktirish" title="Skrinshot yuborish"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></button>
-    <input type="file" id="file" accept="image/*" hidden>
-    <span class="ps" aria-hidden="true">›</span>
-    <textarea id="ta" rows="1" placeholder="Savol yoki xatolik matnini yozing…" aria-label="Savolingiz"></textarea>
-    <button type="button" class="ib mic" id="mic" aria-pressed="false" aria-label="Gapirib soʻrash" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
-    <button type="submit" class="ib go" id="go" aria-label="Yuborish" disabled></button>
+   <div class="col">
+    <div class="slash" id="slash" role="listbox" aria-label="Tezkor buyruqlar" hidden></div>
+    <div class="prev" id="prev" hidden><img id="prevImg" alt="Yuboriladigan rasm"><span>Skrinshot biriktirildi</span><button type="button" id="prevX">Olib tashlash</button></div>
+    <div class="box">
+     <button type="button" class="ib" id="att" aria-label="Xatolik skrinshotini biriktirish" title="Skrinshot yuborish"><svg class="ic"><use href="#i-img"/></svg></button>
+     <input type="file" id="file" accept="image/*" hidden>
+     <textarea id="ta" rows="1" placeholder="Savol yozing yoki / bosing…" aria-label="Savolingiz" aria-controls="slash" autocomplete="off"></textarea>
+     <button type="button" class="ib mic" id="mic" aria-pressed="false" aria-label="Gapirib soʻrash" hidden><svg class="ic"><use href="#i-mic"/></svg></button>
+     <button type="submit" class="ib go" id="go" aria-label="Yuborish" disabled></button>
+    </div>
+    <div class="hints"><span class="hk"><kbd>/</kbd> tezkor buyruqlar</span><span class="hk"><kbd>Ctrl</kbd><kbd>K</kbd> qidiruv</span><span>AI xato qilishi mumkin · parol va tokenlarni yozmang</span></div>
    </div>
-   <p class="note">Javoblarni Gemini AI yozadi va xato qilishi mumkin. Parol, token yoki maxfiy kalitlarni hech qachon chatga yozmang.</p>
   </form>
- </section>
+ </main>
 
-<style>
-.cheat{overflow:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
-.cheat>*{flex:none}
-.tabs{display:flex;flex-wrap:wrap;gap:5px}
-.tabs button{border:1.5px solid var(--ink);background:#fff;border-radius:999px;min-height:34px;padding:0 11px;font-size:13px;font-weight:600}
-.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
-.cmd{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
-.cmd pre{margin:0 0 4px;background:var(--code);color:#e6edf7;border-radius:8px;padding:7px 9px;font:600 12.5px/1.45 'JetBrains Mono',monospace;overflow-x:auto;white-space:pre}
-.cmd pre::before{content:'$ ';color:var(--org2)}
-.cmd p{margin:0;font-size:13.5px;color:var(--ink)}
-.cmd .row2{display:flex;gap:6px;margin-top:6px}
-.cmd .row2 button{border:0;background:#fff1e3;border-radius:8px;min-height:30px;padding:0 10px;font-size:12.5px;font-weight:600}
-.cmd .row2 button:hover{background:var(--org);color:#fff}
-.warn{font-size:12px;color:#b3401b;font-weight:600}
-.task{background:var(--ink);color:#fff;border-radius:14px;padding:12px}
-.task b{font-family:'Sora',sans-serif;display:block;margin-bottom:4px}
-.task p{margin:0 0 10px;font-size:13.5px;color:#c8d2e6}
-.task .two{display:flex;gap:6px}
-.task button{flex:1;border:0;border-radius:10px;min-height:42px;font-weight:700;font-size:13.5px;background:var(--org);color:#fff}
-.task button+button{background:var(--teal)}
-.sheet{position:fixed;inset:0;background:#1d2a4699;display:grid;align-items:end;justify-items:center;z-index:20;padding:10px}
-.sheet .cheat{display:flex!important;width:min(440px,100%);max-height:calc(100dvh - 20px)}
-.sheet .x{align-self:flex-end;border:1.5px solid var(--ink);background:#fff;border-radius:10px;width:40px;height:40px;font-size:16px}
-@media(min-width:761px){.sheet{align-items:center}}
-</style>
- <aside class="panel cheat" id="cheat" aria-label="Buyruqlar shpargalkasi"></aside>
+ <footer class="status">
+  <span class="sb br"><svg class="ic"><use href="#i-les"/></svg>main</span>
+  <span class="sb prog" id="prog">0/10 dars</span>
+  <span class="sb nm">gitbek</span>
+  <span class="sb grow"></span>
+  <button type="button" class="sb" id="lvBtn" aria-haspopup="menu" aria-label="Darajani tanlash"><svg class="ic"><use href="#i-lvl"/></svg><span class="lbl" id="lvT"></span><svg class="ic"><use href="#i-down"/></svg></button>
+  <button type="button" class="sb" id="osBtn" aria-haspopup="menu" aria-label="Kompyuterni tanlash"><svg class="ic"><use href="#i-cpu"/></svg><span class="lbl" id="osT"></span><svg class="ic"><use href="#i-down"/></svg></button>
+  <span class="sb st" id="stat" role="status">ulanmoqda…</span>
+ </footer>
 </div>
-<div class="sheet" id="sheet" hidden></div>
+
+<div class="pop" id="pop" role="menu" hidden></div>
+<div class="pal" id="pal" hidden>
+ <div class="pbox" role="dialog" aria-modal="true" aria-label="Qidiruv">
+  <div class="pin"><svg class="ic"><use href="#i-search"/></svg><input id="pq" type="text" placeholder="Dars, buyruq yoki xato qidiring…" autocomplete="off" spellcheck="false" role="combobox" aria-controls="pl" aria-expanded="true"><kbd>Esc</kbd></div>
+  <div class="pl" id="pl" role="listbox" aria-label="Natijalar"></div>
+  <div class="pf"><span><kbd>↑</kbd><kbd>↓</kbd> tanlash</span><span><kbd>Enter</kbd> ochish</span></div>
+ </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
@@ -215,66 +395,115 @@ const LESSONS=[
 const PROBS=[
  {c:'CONFLICT',n:'Merge conflict chiqdi',q:'Merge qilayotganimda CONFLICT xatosi chiqdi. Uni qanday hal qilaman?'},
  {c:'rejected',n:'Push rad etildi',q:'git push qilsam "! [rejected] ... (fetch first)" xatosi chiqyapti. Nima qilay?'},
+ {c:'403',n:'Parol ishlamayapti (403)',q:'GitHub’ga push qilsam parol soʻraydi va 403 xatosi chiqadi. Nima qilish kerak?'},
+ {c:'not a git repo',n:'“not a git repository” xatosi',q:'Terminalda "fatal: not a git repository" xatosi chiqdi. Bu nima degani va qanday tuzataman?'},
  {c:'--amend',n:'Commit xabarini oʻzgartirish',q:'Oxirgi commit xabarini qanday oʻzgartiraman?'},
  {c:'switch',n:'Notoʻgʻri branchga commit qildim',q:'Notoʻgʻri branchga commit qilib qoʻydim. Uni toʻgʻri branchga qanday oʻtkazaman?'},
  {c:'revert',n:'Oxirgi commitni bekor qilish',q:'Oxirgi commitni xavfsiz bekor qilish uchun nima qilish kerak?'},
- {c:'403',n:'Parol ishlamayapti (403)',q:'GitHub’ga push qilsam parol soʻraydi va 403 xatosi chiqadi. Nima qilish kerak?'}
+ {c:'detached HEAD',n:'“detached HEAD” holati',q:'Git "You are in detached HEAD state" deyapti. Bu nima va qanday chiqaman?'}
 ];
 const CHEAT={
  'Boshlash':[['git config --global user.name "ISMINGIZ"','Ismingizni sozlash (bir marta)'],['git config --global user.email "EMAIL"','Emailingizni sozlash'],['git init','Papkani Git repozitoriyga aylantirish'],['git clone URL','GitHub’dagi loyihani yuklab olish'],['git status','Holatni koʻrish: nima oʻzgardi']],
  'Saqlash':[['git add FAYL','Faylni commit uchun tayyorlash'],['git add .','Barcha oʻzgarishlarni tayyorlash'],['git commit -m "Xabar"','Oʻzgarishlarni saqlash (commit)'],['git log --oneline --graph','Commitlar tarixini koʻrish'],['git diff','Hali saqlanmagan oʻzgarishlarni koʻrish']],
  'Tarmoqlar':[['git branch','Branchlar roʻyxati'],['git switch -c YANGI_BRANCH','Yangi branch yaratib, unga oʻtish'],['git switch BRANCH','Boshqa branchga oʻtish'],['git merge BRANCH','Branchni joriy branchga qoʻshish'],['git branch -d BRANCH','Birlashtirilgan branchni oʻchirish']],
  'GitHub':[['git remote add origin URL','GitHub repozitoriyni ulash'],['git push -u origin main','Birinchi marta yuklash'],['git push','Commitlarni GitHub’ga yuborish'],['git pull','GitHub’dagi yangiliklarni olish'],['git remote -v','Ulangan manzillarni koʻrish']],
- 'Bekor qilish':[['git restore --staged FAYL','Faylni tayyorlashdan chiqarish (oʻzgarish saqlanadi)'],['git commit --amend','Oxirgi commitni tuzatish (push qilinmagan boʻlsa)'],['git revert HASH','Commitni xavfsiz bekor qilish (yangi commit bilan)'],['git stash','Oʻzgarishlarni vaqtincha chetga olib qoʻyish'],['git reset --soft HEAD~1','Oxirgi commitni bekor qilish, oʻzgarishlar qoladi'],['git restore FAYL','Fayldagi saqlanmagan oʻzgarishlarni oʻchirish','⚠ Oʻzgarishlar qaytmaydi']]
+ 'Bekor qilish':[['git restore --staged FAYL','Faylni tayyorlashdan chiqarish (oʻzgarish saqlanadi)'],['git commit --amend','Oxirgi commitni tuzatish (push qilinmagan boʻlsa)'],['git revert HASH','Commitni xavfsiz bekor qilish (yangi commit bilan)'],['git stash','Oʻzgarishlarni vaqtincha chetga olib qoʻyish'],['git reset --soft HEAD~1','Oxirgi commitni bekor qilish, oʻzgarishlar qoladi'],['git restore FAYL','Fayldagi saqlanmagan oʻzgarishlarni oʻchirish','⚠ Bu oʻzgarishlar qaytmaydi']]
 };
-const LVLN={yangi:'yangi boshlovchi',orta:'oʻrta',tajribali:'tajribali'};
-const MINI='<svg class="av" viewBox="0 0 64 64"><use href="#gb"/></svg>';
-const I_SEND='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
-const I_STOP='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>';
-const MDCSS=`.b{font-size:15.5px;line-height:1.6;color:#1d2a44;overflow-wrap:break-word}
+const LVL={yangi:['Yangi boshlovchi','Terminal men uchun yangi'],orta:['Oʻrta','add, commit, push ni bilaman'],tajribali:['Tajribali','rebase, CI, jamoaviy ish']};
+const OSN={windows:'Windows',mac:'macOS',linux:'Linux'};
+const Q_TASK='Menga darajamga mos kichik amaliy Git topshirigʻini bering, bajarish uchun kerakli buyruqlar bilan.';
+const Q_QUIZ='Bilimimni sinab koʻrmoqchiman: menga Git va GitHub boʻyicha 5 ta test savol bering — bittadan, javobimni tekshirib boring.';
+const SLASH=[
+ {k:'sodda',d:'Oxirgi javobni soddaroq tushuntirish',q:'Iltimos, oxirgi javobni soddaroq, hayotiy misol bilan tushuntiring.'},
+ {k:'misol',d:'Real loyiha misolida koʻrsatish',q:'Shu mavzuni real loyiha misolida qadam-baqadam koʻrsating.'},
+ {k:'keyingi',d:'Ishladi — keyingi qadamga oʻtish',q:'Rahmat, ishladi! Keyingi qadam nima?'},
+ {k:'xato',d:'Chiqqan xato matnini yuborish',fill:'Bu ishlamadi, mana chiqqan xato: '},
+ {k:'mashq',d:'Amaliy topshiriq olish',q:Q_TASK},
+ {k:'test',d:'5 savollik test',q:Q_QUIZ},
+ {k:'buyruqlar',d:'Buyruqlar oynasini ochish',go:'cmd'},
+ {k:'darslar',d:'Darslar roʻyxatini ochish',go:'les'},
+ {k:'yangi',d:'Yangi suhbat boshlash',nw:1}
+];
+const FALLBACK=['Buni misol bilan koʻrsating','Menga shu mavzuda mashq bering','Keyingi mavzu nima?'];
+const I_SEND='<svg class="ic" style="stroke-width:2.4"><use href="#i-up"/></svg>';
+const I_STOP='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/></svg>';
+const MDCSS=`.b{font:15.5px/1.68 'Geist',system-ui,sans-serif;color:#dcdfe9;overflow-wrap:break-word}
 .b>:first-child{margin-top:0}.b>:last-child{margin-bottom:0}
-p,ul,ol{margin:.55em 0}ul,ol{padding-inline-start:1.3em}li{margin:.25em 0}li::marker{color:#f0602f;font-weight:700}
-h1,h2,h3,h4{font-family:'Sora',sans-serif;font-size:1.08em;margin:1em 0 .4em}
-strong{font-weight:700}a{color:#f0602f}
-code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86em;background:#fff1e3;color:#b3401b;padding:.1em .38em;border-radius:5px;overflow-wrap:anywhere}
-pre{position:relative;background:#1d2a44;color:#e6edf7;padding:12px 14px;padding-right:86px;border-radius:12px;overflow-x:auto;margin:.7em 0;font-size:13.5px;line-height:1.55}
-pre code{background:none;color:inherit;padding:0;font-size:inherit;overflow-wrap:normal;white-space:pre}
-.cp{position:absolute;top:7px;right:7px;border:0;background:#f0602f;color:#fff;border-radius:7px;padding:0 10px;min-height:28px;font:600 12px 'Inter',sans-serif;cursor:pointer}
-table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:.8em 0;font-size:14px}
-th,td{border:1.5px solid #eadcc4;padding:7px 10px;text-align:start;vertical-align:top}th{background:#fff1e3}
-blockquote{margin:.8em 0;padding:.5em .9em;border-radius:10px;background:#fff6d6;border:1.5px solid #f3e2a4}
-hr{border:0;border-top:1.5px solid #eadcc4;margin:1em 0}`;
+p,ul,ol{margin:.6em 0}ul,ol{padding-inline-start:1.35em}li{margin:.3em 0}li::marker{color:#2fe0c8;font-weight:600}
+h1,h2,h3,h4{font-size:1.06em;color:#fff;margin:1.1em 0 .4em;font-weight:650;letter-spacing:-.01em}
+strong{color:#fff;font-weight:650}em{color:#c9cdf0}a{color:#a99dff}
+code{font-family:'Geist Mono',ui-monospace,monospace;font-size:.86em;background:#8b7bff1a;color:#cbc3ff;padding:.12em .42em;border-radius:6px;border:1px solid #8b7bff2e;overflow-wrap:anywhere}
+.cb{margin:.8em 0;border:1px solid #ffffff17;border-radius:12px;overflow:hidden;background:#05060a}
+.cbh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 6px 5px 12px;background:#ffffff07;border-bottom:1px solid #ffffff10;font:500 11.5px 'Geist Mono',monospace;color:#7d8397}
+.cp{border:1px solid #ffffff1c;background:#ffffff0a;color:#dcdfe9;border-radius:7px;min-height:28px;padding:0 10px;font:500 12px 'Geist',sans-serif;cursor:pointer}
+.cp:hover{background:#ffffff16}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:13.5px/1.65 'Geist Mono',monospace;color:#e9ebf3}
+pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;overflow-wrap:normal;white-space:pre}
+.k{color:#2fe0c8}.f{color:#a99dff}.s{color:#ffb37a}.c{color:#6b7186;font-style:italic}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:.9em 0;font-size:14px}
+th,td{border:1px solid #ffffff17;padding:8px 11px;text-align:start;vertical-align:top}th{background:#ffffff08;color:#fff;font-weight:600}
+blockquote{margin:.9em 0;padding:.55em 1em;border-radius:0 10px 10px 0;background:#ff7a4510;border-left:3px solid #ff7a45;color:#ecd9cf}
+hr{border:0;border-top:1px solid #ffffff17;margin:1.1em 0}`;
 const PCFG={FORBID_TAGS:['style','form','button','input','select','textarea','option','img','iframe','video','audio','svg','math'],FORBID_ATTR:['style','color','bgcolor','id']};
 const KEY='gitbek.v1';
+const MOB=matchMedia('(max-width:820px)');
 
 const $=i=>document.getElementById(i);
-const ta=$('ta'),go=$('go'),list=$('list'),sc=$('sc');
+const app=$('app'),ta=$('ta'),go=$('go'),list=$('list'),sc=$('sc');
 let level='yangi',os='',msgs=[],done={},busy=false,ctrl=null,aiState='wait',live=null,raf=0,hooked=false,img=null,cat='Boshlash';
+let slashList=[],slashSel=0,palItems=[],palSel=0,popFor='',lastFocus=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=id=>`<svg class="ic"><use href="#${id}"/></svg>`;
 
-function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');level=LVLN[o.level]?o.level:'yangi';os=['windows','mac','linux'].includes(o.os)?o.os:'';done=o.done&&typeof o.done==='object'?o.done:{};msgs=Array.isArray(o.msgs)?o.msgs.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string'):[]}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');level=LVL[o.level]?o.level:'yangi';os=OSN[o.os]?o.os:'';done=o.done&&typeof o.done==='object'?o.done:{};msgs=Array.isArray(o.msgs)?o.msgs.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string'):[]}catch(e){}}
 function clean(m){const o={role:m.role,content:m.content||''};for(const k of ['stopped','trunc','cut','err'])if(m[k])o[k]=m[k];if(m.img)o.img=1;return o}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({level,os,done,msgs:msgs.filter(m=>m.role==='user'||m.content).slice(-60).map(clean)}))}catch(e){}}
 
-function drawSel(){for(const b of document.querySelectorAll('[data-lv]'))b.setAttribute('aria-pressed',String(b.dataset.lv===level));for(const b of document.querySelectorAll('[data-os]'))b.setAttribute('aria-pressed',String(b.dataset.os===os))}
-function drawGraph(){
-  const H=58,X=[22,44],n=LESSONS.length,y=i=>i*H+H/2;
-  let p=`M${X[0]} ${y(0)}V${y(n-1)}`;
-  const f=LESSONS.findIndex(l=>l.lane),l=LESSONS.length-1-[...LESSONS].reverse().findIndex(l=>l.lane);
-  const bp=`M${X[0]} ${y(f-1)}C${X[0]} ${y(f-1)+H*.6} ${X[1]} ${y(f)-H*.6} ${X[1]} ${y(f)}V${y(l)}C${X[1]} ${y(l)+H*.6} ${X[0]} ${y(l+1)-H*.6} ${X[0]} ${y(l+1)}`;
-  const nodes=LESSONS.map((s,i)=>`<circle cx="${X[s.lane]}" cy="${y(i)}" r="8" fill="${done[s.h]?(s.lane?'#13a89e':'#f0602f'):'#fff'}" stroke="${s.lane?'#13a89e':'#f0602f'}" stroke-width="3"/>`).join('');
-  $('graph').innerHTML=`<svg class="g" width="70" height="${n*H}" aria-hidden="true"><path d="${p}" stroke="#f0602f" stroke-width="4" fill="none"/><path d="${bp}" stroke="#13a89e" stroke-width="4" fill="none"/>${nodes}</svg>`+LESSONS.map(s=>`<button type="button" class="ls${done[s.h]?' done':''}" data-ls="${s.h}"><span><span class="h mono">${s.h}${s.lane?' · feature':''}</span><b>${esc(s.n)}</b></span></button>`).join('');
+/* Javob matnidan "@@ savol | savol | savol" qatorini ajratish */
+const SUG_RE=/(^|\n)[ \t]*@@[ \t]*(?![-+]?\d)/g;
+function split(t,final){
+  let idx=-1,m;SUG_RE.lastIndex=0;while((m=SUG_RE.exec(t)))idx=m.index+m[1].length;
+  let body=t,sug=[];
+  if(idx>=0){body=t.slice(0,idx);sug=t.slice(idx).replace(/^[ \t]*@@/,'').split('\n')[0].split('|').map(s=>s.replace(/^[\s\-–•*\d.)]+/,'').trim()).filter(s=>s.length>1).slice(0,3).map(s=>s.slice(0,100))}
+  else if(!final)body=t.replace(/\n[ \t]*@{1,2}[ \t]*$/,'');
+  return {body:body.replace(/\s+$/,''),sug};
 }
-function cheatHtml(close){
-  return `${close?'<button type="button" class="x" data-close aria-label="Yopish">✕</button>':''}<h2><svg aria-hidden="true"><use href="#br"/></svg>Buyruqlar shpargalkasi</h2><div class="tabs" role="group" aria-label="Boʻlim">${Object.keys(CHEAT).map(k=>`<button type="button" data-cat="${esc(k)}" aria-pressed="${k===cat}">${esc(k)}</button>`).join('')}</div>${CHEAT[cat].map((c,i)=>`<div class="cmd"><pre>${esc(c[0])}</pre><p>${esc(c[1])}</p>${c[2]?`<span class="warn">${esc(c[2])}</span>`:''}<div class="row2"><button type="button" data-cp="${i}">Nusxalash</button><button type="button" data-ex="${i}">Tushuntir</button></div></div>`).join('')}<div class="task"><b>🎯 Mashq qiling</b><p>Amaliy topshiriq oling yoki 5 savollik test yeching.</p><div class="two"><button type="button" data-task>Topshiriq</button><button type="button" data-quiz>Test</button></div></div>`;
-}
-function drawCheat(){$('cheat').innerHTML=cheatHtml(false);if(!$('sheet').hidden)$('sheet').innerHTML=`<div class="panel cheat">${cheatHtml(true)}</div>`}
-function drawProbs(){$('probs').innerHTML=PROBS.map((p,i)=>`<button type="button" class="pr" data-pr="${i}"><code>${esc(p.c)}</code>${esc(p.n)}</button>`).join('')}
 
+/* ---------- Ko'rinishlar ---------- */
+function setPane(p){
+  app.dataset.pane=p;
+  for(const b of document.querySelectorAll('.ri[data-go]'))b.setAttribute('aria-pressed',String(b.dataset.go===p));
+  if(MOB.matches&&p!=='chat'){const s=document.querySelector(`.pane[data-pane="${p}"]`);if(s)s.scrollTop=0}
+}
+function toggle(p){setPane(app.dataset.pane===p&&p!=='chat'&&!MOB.matches?'chat':p)}
+function drawStatus(){
+  $('lvT').textContent=LVL[level][0];$('osT').textContent=os?OSN[os]:'Kompyuter';
+  const n=LESSONS.filter(l=>done[l.h]).length;
+  $('prog').textContent=`${n}/${LESSONS.length} dars`;$('progT').textContent=`${n}/${LESSONS.length}`;$('barI').style.width=(n/LESSONS.length*100)+'%';
+  const c=msgs.filter(m=>m.role==='user').length;$('cnt').textContent=c?`· ${c}`:'';
+}
+function drawGraph(){
+  const H=56,X=[20,40],n=LESSONS.length,y=i=>i*H+H/2,V='#8b7bff',M='#2fe0c8';
+  const f=LESSONS.findIndex(l=>l.lane),l=n-1-[...LESSONS].reverse().findIndex(l=>l.lane);
+  const bp=`M${X[0]} ${y(f-1)}C${X[0]} ${y(f-1)+H*.6} ${X[1]} ${y(f)-H*.6} ${X[1]} ${y(f)}V${y(l)}C${X[1]} ${y(l)+H*.6} ${X[0]} ${y(l+1)-H*.6} ${X[0]} ${y(l+1)}`;
+  const nodes=LESSONS.map((s,i)=>{const c=s.lane?M:V;return `<circle cx="${X[s.lane]}" cy="${y(i)}" r="7" fill="${done[s.h]?c:'#0b0c12'}" stroke="${c}" stroke-width="2.5"/>${done[s.h]?`<path d="M${X[s.lane]-3} ${y(i)}l2 2 4-4" stroke="#07080c" stroke-width="2" fill="none" stroke-linecap="round"/>`:''}`}).join('');
+  $('graph').innerHTML=`<svg class="g" width="60" height="${n*H}" aria-hidden="true"><path d="M${X[0]} ${y(0)}V${y(n-1)}" stroke="${V}" stroke-opacity=".55" stroke-width="2.5" fill="none"/><path d="${bp}" stroke="${M}" stroke-opacity=".7" stroke-width="2.5" fill="none"/>${nodes}</svg>`+
+    LESSONS.map(s=>`<button type="button" class="ls${done[s.h]?' done':''}" data-ls="${s.h}"><span><span class="h mono">${s.h}${s.lane?' <em>feature</em>':''}${done[s.h]?' · oʻtildi':''}</span><b>${esc(s.n)}</b></span></button>`).join('');
+}
+function drawCheat(){
+  $('ctabs').innerHTML=Object.keys(CHEAT).map(k=>`<button type="button" data-cat="${esc(k)}" aria-pressed="${k===cat}">${esc(k)}</button>`).join('');
+  $('cmds').innerHTML=CHEAT[cat].map((c,i)=>`<div class="cm"><div class="cl"><code>${esc(c[0])}</code><button type="button" data-cp="${i}" aria-label="Nusxalash" title="Nusxalash">${ico('i-copy')}</button></div><div class="cd">${esc(c[1])}${c[2]?`<span class="w">${esc(c[2])}</span>`:''}<br><button type="button" data-ex="${i}">Batafsil tushuntirish ${ico('i-arrow')}</button></div></div>`).join('');
+}
+function drawBugs(){
+  $('bugs').innerHTML=PROBS.map((p,i)=>`<button type="button" class="bg" data-pr="${i}"><code>${esc(p.c)}</code><span>${esc(p.n)}</span>${ico('i-arrow')}</button>`).join('');
+  $('errs').innerHTML=PROBS.slice(0,5).map((p,i)=>`<button type="button" class="ec" data-pr="${i}"><code>${esc(p.c)}</code>${esc(p.n)}</button>`).join('');
+}
+
+/* ---------- Mikrofon va rasm ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recBase='';
 if(SR){$('mic').hidden=false;$('mic').addEventListener('click',()=>{
   if(rec){rec.stop();return}
-  try{rec=new SR();rec.lang=/[а-яё]/i.test(ta.value)?'ru-RU':'uz-UZ';rec.interimResults=true;recBase=ta.value?ta.value.replace(/\s*$/,' '):'';
+  try{rec=new SR();rec.lang='uz-UZ';rec.interimResults=true;recBase=ta.value?ta.value.replace(/\s*$/,' '):'';
     rec.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript;ta.value=recBase+s;autoGrow();setGo()};
     rec.onend=()=>{rec=null;$('mic').setAttribute('aria-pressed','false');ta.focus()};rec.onerror=()=>{};
     rec.start();$('mic').setAttribute('aria-pressed','true')}catch(e){rec=null}})}
@@ -289,58 +518,85 @@ $('file').addEventListener('change',async()=>{
 });
 $('prevX').addEventListener('click',()=>{img=null;$('prev').hidden=true;setGo()});
 
+/* ---------- Chat ---------- */
 function setGo(){go.disabled=busy?false:(aiState!=='ok'||(!ta.value.trim()&&!img));go.classList.toggle('busy',busy);go.innerHTML=busy?I_STOP:I_SEND;go.setAttribute('aria-label',busy?'Toʻxtatish':'Yuborish')}
-function setStat(){const s=$('stat');s.className='st'+(aiState==='ok'?'':aiState==='wait'?' wait':' bad');s.textContent=busy?'yozmoqda…':aiState==='ok'?'onlayn':aiState==='wait'?'ulanmoqda…':aiState==='nokey'?'API kalit yoʻq':'aloqa yoʻq';setGo()}
-function autoGrow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,160)+'px'}
-function nearBottom(){return sc.scrollHeight-sc.scrollTop-sc.clientHeight<120}
+function setStat(){const s=$('stat');s.className='sb st'+(aiState==='ok'?' ok':aiState==='wait'?'':' bad');s.textContent=busy?'yozmoqda…':aiState==='ok'?'onlayn':aiState==='wait'?'ulanmoqda…':aiState==='nokey'?'API kalit yoʻq':'aloqa yoʻq';$('busyDot').hidden=!busy;setGo()}
+function autoGrow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,170)+'px'}
+function nearBottom(){return sc.scrollHeight-sc.scrollTop-sc.clientHeight<140}
 function toBottom(){sc.scrollTop=sc.scrollHeight}
 function hook(){if(hooked||!window.DOMPurify)return;hooked=true;DOMPurify.addHook('afterSanitizeAttributes',n=>{if(n.tagName==='A'){const h=n.getAttribute('href')||'';if(/^https:\/\//i.test(h)){n.setAttribute('target','_blank');n.setAttribute('rel','noopener noreferrer')}else n.removeAttribute('href')}})}
-function copyText(text,b){const o=b.textContent;try{navigator.clipboard.writeText(text).then(()=>{b.textContent='Nusxalandi ✓';setTimeout(()=>{b.textContent=o},1400)},()=>{})}catch(e){}}
-function fill(body,text,final){
+function copyText(text,b,lbl){const o=b.innerHTML;try{navigator.clipboard.writeText(text).then(()=>{b.innerHTML=lbl||'Nusxalandi ✓';setTimeout(()=>{b.innerHTML=o},1400)},()=>{})}catch(e){}}
+function hl(src){
+  return src.split('\n').map(line=>{
+    if(/^\s*#/.test(line))return `<span class="c">${esc(line)}</span>`;
+    return esc(line).replace(/(&quot;.*?&quot;|&#39;.*?&#39;)|(^|\s)(--?[A-Za-z][\w-]*)|\b(git|gh|cd|mkdir|ls|dir|echo|cat|touch|ssh-keygen|ssh-add|ssh|code|npm|winget|brew|apt|sudo|clip|pbcopy)\b/g,(m,s,sp,fl,kw)=>s?`<span class="s">${s}</span>`:fl?`${sp}<span class="f">${fl}</span>`:`<span class="k">${kw}</span>`);
+  }).join('\n');
+}
+function fill(body,text){
   if(!text){body.textContent='';return}
   if(!window.marked||!window.DOMPurify){body.textContent=text;return}
   hook();try{body.innerHTML=DOMPurify.sanitize(marked.parse(text,{gfm:true,breaks:true}),PCFG)}catch(e){body.textContent=text;return}
-  if(final)for(const pre of body.querySelectorAll('pre')){const b=document.createElement('button');b.type='button';b.className='cp';b.textContent='Nusxalash';b.addEventListener('click',()=>copyText((pre.querySelector('code')||pre).textContent.replace(/\n$/,''),b));pre.append(b)}
+  for(const pre of body.querySelectorAll('pre')){
+    const code=pre.querySelector('code');const lang=((code&&code.className.match(/language-([\w+-]+)/))||[])[1]||'';
+    if(code&&/^(|bash|sh|shell|console|zsh|powershell|ps1|cmd|git)$/i.test(lang))code.innerHTML=hl(code.textContent.replace(/\n$/,''));
+    const w=document.createElement('div');w.className='cb';const h=document.createElement('div');h.className='cbh';
+    const l=document.createElement('span');l.textContent=(lang||'terminal').toLowerCase();
+    const b=document.createElement('button');b.type='button';b.className='cp';b.textContent='Nusxalash';
+    b.addEventListener('click',()=>copyText((code||pre).textContent.replace(/\n$/,''),b));
+    h.append(l,b);pre.replaceWith(w);w.append(h,pre);
+  }
 }
-function btn(t,fn){const b=document.createElement('button');b.type='button';b.className='act';b.textContent=t;b.addEventListener('click',fn);return b}
 function userEl(m){
   const d=document.createElement('div');d.className='msg me';
-  if(m.imgUrl){const i=document.createElement('img');i.src=m.imgUrl;i.alt='Yuborilgan skrinshot';d.append(i)}
-  else if(m.img){const t=document.createElement('span');t.className='imgtag';t.textContent='📷 Skrinshot yuborilgan';d.append(t)}
-  if(m.content){const b=document.createElement('div');b.className='bubm';b.textContent=m.content;d.append(b)}
+  d.innerHTML='<span class="pc" aria-hidden="true">❯</span><div class="ut"></div>';
+  const u=d.querySelector('.ut');
+  if(m.imgUrl){const i=document.createElement('img');i.src=m.imgUrl;i.alt='Yuborilgan skrinshot';u.append(i)}
+  else if(m.img){const t=document.createElement('span');t.className='itag';t.textContent='📷 Skrinshot yuborilgan';u.append(t)}
+  if(m.content)u.append(document.createTextNode(m.content));
   return d;
 }
 function botEl(m,last){
   const d=document.createElement('div');d.className='msg bot';
-  d.innerHTML=`${MINI}<div><div class="mdw"><div class="host"></div><div class="dots" hidden><span></span><span></span><span></span></div></div><div class="meta"></div></div>`;
+  const isLive=busy&&last;
+  d.innerHTML=`<div class="bh"><svg aria-hidden="true"><use href="#logo"/></svg><b>gitbek</b><span>${isLive?'yozmoqda…':esc(LVL[level][0].toLowerCase())}</span></div><div class="host"></div><div class="typing" hidden><i></i><i></i><i></i></div><div class="meta"></div>`;
   const root=d.querySelector('.host').attachShadow({mode:'open'});
   root.innerHTML=`<style>${MDCSS}</style><div class="b"></div>`;
-  const body=root.querySelector('.b'),dots=d.querySelector('.dots');
-  const isLive=busy&&last;
-  fill(body,m.content,!isLive);dots.hidden=!(isLive&&!m.content);
-  d.querySelector('.mdw').hidden=!m.content&&!isLive;
+  const body=root.querySelector('.b'),dots=d.querySelector('.typing');
+  const {body:txt}=split(m.content,!isLive);
+  fill(body,txt);dots.hidden=!(isLive&&!txt);
   meta(d.querySelector('.meta'),m,last);
-  if(isLive)live={m,body,dots};
+  if(isLive)live={m,body,dots,tag:d.querySelector('.bh span')};
   return d;
 }
 const ERR={limit:'Hozir soʻrovlar juda koʻp. Birozdan keyin qayta yozing.',nokey:'Serverda Gemini API kaliti sozlanmagan.',blocked:'Bu xabarga javob bera olmadim. Boshqacha yozib koʻring.',fail:'Javob olishda xatolik yuz berdi.'};
+function tool(icon,t,fn){const b=document.createElement('button');b.type='button';b.className='tl';b.innerHTML=ico(icon)+esc(t);b.addEventListener('click',()=>fn(b));return b}
 function meta(el,m,last){
   el.textContent='';if(busy&&last)return;
   if(m.err){const p=document.createElement('p');p.className='errm';p.textContent=ERR[m.err]||ERR.fail;el.append(p);
-    if(last&&aiState==='ok'){const r=document.createElement('div');r.className='acts';r.append(btn('Qayta urinish',retry));el.append(r)}return}
-  if(m.stopped||m.trunc||m.cut){const p=document.createElement('p');p.className='flag';p.textContent=m.stopped?'Toʻxtatildi.':m.trunc?'Javob qisqartirildi. «Davom eting» deb yozing.':'Javob oʻrtasida toʻxtab qoldi.';el.append(p)}
+    if(last&&aiState==='ok'){const r=document.createElement('div');r.className='tools';r.append(tool('i-redo','Qayta urinish',retry));el.append(r)}return}
+  if(m.stopped||m.trunc||m.cut){const p=document.createElement('p');p.className='flag';p.textContent=m.stopped?'Toʻxtatildi.':m.trunc?'Javob qisqartirildi — «davom eting» deb yozing.':'Javob oʻrtasida uzilib qoldi.';el.append(p)}
   if(!m.content)return;
-  const row=document.createElement('div');row.className='acts';
-  if(last&&aiState==='ok')row.append(btn('✅ Ishladi',()=>ask('Rahmat, ishladi! Keyingi qadam nima?')),btn('❌ Xato chiqdi',()=>{ta.value='Bu ishlamadi, mana chiqqan xato: ';autoGrow();setGo();ta.focus()}),btn('🐣 Soddaroq',()=>ask('Iltimos, buni soddaroq, yangi boshlovchiga tushunarli qilib tushuntiring.')),btn('🎯 Mashq',()=>ask('Shu mavzu boʻyicha menga kichik amaliy topshiriq bering.')));
-  el.append(row);
+  const {body,sug}=split(m.content,true);
+  const r=document.createElement('div');r.className='tools';
+  r.append(tool('i-copy','Nusxalash',b=>copyText(body,b,ico('i-check')+'Nusxalandi')));
+  if(last&&aiState==='ok')r.append(tool('i-redo','Qayta yozish',retry),tool('i-x','Xato chiqdi',()=>{ta.value='Bu ishlamadi, mana chiqqan xato: ';autoGrow();setGo();ta.focus()}));
+  el.append(r);
+  if(last&&aiState==='ok'){
+    const qs=sug.length?sug:FALLBACK;
+    const n=document.createElement('div');n.className='next';
+    n.innerHTML=`<div class="nh">${ico('i-les')}Davom ettirish</div>`;
+    for(const q of qs){const b=document.createElement('button');b.type='button';b.className='nq';b.innerHTML=ico('i-arrow')+'<span></span>';b.querySelector('span').textContent=q;b.addEventListener('click',()=>ask(q));n.append(b)}
+    el.append(n);
+  }
 }
-function renderAll(){live=null;$('empty').hidden=msgs.length>0;list.textContent='';msgs.forEach((m,i)=>list.append(m.role==='user'?userEl(m):botEl(m,i===msgs.length-1)))}
-function sched(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!live)return;const st=nearBottom();fill(live.body,live.m.content,false);live.dots.hidden=!!live.m.content;if(st)toBottom()})}
+function renderAll(){live=null;$('empty').hidden=msgs.length>0;list.textContent='';msgs.forEach((m,i)=>list.append(m.role==='user'?userEl(m):botEl(m,i===msgs.length-1)));drawStatus()}
+function sched(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!live)return;const st=nearBottom();const t=split(live.m.content,false).body;fill(live.body,t);live.dots.hidden=!!t;if(st)toBottom()})}
 
 async function send(text){
   text=(text||'').trim();
   if((!text&&!img)||busy||aiState!=='ok')return;
-  if(rec)rec.stop();closeSheet();
+  if(rec)rec.stop();slashHide();
+  if(MOB.matches&&app.dataset.pane!=='chat')setPane('chat');
   const pic=img;img=null;$('prev').hidden=true;
   const um={role:'user',content:text||(pic?'Bu skrinshotda qanday xato bor va uni qanday tuzataman?':'')};if(pic){um.img=1;um.imgUrl=pic.url}
   msgs.push(um);const a={role:'assistant',content:''};msgs.push(a);
@@ -364,33 +620,129 @@ async function send(text){
   if(ctrl===c){busy=false;ctrl=null}
   const stick=nearBottom();renderAll();if(stick)toBottom();setStat();save();
 }
-function ask(q){if(busy||aiState!=='ok'){ta.value=q;autoGrow();setGo();ta.focus();closeSheet();return}send(q)}
+function ask(q){
+  if(MOB.matches)setPane('chat');
+  if(busy||aiState!=='ok'){ta.value=q;autoGrow();setGo();ta.focus();return}
+  send(q);
+}
 function retry(){if(busy)return;const a=msgs[msgs.length-1];if(a&&a.role==='assistant')msgs.pop();const u=msgs[msgs.length-1];if(u&&u.role==='user'){msgs.pop();send(u.content)}else renderAll()}
-function openSheet(){$('sheet').innerHTML=`<div class="panel cheat" role="dialog" aria-modal="true" aria-label="Buyruqlar shpargalkasi">${cheatHtml(true)}</div>`;$('sheet').hidden=false;const f=$('sheet').querySelector('button');if(f)f.focus()}
-function closeSheet(){$('sheet').hidden=true}
+function newChat(){if(busy&&ctrl){ctrl.abort();busy=false;ctrl=null}msgs=[];setPane(MOB.matches?'chat':app.dataset.pane);renderAll();save();setStat();sc.scrollTop=0;if(!MOB.matches)ta.focus()}
+function lesson(h){const l=LESSONS.find(x=>x.h===h);if(!l)return;done[l.h]=1;drawGraph();save();ask(l.q)}
 
+/* ---------- "/" tezkor buyruqlar ---------- */
+function slashUpd(){
+  const m=/^\/([^\s/]*)$/.exec(ta.value);if(!m){slashHide();return}
+  const q=m[1].toLowerCase();
+  slashList=SLASH.filter(s=>s.k.startsWith(q)||s.d.toLowerCase().includes(q));
+  if(!slashList.length){slashHide();return}
+  slashSel=Math.min(slashSel,slashList.length-1);
+  $('slash').innerHTML='<div class="sh">Tezkor buyruqlar</div>'+slashList.map((s,i)=>`<button type="button" role="option" id="so${i}" aria-selected="${i===slashSel}" data-sl="${i}"><code>/${s.k}</code><span>${esc(s.d)}</span></button>`).join('');
+  $('slash').hidden=false;ta.setAttribute('aria-activedescendant','so'+slashSel);
+  const a=$('so'+slashSel);if(a)a.scrollIntoView({block:'nearest'});
+}
+function slashHide(){$('slash').hidden=true;slashSel=0;ta.removeAttribute('aria-activedescendant')}
+function slashRun(i){
+  const s=slashList[i];if(!s)return;slashHide();ta.value='';autoGrow();setGo();
+  if(s.go)setPane(s.go);else if(s.nw)newChat();else if(s.fill){ta.value=s.fill;autoGrow();setGo();ta.focus()}else ask(s.q);
+}
+
+/* ---------- Ctrl+K qidiruv ---------- */
+const norm=s=>s.toLowerCase().replace(/[ʻʼ’‘`']/g,"'");
+function items(q){
+  const out=[
+    ...LESSONS.map(l=>({g:'Darslar',t:l.n,s:done[l.h]?'oʻtildi':l.h,ic:'i-les',run:()=>lesson(l.h)})),
+    ...PROBS.map(p=>({g:'Xatolar',t:p.n,s:p.c,ic:'i-bug',run:()=>ask(p.q)})),
+    ...Object.entries(CHEAT).flatMap(([k,a])=>a.map(c=>({g:'Buyruqlar',t:c[0],s:c[1],ic:'i-cmd',mono:1,run:()=>ask(`Ushbu buyruqni batafsil tushuntiring va misol keltiring: ${c[0]}`)}))),
+    {g:'Amallar',t:'Yangi suhbat',ic:'i-plus',run:newChat},
+    {g:'Amallar',t:'Bilimni sinash — 5 savollik test',ic:'i-target',run:()=>ask(Q_QUIZ)},
+    {g:'Amallar',t:'Amaliy topshiriq olish',ic:'i-flag',run:()=>ask(Q_TASK)},
+    ...Object.keys(LVL).map(k=>({g:'Sozlamalar',t:'Daraja: '+LVL[k][0],s:k===level?'tanlangan':'',ic:'i-lvl',run:()=>{level=k;drawStatus();save();if(!busy)renderAll()}})),
+    ...Object.keys(OSN).map(k=>({g:'Sozlamalar',t:'Kompyuter: '+OSN[k],s:k===os?'tanlangan':'',ic:'i-cpu',run:()=>{os=k;drawStatus();save()}}))
+  ];
+  const n=norm(q);
+  const r=n?out.filter(it=>norm(it.t+' '+(it.s||'')+' '+it.g).includes(n)):out;
+  if(q)r.push({g:'Savol',t:`Gitbekdan soʻrash: “${q}”`,ic:'i-chat',run:()=>ask(q)});
+  return r;
+}
+function palDraw(){
+  const q=$('pq').value.trim();palItems=items(q).slice(0,70);palSel=Math.min(palSel,Math.max(0,palItems.length-1));
+  let g='',h='';palItems.forEach((it,i)=>{if(it.g!==g){g=it.g;h+=`<div class="pg">${esc(g)}</div>`}
+    h+=`<button type="button" class="pi${it.mono?' mo':''}" role="option" id="po${i}" aria-selected="${i===palSel}" data-pi="${i}">${ico(it.ic)}<span class="pt">${esc(it.t)}</span>${it.s?`<span class="ps">${esc(it.s)}</span>`:''}</button>`});
+  $('pl').innerHTML=h||'<p class="pe">Hech narsa topilmadi.</p>';
+  $('pq').setAttribute('aria-activedescendant',palItems.length?'po'+palSel:'');
+}
+function palMark(){for(const b of $('pl').querySelectorAll('.pi'))b.setAttribute('aria-selected',String(+b.dataset.pi===palSel));$('pq').setAttribute('aria-activedescendant','po'+palSel);const a=$('po'+palSel);if(a)a.scrollIntoView({block:'nearest'})}
+function palOpen(){popClose();lastFocus=document.activeElement;$('pal').hidden=false;$('pq').value='';palSel=0;palDraw();$('pq').focus()}
+function palClose(){$('pal').hidden=true;if(lastFocus&&lastFocus.focus&&!MOB.matches)lastFocus.focus()}
+function palRun(i){const it=palItems[i];if(!it)return;$('pal').hidden=true;it.run()}
+
+/* ---------- Holat qatori menyulari ---------- */
+function popOpen(kind,btn){
+  if(popFor===kind&&!$('pop').hidden){popClose();return}
+  const p=$('pop');
+  const its=kind==='lv'?Object.keys(LVL).map(k=>({k,t:LVL[k][0],s:LVL[k][1],on:k===level})):[...Object.keys(OSN).map(k=>({k,t:OSN[k],on:k===os})),{k:'',t:'Aniqlanmagan',s:'Kerak boʻlsa Gitbek oʻzi soʻraydi',on:!os}];
+  p.innerHTML=`<div class="poh">${kind==='lv'?'Darajangiz':'Kompyuteringiz'}</div>`+its.map(it=>`<button type="button" role="menuitemradio" aria-checked="${it.on}" data-pk="${kind}" data-pv="${it.k}"><span><b>${esc(it.t)}</b>${it.s?`<small>${esc(it.s)}</small>`:''}</span>${ico('i-check').replace('class="ic"','class="ic ck"')}</button>`).join('');
+  p.hidden=false;popFor=kind;btn.setAttribute('aria-expanded','true');
+  const r=btn.getBoundingClientRect(),w=p.offsetWidth;
+  p.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+'px';p.style.bottom=(innerHeight-r.top+6)+'px';
+  const f=p.querySelector('[aria-checked=true]')||p.querySelector('button');if(f)f.focus();
+}
+function popClose(){if($('pop').hidden)return;$('pop').hidden=true;$('lvBtn').setAttribute('aria-expanded','false');$('osBtn').setAttribute('aria-expanded','false');popFor=''}
+
+/* ---------- Hodisalar ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-lv],[data-os],[data-ls],[data-pr],[data-cat],[data-cp],[data-ex],[data-task],[data-quiz],[data-close]');if(!t)return;const d=t.dataset;
-  if(d.lv){level=d.lv;drawSel();save()}
-  else if(d.os){os=os===d.os?'':d.os;drawSel();save()}
-  else if(d.ls){const l=LESSONS.find(x=>x.h===d.ls);if(l){done[l.h]=1;drawGraph();save();ask(l.q)}}
+  if(!$('pop').hidden&&!e.target.closest('#pop,#lvBtn,#osBtn'))popClose();
+  const t=e.target.closest('[data-go],[data-ls],[data-pr],[data-cat],[data-cp],[data-ex],[data-task],[data-quiz],[data-start],[data-new],[data-pal],[data-pk],[data-pi],[data-sl]');if(!t)return;const d=t.dataset;
+  if(d.go)toggle(d.go);
+  else if(d.ls)lesson(d.ls);
   else if(d.pr!==undefined)ask(PROBS[+d.pr].q);
   else if(d.cat){cat=d.cat;drawCheat()}
-  else if(d.cp!==undefined)copyText(CHEAT[cat][+d.cp][0],t);
+  else if(d.cp!==undefined)copyText(CHEAT[cat][+d.cp][0],t,ico('i-check'));
   else if(d.ex!==undefined)ask(`Ushbu buyruqni batafsil tushuntiring va misol keltiring: ${CHEAT[cat][+d.ex][0]}`);
-  else if(d.task!==undefined)ask('Menga darajamga mos kichik amaliy Git topshirigʻini bering, bajarish uchun kerakli buyruqlar bilan.');
-  else if(d.quiz!==undefined)ask('Bilimimni sinab koʻrmoqchiman: menga Git va GitHub boʻyicha 5 ta test savol bering — bittadan, javobimni tekshirib boring.');
-  else if(d.close!==undefined)closeSheet();
+  else if(d.task!==undefined)ask(Q_TASK);
+  else if(d.quiz!==undefined)ask(Q_QUIZ);
+  else if(d.start!==undefined)lesson(LESSONS[0].h);
+  else if(d.new!==undefined)newChat();
+  else if(d.pal!==undefined)palOpen();
+  else if(d.pk){if(d.pk==='lv'){level=d.pv;if(!busy)renderAll()}else os=d.pv;drawStatus();save();popClose()}
+  else if(d.pi!==undefined)palRun(+d.pi);
+  else if(d.sl!==undefined)slashRun(+d.sl);
 });
-$('sheetBtn').addEventListener('click',openSheet);
-$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-$('new').addEventListener('click',()=>{if(busy&&ctrl){ctrl.abort();busy=false;ctrl=null}msgs=[];renderAll();save();setStat();ta.focus()});
+$('slash').addEventListener('mousedown',e=>e.preventDefault());
+$('lvBtn').addEventListener('click',e=>popOpen('lv',e.currentTarget));
+$('osBtn').addEventListener('click',e=>popOpen('os',e.currentTarget));
+$('pop').addEventListener('keydown',e=>{
+  const bs=[...$('pop').querySelectorAll('button')],i=bs.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[n].focus()}
+  else if(e.key==='Escape'){const b=popFor==='lv'?$('lvBtn'):$('osBtn');popClose();b.focus()}
+});
+$('pal').addEventListener('click',e=>{if(e.target===$('pal'))palClose()});
+$('pq').addEventListener('input',()=>{palSel=0;palDraw()});
+$('pq').addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!palItems.length)return;palSel=(palSel+(e.key==='ArrowDown'?1:-1)+palItems.length)%palItems.length;palMark()}
+  else if(e.key==='Enter'&&!e.isComposing){e.preventDefault();palRun(palSel)}
+  else if(e.key==='Escape'){e.preventDefault();palClose()}
+});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('pal').hidden?palOpen():palClose();return}
+  if(e.key==='Escape'){if(!$('pal').hidden)palClose();else if(!$('pop').hidden)popClose();else if(MOB.matches&&app.dataset.pane!=='chat')setPane('chat');return}
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&$('pal').hidden){e.preventDefault();if(MOB.matches)setPane('chat');ta.focus();ta.value='/';autoGrow();setGo();slashUpd()}
+});
 $('form').addEventListener('submit',e=>{e.preventDefault();if(busy){if(ctrl)ctrl.abort();return}send(ta.value)});
-ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)send(ta.value)}});
-ta.addEventListener('input',()=>{autoGrow();setGo()});
+ta.addEventListener('keydown',e=>{
+  if(!$('slash').hidden){
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();slashSel=(slashSel+(e.key==='ArrowDown'?1:-1)+slashList.length)%slashList.length;slashUpd();return}
+    if((e.key==='Enter'&&!e.shiftKey&&!e.isComposing)||e.key==='Tab'){e.preventDefault();slashRun(slashSel);return}
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();slashHide();return}
+  }
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)send(ta.value)}
+});
+ta.addEventListener('input',()=>{autoGrow();setGo();slashUpd()});
+ta.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==ta)slashHide()},120));
+MOB.addEventListener&&MOB.addEventListener('change',()=>{ta.placeholder=MOB.matches?'Savolingizni yozing…':'Savol yozing yoki / bosing…';autoGrow();if(MOB.matches)setPane('chat')});
 
-load();drawSel();drawGraph();drawCheat();drawProbs();renderAll();setStat();toBottom();
+ta.placeholder=MOB.matches?'Savolingizni yozing…':'Savol yozing yoki / bosing…';
+load();drawGraph();drawCheat();drawBugs();setPane(!MOB.matches&&innerWidth>=1180?'les':'chat');renderAll();setStat();toBottom();
 fetch('/api/health',{cache:'no-store'}).then(r=>r.json()).then(j=>{aiState=j&&j.ok?'ok':'nokey'}).catch(()=>{aiState='none'}).finally(()=>{setStat();renderAll();toBottom()});
 }
 </script>
