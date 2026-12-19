@@ -17,6 +17,9 @@
     },
     "api/git.js": {
       "maxDuration": 60
+    },
+    "api/avto.js": {
+      "maxDuration": 60
     }
   },
   "redirects": [

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1d21">
+<title>AvtoGid — avtomobillar boʻyicha AI maslahatchi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ebe8e1;--card:#fbfaf7;--asf:#1b1d21;--asf2:#2a2d33;--tx:#18191c;--mu:#6b6d73;--ln:#dcd8cf;--or:#ff6a13;--or2:#ff8f4d;--ye:#ffc928;--sign:#1d5fd1;--red:#e0262f;--amb:#f29b0c;--grn:#1fae5b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 'Barlow',system-ui,sans-serif;overflow:hidden;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 46px,#ffffff38 46px 48px),radial-gradient(900px 500px at 50% 120%,#ff6a1314,transparent 70%)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+h1,h2,h3,.cp{font-family:'Chakra Petch',sans-serif;margin:0;line-height:1.1}
+[hidden]{display:none!important}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M3.5 10.5c3 .8 5.6.8 8.5.8s5.5 0 8.5-.8M10.3 14.2 7.8 20M13.7 14.2l2.5 5.8"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z"/></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><path d="M3.5 15.5v-3l2-4.5a2 2 0 0 1 1.8-1.2h9.4a2 2 0 0 1 1.8 1.2l2 4.5v3a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1zM3.5 12.5h17"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></symbol>
+ <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 17.5a9 9 0 1 1 15.6 0"/><path d="m12 13 4-5"/><circle cx="12" cy="13.5" r="1.3"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/></symbol>
+ <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19.5 12.5a7.5 7.5 0 1 1-2.2-5.8L20 9.3M20 4.5v4.8h-4.8"/></symbol>
+ <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3.5 7.5 7 11M3.5 7.5h13M17 13l3.5 3.5L17 20M20.5 16.5h-13"/></symbol>
+ <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M7 8h5M14 9h2l2 2v6a1.5 1.5 0 0 0 3 0V9l-2-2"/></symbol>
+ <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1-2-2zM17 4l3 3"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+ <!-- Asboblar paneli chiroqlari -->
+ <symbol id="w-engine" viewBox="0 0 24 24"><path d="M4 10h2V8h3V6h5v2h2l2 2h2v6h-2l-2 2H9l-2-2H4z"/><path d="M4 13H2M22 11v4"/></symbol>
+ <symbol id="w-oil" viewBox="0 0 24 24"><path d="M2.5 11h5l2-2h6l6-3-1.5 4-4.5 1.5V16H6.5l-4-3z"/><path d="M21.5 14.5c0 .9-.6 1.5-1.2 1.5s-1.2-.6-1.2-1.5.6-1.8 1.2-2.6c.6.8 1.2 1.7 1.2 2.6z"/></symbol>
+ <symbol id="w-bat" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="11.5" rx="1.5"/><path d="M6.5 7.5V5.5h3v2M14.5 7.5V5.5h3v2M6.5 13h3.5M15.5 11.2v3.6M13.7 13h3.6"/></symbol>
+ <symbol id="w-temp" viewBox="0 0 24 24"><path d="M12 3v9.5"/><circle cx="12" cy="15" r="2.4"/><path d="M12 5.5h3M12 8.5h3M3 20.5c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0"/></symbol>
+ <symbol id="w-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M5 6.3a8.6 8.6 0 0 0 0 11.4M19 6.3a8.6 8.6 0 0 1 0 11.4M12 9v3.6M12 14.9v.2"/></symbol>
+ <symbol id="w-abs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M4.4 6.3a9.2 9.2 0 0 0 0 11.4M19.6 6.3a9.2 9.2 0 0 1 0 11.4"/><text x="12" y="14.1" font-size="5.6" font-family="Arial,sans-serif" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">ABS</text></symbol>
+ <symbol id="w-tire" viewBox="0 0 24 24"><path d="M5.5 19.5a8.3 8.3 0 1 1 13 0"/><path d="M4.5 19.5h15M12 8v5M12 15.6v.2"/></symbol>
+ <symbol id="w-bag" viewBox="0 0 24 24"><circle cx="7.5" cy="4.8" r="1.8"/><path d="M7.5 8 6.6 14h5l2.4 6M6.6 14 4.5 20"/><circle cx="16.5" cy="10.5" r="3.6"/></symbol>
+ <symbol id="w-belt" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="2"/><path d="M7.8 21v-8.5a4.2 4.2 0 0 1 8.4 0V21M9 9.5l7.2 8.5"/></symbol>
+ <symbol id="w-esp" viewBox="0 0 24 24"><path d="M5 13.5 7 9h10l2 4.5V16H5z"/><path d="M4 20c1.5-1.2 3 1.2 4.5 0s3 1.2 4.5 0 3 1.2 4.5 0 3 1.2 4.5 0"/></symbol>
+ <symbol id="w-glow" viewBox="0 0 24 24"><path d="M3.5 9c1.4-2.2 2.8 2.2 4.2 0s2.8 2.2 4.2 0 2.8 2.2 4.2 0M3.5 15c1.4-2.2 2.8 2.2 4.2 0s2.8 2.2 4.2 0 2.8 2.2 4.2 0M20.5 7v10"/></symbol>
+</svg>
+
+<style>
+/* ---------- Yo'l (tepa qism): raqam belgisi, harakatlanayotgan mashinalar ---------- */
+.road{position:relative;background:var(--asf);color:#fff;overflow:hidden;border-bottom:4px solid var(--or)}
+.road::before{content:'';position:absolute;inset:0;background:radial-gradient(#ffffff0a 1px,transparent 1.2px) 0 0/6px 6px;pointer-events:none}
+.rtop{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:12px clamp(12px,2.4vw,26px) 6px}
+.plate{display:flex;align-items:stretch;height:46px;background:#fff;color:#111;border:2.5px solid #111;border-radius:7px;box-shadow:0 0 0 2px #fff,0 6px 18px #0008;font-family:'Chakra Petch',sans-serif;font-weight:700;flex:none}
+.plate .rg{display:grid;place-items:center;padding:0 10px;font-size:24px;border-inline-end:2.5px solid #111}
+.plate .nm{display:flex;align-items:center;padding:0 12px;font-size:27px;letter-spacing:.06em}
+.plate .nm i{font-style:normal;color:var(--or)}
+.plate .uz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 8px;border-inline-start:2.5px solid #111;font-size:12px;line-height:1}
+.plate .fl{width:20px;height:12px;border-radius:1px;background:linear-gradient(#1eb4e5 0 33%,#fff 33% 38%,#e0262f 38% 42%,#fff 42% 58%,#e0262f 58% 62%,#fff 62% 67%,#2ea54a 67%)}
+.tag{display:flex;flex-direction:column;line-height:1.2}
+.tag b{font:600 15px 'Chakra Petch',sans-serif;letter-spacing:.02em}
+.tag small{color:#a9adb5;font-size:13px}
+.rsp{flex:1}
+.ready{display:flex;align-items:center;gap:8px;font:600 13px 'Chakra Petch',sans-serif;letter-spacing:.08em;color:#9aa0aa;text-transform:uppercase}
+.ready i{width:10px;height:10px;border-radius:50%;background:#555}
+.ready.ok{color:#7df0a8}.ready.ok i{background:var(--grn);box-shadow:0 0 10px var(--grn)}
+.ready.bad{color:#ff9b9b}.ready.bad i{background:var(--red)}
+.ready.go{color:var(--ye)}.ready.go i{background:var(--ye);box-shadow:0 0 10px var(--ye);animation:blink .8s infinite}
+@keyframes blink{50%{opacity:.3}}
+.start{display:flex;align-items:center;gap:10px;border:0;background:none;color:#fff;padding:0;font:600 14px 'Chakra Petch',sans-serif}
+.start .bt{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 9px/1.05 'Chakra Petch',sans-serif;letter-spacing:.06em;background:radial-gradient(circle at 50% 35%,#3a3e46,#15171a 70%);border:3px solid #4b4f57;box-shadow:0 0 0 3px var(--or),0 0 18px #ff6a1366;transition:transform .12s}
+.start:hover .bt{box-shadow:0 0 0 3px var(--or2),0 0 26px #ff6a13aa}
+.start:active .bt{transform:scale(.94)}
+.lane{position:relative;height:56px;margin-top:2px}
+.lane::before{content:'';position:absolute;left:0;right:0;top:27px;height:3px;background:repeating-linear-gradient(90deg,var(--ye) 0 34px,transparent 34px 64px);animation:dash 1.1s linear infinite}
+.lane::after{content:'';position:absolute;left:0;right:0;bottom:3px;height:2px;background:#ffffff40}
+@keyframes dash{to{background-position:-64px 0}}
+.lane .car{position:absolute;bottom:4px;left:0;width:100px;height:40px;animation:drive var(--t,16s) linear infinite;animation-delay:var(--d,0s);transform:translateX(-140px)}
+.lane .car.up{bottom:24px;width:84px;height:34px;opacity:.85;animation-name:back;transform:translateX(100vw) scaleX(-1)}
+@keyframes drive{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 40px))}}
+@keyframes back{from{transform:translateX(calc(100vw + 40px)) scaleX(-1)}to{transform:translateX(-140px) scaleX(-1)}}
+.whl{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lane .car{transform:translateX(calc(var(--x,10) * 1vw))!important}.lane .car.up{display:none}}
+</style>
+<header class="road">
+ <div class="rtop">
+  <div class="plate" role="img" aria-label="AvtoGid"><span class="rg">01</span><span class="nm">AVTO<i>GID</i></span><span class="uz"><span class="fl"></span>UZ</span></div>
+  <div class="tag"><b>Avtomobillar boʻyicha AI maslahatchi</b><small>Tanlash · solishtirish · taʼmirlash · narxlar</small></div>
+  <span class="rsp"></span>
+  <span class="ready" id="ready" role="status"><i></i><span id="readyT">ulanmoqda</span></span>
+  <button type="button" class="start" id="new" aria-label="Yangi suhbat"><span class="bt" aria-hidden="true">ENGINE<br>START<br>STOP</span><span class="lb">Yangi suhbat</span></button>
+ </div>
+ <div class="lane" id="lane" aria-hidden="true"></div>
+</header>
+
+<style>
+/* ---------- Asosiy maydon ---------- */
+.wrap{display:grid;grid-template-columns:330px minmax(0,1fr) 316px;gap:16px;padding:16px clamp(10px,1.8vw,22px);min-height:0}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px 4px 8px 2px;scrollbar-width:thin}
+.col>*{flex:none}
+.hd{display:flex;align-items:center;gap:10px}
+.hd .n{font:700 13px 'Chakra Petch',sans-serif;color:#fff;background:var(--asf);border-radius:6px;padding:2px 8px;letter-spacing:.08em}
+.hd h2{font-size:21px;text-transform:uppercase;letter-spacing:.03em}
+.sub{margin:-4px 0 0;color:var(--mu);font-size:14.5px}
+
+/* Avtosalon: kuzov turlari va modellar */
+.bt2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.bt2 button{flex:none;border:1.5px solid var(--ln);background:var(--card);border-radius:999px;height:36px;padding:0 14px;font-weight:600;font-size:14px}
+.bt2 button[aria-pressed=true]{background:var(--asf);border-color:var(--asf);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mw{position:relative;display:grid}.mc{width:100%;height:100%;position:relative;border:0;background:var(--card);border-radius:14px;padding:10px 10px 12px;text-align:start;box-shadow:0 1px 0 #0000000d,0 0 0 1px var(--ln);transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:2px}
+.mc:hover{transform:translateY(-3px);box-shadow:0 10px 24px -10px #0004,0 0 0 1.5px var(--or)}
+.mc svg.cr{width:100%;height:auto;aspect-ratio:200/80;margin-bottom:2px;background:linear-gradient(transparent 70%,#00000008 70%);border-radius:8px}
+.mc small{font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.mc b{font:700 16px 'Chakra Petch',sans-serif;line-height:1.15}
+.mc .tg{align-self:flex-start;margin-top:4px;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:5px;background:#ff6a1318;color:#c24a00}
+.mc .tg.e{background:#1fae5b1c;color:#137a3e}
+.cmpb{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:8px;border:1.5px solid var(--ln);background:#fff;display:grid;place-items:center;color:var(--mu)}
+.cmpb .ic{width:16px;height:16px}
+.cmpb[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff}
+.cmp{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--sign);color:#fff;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--sign)}
+.cmp span{flex:1;font-weight:600;font-size:14.5px;line-height:1.3}
+.cmp button{border:0;border-radius:9px;height:36px;padding:0 12px;font-weight:700;background:#fff;color:var(--sign)}
+.cmp .x{background:#ffffff26;color:#fff;width:36px;padding:0}
+
+/* ---------- Chat: avtomobil ekrani ---------- */
+.screen{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;background:var(--asf);border-radius:28px;padding:10px;box-shadow:0 24px 50px -24px #000a,inset 0 1px 0 #ffffff1a}
+.scrin{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;background:var(--card);border-radius:20px;overflow:hidden;grid-row:2}
+.sbar{grid-row:1;display:flex;align-items:center;gap:10px;padding:2px 10px 9px;color:#c3c7ce;font:600 12.5px 'Chakra Petch',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.sbar .ic{width:16px;height:16px;color:var(--or)}
+.sbar .sp{flex:1}
+.sbar #clock{color:#fff}
+.scr{overflow-y:auto;overflow-x:hidden;padding:20px clamp(12px,2.6vw,28px)}
+.empty{text-align:center;padding:4px 0 8px}
+.gauge{width:min(300px,78%);height:auto;display:block;margin:0 auto}
+.needle{transform-origin:150px 150px;animation:rev 2.4s cubic-bezier(.3,.7,.3,1) both}
+@keyframes rev{0%{transform:rotate(-120deg)}45%{transform:rotate(95deg)}70%{transform:rotate(20deg)}100%{transform:rotate(38deg)}}
+.empty h1{font-size:clamp(25px,3.2vw,34px);text-transform:uppercase;letter-spacing:.01em;margin-top:4px}
+.empty h1 i{font-style:normal;color:var(--or)}
+.empty>p{color:var(--mu);margin:8px auto 16px;max-width:52ch}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:640px;margin:0 auto;text-align:start}
+.q{display:flex;align-items:center;gap:10px;text-align:start;border:1.5px solid var(--ln);background:#fff;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14.5px;line-height:1.3}
+.q:hover{border-color:var(--or);background:#fff7f1}
+.q .ic{color:var(--or)}
+.list{display:flex;flex-direction:column;gap:20px}
+.msg.me{align-self:flex-end;max-width:min(82%,600px);display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.msg.me .bb{background:var(--asf);color:#fff;padding:11px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));border-radius:4px}
+.msg.me img{max-width:240px;max-height:240px;border-radius:12px;display:block;border:3px solid var(--asf)}
+.msg.me .itag{font-size:13px;color:var(--mu);font-weight:600}
+.msg.bot{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+.av{width:40px;height:40px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #ff6a1330}
+.av .ic{width:26px;height:26px;stroke-width:2}
+.bub{background:#fff;border:1.5px solid var(--ln);border-left:4px solid var(--or);border-radius:4px 16px 16px 16px;padding:12px 16px;contain:paint;overflow:auto}
+.dots{display:flex;gap:5px;padding:5px 0}
+.dots span{width:9px;height:9px;border-radius:50%;background:var(--or);animation:bl 1s infinite ease-in-out}
+.dots span:nth-child(2){animation-delay:.15s;background:var(--ye)}.dots span:nth-child(3){animation-delay:.3s;background:var(--asf)}
+@keyframes bl{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.errm{color:var(--red);font-weight:600;font-size:14.5px;margin:6px 0 0}
+.flag{color:var(--mu);font-size:13.5px;margin:6px 0 0}
+.tools{display:flex;gap:4px;margin-top:6px}
+.tl{display:flex;align-items:center;gap:5px;border:0;background:none;color:var(--mu);height:32px;padding:0 8px;border-radius:8px;font-size:13px;font-weight:600}
+.tl:hover{background:#0000000a;color:var(--tx)}
+.tl .ic{width:16px;height:16px}
+.signs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sign{display:flex;align-items:center;gap:8px;text-align:start;max-width:100%;background:var(--sign);color:#fff;border:0;border-radius:8px;padding:8px 13px 8px 10px;font-weight:600;font-size:14px;line-height:1.25;box-shadow:inset 0 0 0 2px #fff,0 0 0 1.5px var(--sign);transition:transform .12s}
+.sign .ic{width:17px;height:17px;stroke-width:2.4;flex:none}
+.sign:hover{transform:translateY(-2px)}
+.comp{border-top:1.5px solid var(--ln);padding:10px 12px 12px;background:#f4f2ec}
+.prev{display:flex;align-items:center;gap:10px;margin:0 2px 8px;font-size:13.5px;font-weight:600;color:var(--mu)}
+.prev img{width:48px;height:48px;object-fit:cover;border-radius:8px;border:2px solid var(--asf)}
+.prev button{margin-inline-start:auto;border:1.5px solid var(--ln);background:#fff;border-radius:8px;height:32px;padding:0 10px;font-size:13px;font-weight:600}
+.row{display:flex;align-items:flex-end;gap:4px;background:#fff;border:2px solid var(--asf);border-radius:999px;padding:4px}
+.row:focus-within{box-shadow:0 0 0 4px #ff6a1333}
+.row textarea{flex:1;border:0;background:none;font:16px/1.4 'Barlow',sans-serif;resize:none;outline:none;padding:10px 4px;max-height:150px}
+.ib{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--asf)}
+.ib:hover{background:#0000000b}
+.mic[aria-pressed=true]{background:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #e0262f33}}
+.go{background:var(--or);color:#fff}
+.go:hover{background:#e95a05}
+.go:disabled{opacity:.35;cursor:default}
+.go.busy{background:var(--asf)}
+.go .ic{stroke-width:2.6}
+.note{text-align:center;font-size:12.5px;color:var(--mu);margin:7px 0 0}
+
+/* ---------- Asboblar paneli ---------- */
+.cluster{background:radial-gradient(120% 90% at 50% 0%,#2c3038,#121417 70%);border-radius:18px;padding:14px;color:#e6e8ec;box-shadow:inset 0 0 0 1px #ffffff14,0 14px 30px -18px #000}
+.cluster h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#aab0ba;margin-bottom:4px}
+.cluster p{margin:0 0 10px;font-size:13.5px;color:#8f96a2}
+.lights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wl{border:0;background:#ffffff08;border-radius:10px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:#b9bec7;line-height:1.15;text-align:center}
+.wl svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wl.r svg{color:#ff4d55;filter:drop-shadow(0 0 6px #ff4d55aa)}
+.wl.a svg{color:#ffb21e;filter:drop-shadow(0 0 6px #ffb21eaa)}
+.wl:hover{background:#ffffff16;color:#fff}
+.box{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 0 0 1px var(--ln)}
+.box h3{display:flex;align-items:center;gap:8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.box h3 .ic{color:var(--or)}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
+.fld label{font-size:13px;font-weight:600;color:var(--mu)}
+.fld input,.fld select{height:42px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;padding:0 11px;font-size:16px;width:100%}
+.fld input:focus,.fld select:focus{border-color:var(--or);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{display:grid;grid-template-columns:1fr 1fr;background:#ece9e2;border-radius:11px;padding:3px;margin-bottom:9px}
+.mode button{border:0;background:none;border-radius:9px;height:38px;font-weight:600;font-size:14px;color:var(--mu)}
+.mode button[aria-pressed=true]{background:var(--asf);color:#fff}
+.res{border-radius:12px;background:var(--asf);color:#fff;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.res span{font-size:12px;color:#a9adb5;text-transform:uppercase;letter-spacing:.05em}
+.res b{font:700 19px 'Chakra Petch',sans-serif;color:var(--ye)}
+.btn{width:100%;margin-top:9px;height:42px;border:0;border-radius:10px;background:var(--or);color:#fff;font-weight:700;font-size:14.5px}
+.btn:hover{background:#e95a05}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--ln);background:#fff;border-radius:9px;height:36px;padding:0 11px;font-weight:600;font-size:13.5px}
+.chip:hover{border-color:var(--or)}
+
+/* ---------- Pastki menyu (telefon) ---------- */
+.gear{display:none}
+@media(max-width:1180px){
+ .wrap{grid-template-columns:320px minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ .salon{grid-column:1;grid-row:1}.dash{grid-column:1;grid-row:2}.screen{grid-column:2;grid-row:1/3}
+ .tag small{display:none}
+}
+@media(max-width:820px){
+ body{grid-template-rows:auto minmax(0,1fr) auto}
+ .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:8px 8px 6px}
+ .salon,.dash,.screen{grid-column:1;grid-row:1}
+ body:not([data-tab=salon]) .salon,body:not([data-tab=dash]) .dash,body:not([data-tab=chat]) .screen{display:none}
+ .tag,.start .lb{display:none}
+ .rtop{padding:8px 10px 4px;gap:10px}
+ .plate{height:38px}.plate .rg{font-size:19px;padding:0 7px}.plate .nm{font-size:21px;padding:0 9px}.plate .uz{font-size:10px;padding:0 6px}
+ .start .bt{width:44px;height:44px;font-size:7.5px}
+ .ready span{display:none}
+ .lane{height:44px}.lane::before{top:21px}.lane .car{width:76px;height:30px}.lane .car.up{width:64px;height:26px;bottom:20px}
+ .screen{border-radius:22px;padding:7px}.scrin{border-radius:16px}.sbar{padding:0 8px 7px}
+ .qs{grid-template-columns:minmax(0,1fr)}
+ .gauge{width:min(230px,70%)}
+ .gear{display:flex;gap:4px;margin:0 8px calc(8px + env(safe-area-inset-bottom));padding:5px;border-radius:18px;background:var(--asf);position:relative}
+ .gear button{flex:1;border:0;background:none;color:#a9adb5;border-radius:13px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;position:relative;z-index:1}
+ .gear button b{font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.1em;opacity:.7}
+ .gear button[aria-pressed=true]{color:#fff;background:var(--or)}
+ .msg.me{max-width:88%}
+}
+@media(max-width:400px){.plate .uz{display:none}.lights{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<div class="wrap">
+ <aside class="col salon" aria-labelledby="hSalon">
+  <div class="hd"><span class="n">01</span><h2 id="hSalon">Avtosalon</h2></div>
+  <p class="sub">Modelni bosing — AvtoGid batafsil aytib beradi. <b>⇄</b> belgisi bilan ikkitasini solishtiring.</p>
+  <div class="bt2" id="types" role="group" aria-label="Kuzov turi"></div>
+  <div class="cmp" id="cmp" hidden></div>
+  <div class="grid" id="models"></div>
+ </aside>
+
+ <section class="screen" aria-label="AvtoGid bilan suhbat">
+  <div class="sbar"><svg class="ic"><use href="#i-wheel"/></svg>AvtoGid · AI<span class="sp"></span><span id="modeT"></span><span id="clock"></span></div>
+  <div class="scrin">
+   <div class="scr" id="sc">
+    <section class="empty" id="empty">
+     <svg class="gauge" viewBox="0 0 300 190" role="img" aria-label="Spidometr">
+      <defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#1fae5b"/><stop offset=".55" stop-color="#ffc928"/><stop offset="1" stop-color="#ff6a13"/></linearGradient></defs>
+      <path d="M40 150a110 110 0 0 1 220 0" fill="none" stroke="#e6e2d9" stroke-width="16" stroke-linecap="round"/>
+      <path d="M40 150a110 110 0 0 1 220 0" fill="none" stroke="url(#ga)" stroke-width="16" stroke-linecap="round" stroke-dasharray="345" stroke-dashoffset="0"/>
+      <g id="ticks" stroke="#18191c" stroke-width="2.5" stroke-linecap="round"></g>
+      <g id="nums" font-family="Chakra Petch,sans-serif" font-size="13" font-weight="700" fill="#6b6d73" text-anchor="middle"></g>
+      <g class="needle"><path d="M150 150 150 58" stroke="#e0262f" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="150" cy="150" r="14" fill="#1b1d21"/><circle cx="150" cy="150" r="5" fill="#ff6a13"/>
+      <text x="150" y="184" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-size="14" font-weight="700" fill="#18191c" letter-spacing="2">KM/H</text>
+     </svg>
+     <h1>Mashina haqida <i>istalgan</i> savol</h1>
+     <p>Model tanlash, narxlar, yoqilgʻi sarfi, texnik xizmat, chiroqlar va nosozliklar. Mashina yoki chiroq rasmini ham yuborishingiz mumkin.</p>
+     <div class="qs" id="qs"></div>
+    </section>
+    <div class="list" id="list" aria-live="polite"></div>
+   </div>
+   <form class="comp" id="form">
+    <div class="prev" id="prev" hidden><img id="prevImg" alt="Yuboriladigan rasm"><span>Rasm biriktirildi</span><button type="button" id="prevX">Olib tashlash</button></div>
+    <div class="row">
+     <button type="button" class="ib" id="att" aria-label="Rasm yuborish (mashina yoki chiroq)" title="Rasm yuborish"><svg class="ic"><use href="#i-cam"/></svg></button>
+     <input type="file" id="file" accept="image/*" hidden>
+     <textarea id="ta" rows="1" placeholder="Savolingizni yozing…" aria-label="Savolingiz"></textarea>
+     <button type="button" class="ib mic" id="mic" aria-pressed="false" aria-label="Gapirib soʻrash" hidden><svg class="ic"><use href="#i-mic"/></svg></button>
+     <button type="submit" class="ib go" id="go" aria-label="Yuborish" disabled></button>
+    </div>
+    <p class="note">Javoblarni Gemini AI yozadi va xato qilishi mumkin. Narxlar oʻzgarib turadi — rasmiy dilerdan tekshiring.</p>
+   </form>
+  </div>
+ </section>
+
+ <aside class="col dash" aria-labelledby="hDash">
+  <div class="hd"><span class="n">02</span><h2 id="hDash">Asboblar paneli</h2></div>
+  <div class="box">
+   <h3><svg class="ic"><use href="#i-car"/></svg>Mening garajim</h3>
+   <div class="mode" role="group" aria-label="Javob uslubi"><button type="button" data-mode="oddiy" aria-pressed="true">Haydovchi</button><button type="button" data-mode="usta" aria-pressed="false">Usta / ixlosmand</button></div>
+   <div class="fld"><label for="mycar">Mashinangiz (ixtiyoriy)</label><input id="mycar" maxlength="60" placeholder="Masalan: Cobalt 2022, 1.5 avtomat" autocomplete="off"></div>
+  </div>
+  <div class="cluster">
+   <h3>Paneldagi chiroqlar</h3>
+   <p>Qaysi chiroq yondi? Bosing — maʼnosini va nima qilishni aytaman.</p>
+   <div class="lights" id="lights"></div>
+  </div>
+  <div class="box">
+   <h3><svg class="ic"><use href="#i-fuel"/></svg>Yoqilgʻi xarajati</h3>
+   <div class="fld"><label for="ft">Yoqilgʻi turi</label><select id="ft"><option value="b">Benzin (litr)</option><option value="m">Metan (m³)</option><option value="p">Propan (litr)</option><option value="d">Dizel (litr)</option><option value="e">Elektr (kVt·soat)</option></select></div>
+   <div class="two">
+    <div class="fld"><label for="km">Kuniga, km</label><input id="km" type="number" inputmode="decimal" min="0" value="40"></div>
+    <div class="fld"><label for="cons" id="consL">Sarf, l/100 km</label><input id="cons" type="number" inputmode="decimal" min="0" step="0.1" value="7"></div>
+   </div>
+   <div class="fld"><label for="price" id="priceL">Narxi, soʻm / litr</label><input id="price" type="number" inputmode="decimal" min="0" placeholder="Hozirgi narxni kiriting"></div>
+   <div class="res" aria-live="polite"><span>Kuniga</span><span>Oyiga (30 kun)</span><b id="rDay">—</b><b id="rMon">—</b></div>
+   <button type="button" class="btn" id="saveTip">Qanday tejash mumkin?</button>
+  </div>
+  <div class="box">
+   <h3><svg class="ic"><use href="#i-wrench"/></svg>Texnik xizmat</h3>
+   <div class="chips" id="svc"></div>
+  </div>
+ </aside>
+</div>
+<nav class="gear" aria-label="Boʻlimlar">
+ <button type="button" data-tab="salon" aria-pressed="false"><b>S</b>Avtosalon</button>
+ <button type="button" data-tab="chat" aria-pressed="true"><b>D</b>Suhbat</button>
+ <button type="button" data-tab="dash" aria-pressed="false"><b>P</b>Panel</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+{
+/* ---------- Mashina chizmalari (yon tomondan) ---------- */
+const BODY={
+ sedan:{b:'M12 57Q11 46 24 44L60 40Q76 23 96 21H124Q142 23 156 39L182 43Q191 45 191 54V60Q191 63 187 63H15Q12 63 12 60Z',w:['M68 40Q80 27 96 25H107V40Z','M111 25H123Q138 27 149 40H111Z'],wh:[48,154]},
+ hatch:{b:'M14 57Q13 46 26 44L58 40Q74 22 96 20H146Q160 21 166 38L180 44Q187 46 187 55V60Q187 63 183 63H17Q14 63 14 60Z',w:['M66 40Q80 25 96 24H113V40Z','M117 24H143Q155 25 159 40H117Z'],wh:[48,152]},
+ suv:{b:'M12 58V45Q13 38 25 36L50 33Q63 15 86 13H150Q164 14 170 30L184 34Q192 36 192 46V60Q192 63 188 63H15Q12 63 12 60Z',w:['M58 33Q70 18 87 17H112V33Z','M116 17H148Q160 18 164 33H116Z'],wh:[50,156]},
+ big:{b:'M10 58V40Q11 33 22 32L40 30Q50 11 70 10H168Q182 10 186 22L190 34Q194 36 194 46V60Q194 63 190 63H13Q10 63 10 60Z',w:['M47 30Q56 14 71 14H104V30Z','M108 14H140V30H108Z','M144 14H166Q178 14 181 30H144Z'],wh:[50,158]},
+ van:{b:'M14 60V26Q15 13 32 12H164Q178 12 182 24L188 36Q190 40 190 48V60Q190 63 186 63H17Q14 63 14 60Z',w:['M24 18H62V34H24Z','M68 18H112V34H68Z','M118 18H162Q172 18 176 30L178 34H118Z'],wh:[46,156]},
+ pickup:{b:'M10 60V36H108V16Q109 10 118 10H160Q174 10 180 24L188 36Q192 39 192 48V60Q192 63 188 63H13Q10 63 10 60Z',w:['M116 15H158Q168 15 174 30H116Z'],wh:[44,158]},
+ coupe:{b:'M8 57Q8 49 22 47L64 43Q86 27 108 25H128Q148 28 166 41L188 45Q194 47 194 55V60Q194 63 190 63H11Q8 63 8 60Z',w:['M74 43Q90 30 108 29H118V43Z','M122 29H128Q144 31 156 43H122Z'],wh:[46,160]}
+};
+function carSVG(type,color,cls,spin){
+  const B=BODY[type]||BODY.sedan,dark=/^#(1|2|3)/.test(color);
+  const wheel=x=>`<g><circle cx="${x}" cy="62" r="13" fill="#141518"/><g class="${spin?'whl':''}"><circle cx="${x}" cy="62" r="6.5" fill="#c9ccd1"/><path d="M${x-6} 62h12M${x} 56v12" stroke="#8a8e96" stroke-width="1.6"/></g></g>`;
+  return `<svg class="${cls||''}" viewBox="0 0 200 80" aria-hidden="true"><ellipse cx="100" cy="74" rx="88" ry="4" fill="#00000022"/><path d="${B.b}" fill="${color}" stroke="${dark?'#000':'#00000040'}" stroke-width="1.4"/>${B.w.map(p=>`<path d="${p}" fill="#1f2a36" fill-opacity=".86"/>`).join('')}<rect x="${type==='pickup'?178:180}" y="46" width="9" height="4" rx="2" fill="#ffe9a8"/><rect x="${type==='coupe'?9:13}" y="47" width="6" height="4" rx="2" fill="#e0262f"/>${B.wh.map(wheel).join('')}</svg>`;
+}
+const MODELS=[
+ {t:'sedan',b:'Chevrolet',n:'Cobalt',c:'#c8ccd2',tag:'Eng koʻp sotiladi',k:'sedan'},
+ {t:'sedan',b:'Chevrolet',n:'Onix',c:'#2b5fd9',k:'sedan'},
+ {t:'sedan',b:'Chevrolet',n:'Malibu',c:'#22252b',k:'sedan'},
+ {t:'sedan',b:'Kia',n:'K5',c:'#b8121b',k:'sedan'},
+ {t:'sedan',b:'Toyota',n:'Camry',c:'#f3f2ee',k:'sedan'},
+ {t:'sedan',b:'BYD',n:'Chazor',c:'#5d7a8c',tag:'Gibrid',e:1,k:'sedan'},
+ {t:'suv',b:'Chevrolet',n:'Tracker',c:'#ff6a13',tag:'Ommabop',k:'suv'},
+ {t:'suv',b:'Kia',n:'Sonet',c:'#3f7f4a',k:'suv'},
+ {t:'suv',b:'BYD',n:'Song Plus DM-i',c:'#7b8794',tag:'Gibrid',e:1,k:'suv'},
+ {t:'suv',b:'Haval',n:'Jolion',c:'#e8e0cf',k:'suv'},
+ {t:'suv',b:'Chevrolet',n:'Captiva',c:'#8c2f39',k:'suv'},
+ {t:'big',b:'Chevrolet',n:'Tahoe',c:'#16181c',k:'suv'},
+ {t:'hatch',b:'BYD',n:'Yuan Up',c:'#9fd3c7',tag:'Elektro',e:1,k:'ev'},
+ {t:'sedan',b:'Tesla',n:'Model 3',c:'#e9eaec',tag:'Elektro',e:1,k:'ev'},
+ {t:'suv',b:'Tesla',n:'Model Y',c:'#2f3338',tag:'Elektro',e:1,k:'ev'},
+ {t:'coupe',b:'BYD',n:'Seal',c:'#3a5ba0',tag:'Elektro',e:1,k:'ev'},
+ {t:'van',b:'Chevrolet',n:'Damas',c:'#f1f1ee',tag:'Tijorat',k:'work'},
+ {t:'pickup',b:'Chevrolet',n:'Labo',c:'#dfe3e8',tag:'Tijorat',k:'work'},
+ {t:'coupe',b:'Porsche',n:'911',c:'#ffc928',tag:'Sport',k:'sport'},
+ {t:'coupe',b:'Ford',n:'Mustang',c:'#d7261e',tag:'Sport',k:'sport'},
+ {t:'coupe',b:'Toyota',n:'GR86',c:'#f4f4f2',tag:'Sport',k:'sport'}
+];
+const TYPES=[['all','Hammasi'],['sedan','Sedan'],['suv','Krossover'],['ev','Elektro'],['work','Tijorat'],['sport','Sport']];
+const LIGHTS=[
+ ['w-engine','a','Check Engine'],['w-oil','r','Moy bosimi'],['w-bat','r','Akkumulyator'],['w-temp','r','Harorat'],
+ ['w-brake','r','Tormoz'],['w-abs','a','ABS'],['w-tire','a','Shina bosimi'],['w-bag','r','Airbag'],
+ ['w-belt','r','Kamar'],['w-esp','a','ESP'],['w-glow','a','Svecha (dizel)'],['i-fuel','a','Yoqilgʻi kam']
+];
+const SVC=[
+ ['Moy almashtirish','Dvigatel moyini qachon va qanday almashtirish kerak? Qaysi moy toʻgʻri keladi?'],
+ ['Qishga tayyorlash','Mashinani qishga qanday tayyorlash kerak? Toʻliq roʻyxat bering.'],
+ ['Shinalar','Yozgi va qishki shinalarni qachon almashtirish kerak va qanday tanlash kerak?'],
+ ['Tormoz kolodkalari','Tormoz kolodkalari yeyilganini qanday bilaman va qachon almashtirish kerak?'],
+ ['Akkumulyator','Akkumulyator holatini qanday tekshiraman va qachon almashtirish kerak?'],
+ ['Konditsioner','Konditsioner yaxshi sovutmayapti. Sababi nima boʻlishi mumkin?'],
+ ['Gaz ballon (metan)','Metan ballon oʻrnatish xavfsizmi va unga qanday qarash kerak?'],
+ ['Texosmotr','Texnik koʻrikdan oʻtishdan oldin nimalarni tekshirish kerak?']
+];
+const QS=[
+ ['i-car','Birinchi mashinani qanday tanlayman?','Birinchi mashinamni tanlamoqchiman. Nimalarga eʼtibor berishim kerak va qaysi modellarni tavsiya qilasiz?'],
+ ['i-swap','Cobalt yoki Onix — qaysi biri yaxshi?','Chevrolet Cobalt va Chevrolet Onix ni solishtiring: narx, yoqilgʻi sarfi, qulaylik, xavfsizlik.'],
+ ['i-gauge','Elektromobil olsam arziydimi?','Oʻzbekistonda elektromobil olish arziydimi? Afzalliklari, kamchiliklari va zaryadlash masalasi.'],
+ ['i-cam','Rasm yuboring — modelini aytaman','__photo__'],
+];
+const FALLBACK=['Buni batafsilroq tushuntiring','Boshqa modellar bilan solishtiring','Qanday xarajatlar boʻladi?'];
+const MDCSS=`.b{font:16px/1.62 'Barlow',system-ui,sans-serif;color:#18191c;overflow-wrap:break-word}
+.b>:first-child{margin-top:0}.b>:last-child{margin-bottom:0}
+p,ul,ol{margin:.55em 0}ul,ol{padding-inline-start:1.3em}li{margin:.25em 0}li::marker{color:#ff6a13;font-weight:700}
+h1,h2,h3,h4{font-family:'Chakra Petch',sans-serif;font-size:1.08em;margin:1em 0 .4em;text-transform:uppercase;letter-spacing:.02em}
+strong{font-weight:700}a{color:#1d5fd1}
+code{font-family:ui-monospace,monospace;font-size:.88em;background:#f1eee7;padding:.1em .35em;border-radius:5px}
+pre{background:#1b1d21;color:#eee;padding:12px 14px;border-radius:10px;overflow-x:auto}pre code{background:none;color:inherit;padding:0}
+table{border-collapse:separate;border-spacing:0;display:block;overflow-x:auto;max-width:100%;margin:.8em 0;font-size:14.5px;border:1.5px solid #dcd8cf;border-radius:10px}
+th,td{min-width:96px;padding:8px 11px;text-align:start;vertical-align:top;border-bottom:1px solid #e9e5dc}tr:last-child td{border-bottom:0}
+th{background:#1b1d21;color:#fff;font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.02em}
+tr:nth-child(even) td{background:#f8f6f1}
+blockquote{margin:.8em 0;padding:.5em .9em;border-radius:8px;background:#fff4d6;border-left:4px solid #ffc928}
+hr{border:0;border-top:1.5px solid #dcd8cf;margin:1em 0}`;
+const PCFG={FORBID_TAGS:['style','form','button','input','select','textarea','option','img','iframe','video','audio','svg','math'],FORBID_ATTR:['style','color','bgcolor','id']};
+const KEY='avtogid.v1';
+const MOB=matchMedia('(max-width:820px)');
+
+const $=i=>document.getElementById(i);
+const ta=$('ta'),go=$('go'),list=$('list'),sc=$('sc');
+let mode='oddiy',mycar='',msgs=[],busy=false,ctrl=null,aiState='wait',live=null,raf=0,hooked=false,img=null,type='all',cmp=[],fuel={ft:'b',km:'40',cons:'7',price:''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=id=>`<svg class="ic"><use href="#${id}"/></svg>`;
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');mode=o.mode==='usta'?'usta':'oddiy';mycar=typeof o.mycar==='string'?o.mycar.slice(0,60):'';if(o.fuel&&typeof o.fuel==='object')for(const k in fuel)if(typeof o.fuel[k]==='string')fuel[k]=o.fuel[k];msgs=Array.isArray(o.msgs)?o.msgs.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string'):[]}catch(e){}}
+function clean(m){const o={role:m.role,content:m.content||''};for(const k of ['stopped','trunc','cut','err'])if(m[k])o[k]=m[k];if(m.img)o.img=1;return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({mode,mycar,fuel,msgs:msgs.filter(m=>m.role==='user'||m.content).slice(-60).map(clean)}))}catch(e){}}
+
+const SUG_RE=/(^|\n)[ \t]*@@[ \t]*/g;
+function split(t,final){
+  let idx=-1,m;SUG_RE.lastIndex=0;while((m=SUG_RE.exec(t)))idx=m.index+m[1].length;
+  let body=t,sug=[];
+  if(idx>=0){body=t.slice(0,idx);sug=t.slice(idx).replace(/^[ \t]*@@/,'').split('\n')[0].split('|').map(s=>s.replace(/^[\s\-–•*\d.)]+/,'').trim()).filter(s=>s.length>1).slice(0,3).map(s=>s.slice(0,100))}
+  else if(!final)body=t.replace(/\n[ \t]*@{1,2}[ \t]*$/,'');
+  return {body:body.replace(/\s+$/,''),sug};
+}
+
+/* ---------- Chizish ---------- */
+function drawLane(){
+  const L=[['sedan','#ff6a13',14,0,10],['suv','#2b5fd9',19,-7,35],['coupe','#ffc928',11,-4,60],['van','#f1f1ee',22,-14,80]];
+  const R=[['hatch','#9fd3c7',17,-3],['big','#c8ccd2',21,-12]];
+  $('lane').innerHTML=L.map(([t,c,s,d,x])=>`<div class="car" style="--t:${s}s;--d:${d}s;--x:${x}">${carSVG(t,c,'',1)}</div>`).join('')+R.map(([t,c,s,d])=>`<div class="car up" style="--t:${s}s;--d:${d}s">${carSVG(t,c,'',1)}</div>`).join('');
+}
+function drawGauge(){
+  let t='',n='';for(let i=0;i<=11;i++){const a=Math.PI*(1-i/11),c=Math.cos(a),s=Math.sin(a),r1=96,r2=i%2?88:84;t+=`<path d="M${150+c*r1} ${150-s*r1}L${150+c*r2} ${150-s*r2}"/>`;if(i%2===0)n+=`<text x="${150+c*70}" y="${150-s*70+5}">${i*20}</text>`}
+  $('ticks').innerHTML=t;$('nums').innerHTML=n;
+}
+function drawTypes(){$('types').innerHTML=TYPES.map(([k,n])=>`<button type="button" data-type="${k}" aria-pressed="${k===type}">${n}</button>`).join('')}
+function drawModels(){
+  $('models').innerHTML=MODELS.map((m,i)=>({m,i})).filter(({m})=>type==='all'||m.k===type).map(({m,i})=>`<div class="mw"><button type="button" class="mc" data-model="${i}">${carSVG(m.t,m.c,'cr')}<small>${esc(m.b)}</small><b>${esc(m.n)}</b>${m.tag?`<span class="tg${m.e?' e':''}">${esc(m.tag)}</span>`:''}</button><button type="button" class="cmpb" data-cmp="${i}" aria-pressed="${cmp.includes(i)}" aria-label="${esc(m.b+' '+m.n)} — solishtirishga qoʻshish" title="Solishtirish">${ico('i-swap')}</button></div>`).join('');
+  const c=$('cmp');
+  if(!cmp.length){c.hidden=true;return}
+  const nm=i=>MODELS[i].b+' '+MODELS[i].n;
+  c.hidden=false;
+  c.innerHTML=cmp.length===1?`<span>${esc(nm(cmp[0]))} va yana bitta modelni tanlang</span><button type="button" class="x" data-cmpx aria-label="Bekor qilish">✕</button>`:`<span>${esc(nm(cmp[0]))} ⇄ ${esc(nm(cmp[1]))}</span><button type="button" data-cmpgo>Solishtir</button><button type="button" class="x" data-cmpx aria-label="Bekor qilish">✕</button>`;
+}
+function drawLights(){$('lights').innerHTML=LIGHTS.map((l,i)=>`<button type="button" class="wl ${l[1]}" data-light="${i}"><svg aria-hidden="true"><use href="#${l[0]}"/></svg>${esc(l[2])}</button>`).join('')}
+function drawSvc(){$('svc').innerHTML=SVC.map((s,i)=>`<button type="button" class="chip" data-svc="${i}">${esc(s[0])}</button>`).join('')}
+function drawQs(){$('qs').innerHTML=QS.map((q,i)=>`<button type="button" class="q" data-q="${i}">${ico(q[0])}${esc(q[1])}</button>`).join('')}
+function drawMode(){for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));$('modeT').textContent=mode==='usta'?'Usta rejimi':'Haydovchi rejimi'}
+const UNIT={b:['l/100 km','soʻm / litr'],p:['l/100 km','soʻm / litr'],d:['l/100 km','soʻm / litr'],m:['m³/100 km','soʻm / m³'],e:['kVt·soat/100 km','soʻm / kVt·soat']};
+function calc(){
+  const u=UNIT[fuel.ft]||UNIT.b;$('consL').textContent='Sarf, '+u[0];$('priceL').textContent='Narxi, '+u[1];
+  const km=parseFloat(fuel.km),cons=parseFloat(fuel.cons),pr=parseFloat(fuel.price);
+  if(km>0&&cons>0&&pr>0){const d=km*cons/100*pr;$('rDay').textContent=fmt(d)+' soʻm';$('rMon').textContent=fmt(d*30)+' soʻm'}else{$('rDay').textContent='—';$('rMon').textContent='—'}
+}
+function tick(){try{$('clock').textContent=new Date().toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'})}catch(e){$('clock').textContent=''}}
+
+/* ---------- Mikrofon va rasm ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recBase='';
+if(SR){$('mic').hidden=false;$('mic').addEventListener('click',()=>{
+  if(rec){rec.stop();return}
+  try{rec=new SR();rec.lang=/[а-яё]/i.test(ta.value)?'ru-RU':'uz-UZ';rec.interimResults=true;recBase=ta.value?ta.value.replace(/\s*$/,' '):'';
+    rec.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript;ta.value=recBase+s;autoGrow();setGo()};
+    rec.onend=()=>{rec=null;$('mic').setAttribute('aria-pressed','false');ta.focus()};rec.onerror=()=>{};
+    rec.start();$('mic').setAttribute('aria-pressed','true')}catch(e){rec=null}})}
+$('att').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async()=>{
+  const f=$('file').files[0];$('file').value='';if(!f||!/^image\//.test(f.type))return;
+  try{const bmp=await createImageBitmap(f);const k=Math.min(1,1400/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const url=c.toDataURL('image/jpeg',.85);img={mime:'image/jpeg',data:url.split(',')[1],url};
+    $('prevImg').src=url;$('prev').hidden=false;setGo();ta.focus()}catch(e){img=null}
+});
+$('prevX').addEventListener('click',()=>{img=null;$('prev').hidden=true;setGo()});
+
+/* ---------- Chat ---------- */
+const I_SEND=ico('i-up'),I_STOP='<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/></svg>';
+function setGo(){go.disabled=busy?false:(aiState!=='ok'||(!ta.value.trim()&&!img));go.classList.toggle('busy',busy);go.innerHTML=busy?I_STOP:I_SEND;go.setAttribute('aria-label',busy?'Toʻxtatish':'Yuborish')}
+function setStat(){const r=$('ready');r.className='ready'+(busy?' go':aiState==='ok'?' ok':aiState==='wait'?'':' bad');$('readyT').textContent=busy?'yozmoqda…':aiState==='ok'?'tayyor':aiState==='wait'?'ulanmoqda':aiState==='nokey'?'API kalit yoʻq':'aloqa yoʻq';setGo()}
+function autoGrow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,150)+'px'}
+function nearBottom(){return sc.scrollHeight-sc.scrollTop-sc.clientHeight<140}
+function toBottom(){sc.scrollTop=sc.scrollHeight}
+function hook(){if(hooked||!window.DOMPurify)return;hooked=true;DOMPurify.addHook('afterSanitizeAttributes',n=>{if(n.tagName==='A'){const h=n.getAttribute('href')||'';if(/^https:\/\//i.test(h)){n.setAttribute('target','_blank');n.setAttribute('rel','noopener noreferrer')}else n.removeAttribute('href')}})}
+function copyText(text,b){const o=b.innerHTML;try{navigator.clipboard.writeText(text).then(()=>{b.innerHTML=ico('i-copy')+'Nusxalandi';setTimeout(()=>{b.innerHTML=o},1400)},()=>{})}catch(e){}}
+function fill(body,text){
+  if(!text){body.textContent='';return}
+  if(!window.marked||!window.DOMPurify){body.textContent=text;return}
+  hook();try{body.innerHTML=DOMPurify.sanitize(marked.parse(text,{gfm:true,breaks:true}),PCFG)}catch(e){body.textContent=text}
+}
+function userEl(m){
+  const d=document.createElement('div');d.className='msg me';
+  if(m.imgUrl){const i=document.createElement('img');i.src=m.imgUrl;i.alt='Yuborilgan rasm';d.append(i)}
+  else if(m.img){const t=document.createElement('span');t.className='itag';t.textContent='📷 Rasm yuborilgan';d.append(t)}
+  if(m.content){const b=document.createElement('div');b.className='bb';b.textContent=m.content;d.append(b)}
+  return d;
+}
+function botEl(m,last){
+  const d=document.createElement('div');d.className='msg bot';
+  const isLive=busy&&last;
+  d.innerHTML=`<span class="av" aria-hidden="true">${ico('i-wheel')}</span><div><div class="bub"><div class="host"></div><div class="dots" hidden><span></span><span></span><span></span></div></div><div class="meta"></div></div>`;
+  const root=d.querySelector('.host').attachShadow({mode:'open'});
+  root.innerHTML=`<style>${MDCSS}</style><div class="b"></div>`;
+  const body=root.querySelector('.b'),dots=d.querySelector('.dots');
+  const txt=split(m.content,!isLive).body;
+  fill(body,txt);dots.hidden=!(isLive&&!txt);
+  d.querySelector('.bub').hidden=!txt&&!isLive;
+  meta(d.querySelector('.meta'),m,last);
+  if(isLive)live={m,body,dots};
+  return d;
+}
+const ERR={limit:'Hozir soʻrovlar juda koʻp. Birozdan keyin qayta yozing.',nokey:'Serverda Gemini API kaliti sozlanmagan.',blocked:'Bu xabarga javob bera olmadim. Boshqacha yozib koʻring.',fail:'Javob olishda xatolik yuz berdi.'};
+function tool(icon,t,fn){const b=document.createElement('button');b.type='button';b.className='tl';b.innerHTML=ico(icon)+esc(t);b.addEventListener('click',()=>fn(b));return b}
+function meta(el,m,last){
+  el.textContent='';if(busy&&last)return;
+  if(m.err){const p=document.createElement('p');p.className='errm';p.textContent=ERR[m.err]||ERR.fail;el.append(p);
+    if(last&&aiState==='ok'){const r=document.createElement('div');r.className='tools';r.append(tool('i-redo','Qayta urinish',retry));el.append(r)}return}
+  if(m.stopped||m.trunc||m.cut){const p=document.createElement('p');p.className='flag';p.textContent=m.stopped?'Toʻxtatildi.':m.trunc?'Javob qisqartirildi — «davom eting» deb yozing.':'Javob oʻrtasida uzilib qoldi.';el.append(p)}
+  if(!m.content)return;
+  const {body,sug}=split(m.content,true);
+  const r=document.createElement('div');r.className='tools';
+  r.append(tool('i-copy','Nusxalash',b=>copyText(body,b)));
+  if(last&&aiState==='ok')r.append(tool('i-redo','Qayta yozish',retry));
+  el.append(r);
+  if(last&&aiState==='ok'){
+    const s=document.createElement('div');s.className='signs';
+    for(const q of (sug.length?sug:FALLBACK)){const b=document.createElement('button');b.type='button';b.className='sign';b.innerHTML=ico('i-arrow')+'<span></span>';b.querySelector('span').textContent=q;b.addEventListener('click',()=>ask(q));s.append(b)}
+    el.append(s);
+  }
+}
+function renderAll(){live=null;$('empty').hidden=msgs.length>0;list.textContent='';msgs.forEach((m,i)=>list.append(m.role==='user'?userEl(m):botEl(m,i===msgs.length-1)))}
+function sched(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!live)return;const st=nearBottom();const t=split(live.m.content,false).body;fill(live.body,t);live.dots.hidden=!!t;if(st)toBottom()})}
+
+async function send(text){
+  text=(text||'').trim();
+  if((!text&&!img)||busy||aiState!=='ok')return;
+  if(rec)rec.stop();tab('chat');
+  const pic=img;img=null;$('prev').hidden=true;
+  const um={role:'user',content:text||(pic?'Bu rasmda nima bor? Agar mashina boʻlsa — qaysi model; agar chiroq yoki nosozlik boʻlsa — nima qilish kerak?':'')};if(pic){um.img=1;um.imgUrl=pic.url}
+  msgs.push(um);const a={role:'assistant',content:''};msgs.push(a);
+  busy=true;const c=new AbortController();ctrl=c;
+  ta.value='';autoGrow();setStat();renderAll();toBottom();
+  const history=msgs.slice(0,-1).filter(m=>m.content).slice(-30).map(m=>({role:m.role,content:m.content}));
+  try{
+    const body={mode,mycar,messages:history};if(pic)body.image={mime:pic.mime,data:pic.data};
+    const res=await fetch('/api/avto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});
+    if(!res.ok||!res.body){let j=null;try{j=await res.json()}catch(e){}throw {code:(j&&j.error)||'fail'}}
+    const rd=res.body.getReader(),dec=new TextDecoder();let buf='',end='';
+    for(;;){const {value,done:dn}=await rd.read();if(dn)break;buf+=dec.decode(value,{stream:true});
+      for(let i=buf.indexOf('\n');i>=0;i=buf.indexOf('\n')){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line)continue;
+        let ev;try{ev=JSON.parse(line)}catch(e){continue}
+        if(typeof ev.d==='string'){a.content+=ev.d;sched()}else if(ev.error)throw {code:ev.error};else if(ev.end)end=ev.end}}
+    if(end==='max')a.trunc=1;else if(end==='blocked')a.err='blocked';else if(end!=='ok'){if(a.content)a.cut=1;else a.err='fail'}
+  }catch(e){
+    if(c.signal.aborted)a.stopped=1;
+    else{const code=e&&e.code;a.err=['limit','nokey','blocked'].includes(code)?code:'fail';if(code==='nokey')aiState='nokey'}
+  }
+  if(ctrl===c){busy=false;ctrl=null}
+  const stick=nearBottom();renderAll();if(stick)toBottom();setStat();save();
+}
+function ask(q){tab('chat');if(busy||aiState!=='ok'){ta.value=q;autoGrow();setGo();ta.focus();return}send(q)}
+function retry(){if(busy)return;const a=msgs[msgs.length-1];if(a&&a.role==='assistant')msgs.pop();const u=msgs[msgs.length-1];if(u&&u.role==='user'){msgs.pop();send(u.content)}else renderAll()}
+function tab(t){if(!MOB.matches&&t!=='chat')return;document.body.dataset.tab=t;for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===t))}
+
+/* ---------- Hodisalar ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-type],[data-model],[data-cmp],[data-cmpx],[data-cmpgo],[data-light],[data-svc],[data-q],[data-mode],[data-tab]');if(!t)return;const d=t.dataset;
+  if(d.type){type=d.type;drawTypes();drawModels()}
+  else if(d.model!==undefined){const m=MODELS[+d.model];ask(`${m.b} ${m.n} haqida maʼlumot bering: dvigatel, quvvat, yoqilgʻi sarfi, xavfsizlik, afzalliklari va kamchiliklari, Oʻzbekistondagi taxminiy narxi.`)}
+  else if(d.cmp!==undefined){const i=+d.cmp;cmp=cmp.includes(i)?cmp.filter(x=>x!==i):[...cmp.slice(-1),i];drawModels()}
+  else if(d.cmpx!==undefined){cmp=[];drawModels()}
+  else if(d.cmpgo!==undefined){const [a,b]=cmp.map(i=>MODELS[i].b+' '+MODELS[i].n);cmp=[];drawModels();ask(`${a} va ${b} ni jadval bilan solishtiring: narx, dvigatel, quvvat, yoqilgʻi sarfi, salon, xavfsizlik, xizmat narxi. Kimga qaysi biri mos?`)}
+  else if(d.light!==undefined){const l=LIGHTS[+d.light];ask(`Asboblar panelida «${l[2]}» chirogʻi yondi (${l[1]==='r'?'qizil':'sariq'} rangda). Bu nima degani, yurishni davom ettirsam boʻladimi va nima qilishim kerak?`)}
+  else if(d.svc!==undefined)ask(SVC[+d.svc][1]);
+  else if(d.q!==undefined){const q=QS[+d.q];if(q[2]==='__photo__')$('file').click();else ask(q[2])}
+  else if(d.mode){mode=d.mode;drawMode();save()}
+  else if(d.tab)tab(d.tab);
+});
+$('mycar').addEventListener('input',()=>{mycar=$('mycar').value.slice(0,60);save()});
+for(const id of ['ft','km','cons','price'])$(id).addEventListener('input',()=>{fuel[id]=$(id).value;if(id==='ft'){const def={b:'7',p:'8.5',d:'6.5',m:'8',e:'15'};fuel.cons=def[fuel.ft]||'7';$('cons').value=fuel.cons;fuel.price='';$('price').value=''}calc();save()});
+$('saveTip').addEventListener('click',()=>{
+  const names={b:'benzin',m:'metan',p:'propan',d:'dizel',e:'elektr'},u=UNIT[fuel.ft]||UNIT.b;
+  const cost=$('rMon').textContent!=='—'?`, oyiga taxminan ${$('rMon').textContent}`:'';
+  ask(`Men kuniga ${fuel.km||'?'} km yuraman, ${names[fuel.ft]} ishlataman, sarf ${fuel.cons||'?'} ${u[0]}${cost}. Yoqilgʻini qanday tejash mumkin? Boshqa yoqilgʻi turiga oʻtish arziydimi?`);
+});
+$('new').addEventListener('click',()=>{if(busy&&ctrl){ctrl.abort();busy=false;ctrl=null}msgs=[];renderAll();save();setStat();tab('chat');const g=document.querySelector('.needle');if(g){g.style.animation='none';void g.offsetWidth;g.style.animation=''}});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(busy){if(ctrl)ctrl.abort();return}send(ta.value)});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!MOB.matches){e.preventDefault();if(!busy)send(ta.value)}});
+ta.addEventListener('input',()=>{autoGrow();setGo()});
+
+load();
+$('mycar').value=mycar;for(const id of ['ft','km','cons','price'])$(id).value=fuel[id];
+drawLane();drawGauge();drawTypes();drawModels();drawLights();drawSvc();drawQs();drawMode();calc();tick();setInterval(tick,20000);
+tab('chat');renderAll();setStat();toBottom();
+fetch('/api/health',{cache:'no-store'}).then(r=>r.json()).then(j=>{aiState=j&&j.ok?'ok':'nokey'}).catch(()=>{aiState='none'}).finally(()=>{setStat();renderAll();toBottom()});
+}
+</script>
+</body>
+</html>

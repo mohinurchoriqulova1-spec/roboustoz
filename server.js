@@ -18,6 +18,7 @@ const rus = require('./api/rus.js');
 const telefon = require('./api/telefon.js');
 const biologiya = require('./api/biologiya.js');
 const gitbot = require('./api/git.js');
+const avtobot = require('./api/avto.js');
 const PORT = Number(process.env.PORT) || 3000;
 
 http.createServer(async (req, res) => {
@@ -28,6 +29,11 @@ http.createServer(async (req, res) => {
   if (p === '/api/telefon') return telefon(req, res);
   if (p === '/api/biologiya') return biologiya(req, res);
   if (p === '/api/git') return gitbot(req, res);
+  if (p === '/api/avto') return avtobot(req, res);
+  if (req.method === 'GET' && (p === '/avtogid' || p === '/avtogid/')) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(fs.readFileSync(path.join(__dirname, 'avtogid', 'index.html')));
+  }
   if (req.method === 'GET' && (p === '/gitbek' || p === '/gitbek/' || p === '/git' || p === '/git/')) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return res.end(fs.readFileSync(path.join(__dirname, 'gitbek', 'index.html')));
