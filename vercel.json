@@ -20,6 +20,9 @@
     },
     "api/avto.js": {
       "maxDuration": 60
+    },
+    "api/ingliz.js": {
+      "maxDuration": 60
     }
   },
   "redirects": [
