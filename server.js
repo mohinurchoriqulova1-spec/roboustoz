@@ -28,9 +28,9 @@ http.createServer(async (req, res) => {
   if (p === '/api/telefon') return telefon(req, res);
   if (p === '/api/biologiya') return biologiya(req, res);
   if (p === '/api/git') return gitbot(req, res);
-  if (req.method === 'GET' && (p === '/git' || p === '/git/')) {
+  if (req.method === 'GET' && (p === '/gitbek' || p === '/gitbek/' || p === '/git' || p === '/git/')) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(fs.readFileSync(path.join(__dirname, 'git', 'index.html')));
+    return res.end(fs.readFileSync(path.join(__dirname, 'gitbek', 'index.html')));
   }
   if (req.method === 'GET' && (p === '/biologiya' || p === '/biologiya/')) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });

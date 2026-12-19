@@ -18,5 +18,17 @@
     "api/git.js": {
       "maxDuration": 60
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/git",
+      "destination": "/gitbek",
+      "permanent": false
+    },
+    {
+      "source": "/git/",
+      "destination": "/gitbek",
+      "permanent": false
+    }
+  ]
 }
