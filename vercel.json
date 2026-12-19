@@ -14,6 +14,9 @@
     },
     "api/biologiya.js": {
       "maxDuration": 60
+    },
+    "api/git.js": {
+      "maxDuration": 60
     }
   }
 }
